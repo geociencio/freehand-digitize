@@ -96,12 +96,12 @@ make zip             # package + validate ZIP
 - 2.0.1 ZIP is approved and public (103 downloads).
 - 2.0.2 ZIP is **approved and public** on the portal (15 downloads).
 - 2.1.0 tag and GitHub Release are published; ZIP is built/validated and
-  deployed locally. Portal upload is manual.
+  deployed locally. **Uploaded to the portal; awaiting approval.**
 - 2.1.0 catalogs are initial translations; native review is pending.
 
 ## Pending
 
-- Upload 2.1.0 to the portal; native translation review remains open.
+- Await 2.1.0 portal approval (2.2.0 release gate); native translation review remains open.
 - Offline Help action is implemented for 2.2.0 (unreleased): toolbar, Help menu,
   Vector menu, bundled `help/index-en.html`, GitHub fallback. Package verified
   with `help/index-en.html`; no version bump.

@@ -5,6 +5,14 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - 2.1.0 enviada al portal (19:15)
+
+### Resultado
+- ZIP 2.1.0 subido a plugins.qgis.org; estado: pendiente de aprobación.
+- 2.2.0 sigue sin tag/release hasta la aprobación.
+
+---
+
 ## [2026-11-29] - 2.2.0 clip/split/medidas (17:30)
 
 ### Resultado

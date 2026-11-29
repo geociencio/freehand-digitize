@@ -28,7 +28,7 @@ The original table below is historical. The authoritative scope is:
 
 | Release | Feature | Status |
 | :--- | :--- | :--- |
-| **2.1.0** | English i18n base + six catalogs, P0 snapping/FID fixes, P1 docs/CI/QGIS 3.28 | Released on GitHub; portal upload pending |
+| **2.1.0** | English i18n base + six catalogs, P0 snapping/FID fixes, P1 docs/CI/QGIS 3.28 | Released on GitHub; portal submitted, awaiting approval |
 | **2.2.0** | Offline Help action | Implemented unreleased |
 | **2.2.0** | Clip feature (target ∩ cutter) | Implemented unreleased |
 | **2.2.0** | Split a feature with a stroke | Implemented unreleased |
