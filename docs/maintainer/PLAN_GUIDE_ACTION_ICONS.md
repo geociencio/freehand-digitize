@@ -125,7 +125,7 @@ Expected total: unchanged plus one helper test.
 - Tests: **183** (70 unit + 113 integration).
 - `help-html-check` and `docs-check` pass.
 - Version remains 2.1.0; ships with 2.2.0.
-- **Commit:** to be filled after the guide-icon commit.
+- **Commit:** `3734353 docs: show action SVG icons in the user guide`.
 
 ---
 
