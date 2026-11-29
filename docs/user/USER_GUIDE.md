@@ -11,20 +11,25 @@
 1. [What the plugin does](#1-what-the-plugin-does)
 2. [Requirements](#2-requirements)
 3. [Installation](#3-installation)
-4. [Drawing a feature](#4-drawing-a-feature)
-   1. [Reshaping an existing feature](#41-reshaping-an-existing-feature)
-   2. [Sampling](#42-sampling)
+4. [Drawing and editing features](#4-drawing-and-editing-features)
+   1. [Drawing a new feature](#41-drawing-a-new-feature)
+   2. [Reshape](#42-reshape)
    3. [Difference/cut](#43-differencecut)
-5. [The digitize toolbar](#5-the-digitize-toolbar)
+   4. [Clip](#44-clip)
+   5. [Split](#45-split)
+   6. [Live measurements](#46-live-measurements)
+5. [Toolbar and sampling](#5-toolbar-and-sampling)
+   1. [Actions](#51-actions)
+   2. [Tolerance spin box](#52-tolerance-spin-box)
+   3. [Sampling](#53-sampling)
 6. [Snapping with Ctrl](#6-snapping-with-ctrl)
 7. [Attribute form and defaults](#7-attribute-form-and-defaults)
 8. [Undo, cancel and invalid geometries](#8-undo-cancel-and-invalid-geometries)
 9. [CRS behaviour](#9-crs-behaviour)
 10. [Keyboard and mouse reference](#10-keyboard-and-mouse-reference)
 11. [Troubleshooting](#11-troubleshooting)
-12. [Clip, split and live measurements](#12-clip-split-and-live-measurements)
-13. [Getting help](#13-getting-help)
-14. [Known limitations](#14-known-limitations)
+12. [Getting help](#12-getting-help)
+13. [Known limitations](#13-known-limitations)
 
 ---
 
@@ -83,7 +88,9 @@ After installation, the action appears in the **Digitize** toolbar and in
 
 ---
 
-## 4. Drawing a feature
+## 4. Drawing and editing features
+
+### 4.1 Drawing a new feature
 
 1. Select the **line or polygon layer** where the feature must be created.
 2. Start editing. The actions are disabled until the layer is in edit mode, and
@@ -95,7 +102,16 @@ After installation, the action appears in the **Digitize** toolbar and in
 A polygon is closed automatically: you only need three distinct points, and the
 first point is repeated to build the ring. A line needs at least two points.
 
-### 4.1 Reshaping an existing feature
+#### While drawing
+
+- The **rubber band** follows the pointer: red with a translucent fill for
+  polygons, a red line for lines.
+- Vertices are thinned by device-pixel distance, so the stroke does not become
+  excessively dense.
+- Moving the pointer does not create intermediate features; only the release
+  finishes the operation.
+
+### 4.2 Reshape
 
 The reshape action modifies existing geometries instead of creating new ones:
 
@@ -114,26 +130,6 @@ If a selection exists, only selected features that also intersect the stroke are
 reshaped. A warning is shown when the stroke crosses no feature or when no
 candidate could be reshaped. `Esc` cancels the stroke, and `Ctrl` snapping works
 on the first and last vertex exactly as in the creation tool.
-
-### 4.2 Sampling
-
-The **Sampling** action controls how many vertices are captured:
-
-1. Choose **Pixels** or **Layer units**.
-2. Set the **minimum distance** between vertices.
-3. Press **OK**; the setting applies to the next stroke in both creation and
-   reshape.
-
-Defaults are 1.5 px and 0.5 layer units. The layer-unit default becomes 0.0001°
-when the active layer uses a geographic CRS. Each unit keeps its own distance.
-
-**Geographic CRS warning:** in a geographic layer, layer units are degrees. One
-degree of longitude is not a constant length (it shrinks with latitude), so
-layer-unit sampling is not a uniform ground distance. Use pixels for a uniform
-on-screen density or a projected CRS for metric sampling.
-
-The edit-session rule applies to the map tools, not to this dialog: sampling can
-be configured even when no layer is being edited.
 
 ### 4.3 Difference/cut
 
@@ -155,20 +151,30 @@ difference, not a split: the result remains one feature, possibly multipart.
 Cross-layer difference is not supported in this version.
 
 Clip and split use the same target/cutter and selection rules; see
-[Clip, split and live measurements](#12-clip-split-and-live-measurements).
+[Clip, split and live measurements](#44-clip).
 
-### While drawing
+### 4.4 Clip
 
-- The **rubber band** follows the pointer: red with a translucent fill for
-  polygons, a red line for lines.
-- Vertices are thinned by device-pixel distance, so the stroke does not become
-  excessively dense.
-- Moving the pointer does not create intermediate features; only the release
-  finishes the operation.
+Select two features, or click the target and then the cutter, and choose **Clip**.
+The target is replaced by its intersection with the cutter; the cutter is not
+modified. The result must keep the layer geometry type.
+
+### 4.5 Split
+
+Select exactly one line or polygon, activate **Split**, and draw a stroke across
+it. The original attributes are copied to the new parts and the operation is one
+undo command.
+
+### 4.6 Live measurements
+
+While drawing, a small overlay shows the current length (line) or area (polygon).
+It is hidden when the stroke finishes or is cancelled and does not change the
+stored geometry.
 
 ---
+## 5. Toolbar and sampling
 
-## 5. The digitize toolbar
+### 5.1 Actions
 
 The plugin uses the QGIS **Digitize** toolbar. The action order is:
 
@@ -191,7 +197,7 @@ Tooltips start with the action name, for example `Add — …` or
 `Difference/cut — …`. Icons have light and dark variants and follow the active
 QGIS theme.
 
-### Tolerance spin box
+### 5.2 Tolerance spin box
 
 The tolerance spin box sits next to the actions.
 
@@ -208,6 +214,27 @@ the simplified geometry is empty, the original stroke is kept.
 
 ---
 
+### 5.3 Sampling
+
+The **Sampling** action controls how many vertices are captured:
+
+1. Choose **Pixels** or **Layer units**.
+2. Set the **minimum distance** between vertices.
+3. Press **OK**; the setting applies to the next stroke in both creation and
+   reshape.
+
+Defaults are 1.5 px and 0.5 layer units. The layer-unit default becomes 0.0001°
+when the active layer uses a geographic CRS. Each unit keeps its own distance.
+
+**Geographic CRS warning:** in a geographic layer, layer units are degrees. One
+degree of longitude is not a constant length (it shrinks with latitude), so
+layer-unit sampling is not a uniform ground distance. Use pixels for a uniform
+on-screen density or a projected CRS for metric sampling.
+
+The edit-session rule applies to the map tools, not to this dialog: sampling can
+be configured even when no layer is being edited.
+
+---
 ## 6. Snapping with Ctrl
 
 Hold **Ctrl** when you press the mouse button to snap the **first vertex**, and
@@ -306,27 +333,7 @@ Technical messages are written to the QGIS message log with the
 
 ---
 
-## 12. Clip, split and live measurements
-
-### Clip
-
-Select two features, or click the target and then the cutter, and choose **Clip**.
-The target is replaced by its intersection with the cutter; the
-cutter is not modified. The result must keep the layer geometry type.
-
-### Split
-
-Select exactly one line or polygon, activate **Split**, and draw a stroke
-across it. The original attributes are copied to the new parts and the operation
-is one undo command.
-
-### Live measurements
-
-While drawing, a small overlay shows the current length (line) or area (polygon).
-It is hidden when the stroke finishes or is cancelled and does not change the
-stored geometry.
-
-## 13. Getting help
+## 12. Getting help
 
 Use the **Help** button in the Freehand Digitize toolbar, or **Help → Plugins →
 Freehand Digitize user guide**. QGIS opens the bundled offline guide; if it is
@@ -334,7 +341,7 @@ missing, the GitHub guide opens instead.
 
 ---
 
-## 14. Known limitations
+## 13. Known limitations
 
 - **UI languages**: English is the source language; Spanish, Portuguese (Brazil),
   French, German, Italian and Indonesian catalogs are included.
