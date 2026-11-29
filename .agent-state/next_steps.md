@@ -54,22 +54,24 @@ make zip
    release gate is open.
 2. **Upload 2.1.0 to the portal**: tag `v2.1.0` and GitHub Release are published;
    upload `dist/freehand_digitize.2.1.0.zip` at plugins.qgis.org.
-3. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
+3. **Help/user-guide action** proposed for 2.2.0
+   (`docs/maintainer/PLAN_HELP_ACTION.md`).
+4. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
    2.2.0 after 2.1.0 portal approval.
-4. **English i18n base + five catalogs implemented** (unreleased). Version stays
+5. **English i18n base + five catalogs implemented** (unreleased). Version stays
    2.0.2. **Gated:** 2.0.2 portal upload/approval; do not tag/publish 2.1.0
    until 2.0.2 is public in the portal.
-5. **Versioned release notes implemented**: `docs/releases/notes/vX.Y.Z.md`,
+6. **Versioned release notes implemented**: `docs/releases/notes/vX.Y.Z.md`,
    `make release-notes-check` and the release workflow now use `--notes-file`.
-6. **P0 implemented**: terminal Ctrl snap, negative/zero FIDs, no-overlap
+7. **P0 implemented**: terminal Ctrl snap, negative/zero FIDs, no-overlap
    difference and display labels; 157 tests.
-7. **P1 implemented**: docs index/contribution files, CI hardening, `.ts`
+8. **P1 implemented**: docs index/contribution files, CI hardening, `.ts`
    packaging and QGIS 3.28 verification (93/93).
-8. 2.1.0 is released on GitHub; portal upload and native translation review remain.
-9. Sync the remaining documentation drift (`FEATURE_PARITY`, `ARCHITECTURE_EN`,
+9. 2.1.0 is released on GitHub; portal upload and native translation review remain.
+10. Sync the remaining documentation drift (`FEATURE_PARITY`, `ARCHITECTURE_EN`,
    README, CHANGELOG, `pyproject.toml`).
-10. Run the real QGIS 3.28 smoke test (or raise `qgisMinimumVersion`).
-11. Optional: add `ai-context-core` and `make context` if the team wants the
+11. Run the real QGIS 3.28 smoke test (or raise `qgisMinimumVersion`).
+12. Optional: add `ai-context-core` and `make context` if the team wants the
    generated context bundle; `AI_CONTEXT.md` is curated manually for now.
 
 ## ▶️ How to resume

@@ -102,6 +102,7 @@ make zip             # package + validate ZIP
 ## Pending
 
 - Upload 2.1.0 to the portal; native translation review remains open.
+- Help/user-guide action (`PLAN_HELP_ACTION.md`) is PROPOSED for 2.2.0.
 - Optional: real QGIS 3.28 smoke test (the ZIP declares 3.28).
 - Roadmap approved; no stage started. On request, Stage 1 is
   Backspace-to-remove-vertex for 2.1.0.
