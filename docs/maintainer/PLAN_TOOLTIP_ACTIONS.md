@@ -102,7 +102,26 @@ Expected total: **~184 tests**.
 
 ---
 
-## 4. Acceptance criteria
+## 4. Clip icon fix
+
+QGIS 4.2.2 has no `mActionClip.svg`; the current Clip action therefore has a
+null icon. Add a plugin-local `icons/clip.svg`:
+
+- simple clipped-shape/scissors glyph matching the toolbar;
+- `icons/clip.svg` ships in the ZIP;
+- load it with `QIcon(plugin_root / "icons" / "clip.svg")`;
+- if the local icon is missing, fall back to `mActionEditCut.svg`;
+- keep `mActionEditCut.svg` for difference;
+- add a test that `clip_action.icon().isNull()` is false.
+
+### Acceptance
+
+- [ ] Clip has a visible icon in Qt5 and Qt6.
+- [ ] The icon is in the packaged ZIP.
+- [ ] Difference still uses `mActionEditCut.svg`.
+- [ ] No new dependency.
+
+## 5. Acceptance criteria
 
 - [ ] Add, Reshape, Difference/cut, Clip, Split, Sampling, Help and Tolerance
       tooltips start with the action label.
@@ -114,7 +133,7 @@ Expected total: **~184 tests**.
 
 ---
 
-## 5. Procedure
+## 6. Procedure
 
 1. Approve this plan.
 2. Update the nine English tooltip strings.
@@ -126,13 +145,14 @@ Expected total: **~184 tests**.
 
 ---
 
-## 6. Approval
+## 7. Approval
 
 The plan is **PROPOSED**. Implementation starts only after approval.
 
 1. Prefix format `<Action> — <explanation>`.
-2. Include the tolerance spinbox despite it not being an icon.
-3. Leave the sampling dialog's internal distance tooltip unchanged.
-4. Ship with 2.2.0, still unreleased.
+2. Add a custom `icons/clip.svg` with `mActionEditCut.svg` fallback.
+3. Include the tolerance spinbox despite it not being an icon.
+4. Leave the sampling dialog's internal distance tooltip unchanged.
+5. Ship with 2.2.0, still unreleased.
 
 Do you approve this plan?
