@@ -24,6 +24,7 @@ try:
     KEY_CONTROL = Qt.Key.Key_Control
     KEY_ESCAPE = Qt.Key.Key_Escape
     CROSS_CURSOR = Qt.CursorShape.CrossCursor
+    ALIGN_LEFT = Qt.AlignmentFlag.AlignLeft
 except AttributeError:  # pragma: no cover - exercised on PyQt5 only
     # getattr keeps the static Qt6 checker from seeing dead flat-enum access.
     LEFT_BUTTON = getattr(Qt, "LeftButton")

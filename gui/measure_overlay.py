@@ -5,13 +5,10 @@ from __future__ import annotations
 from typing import Any
 
 from qgis.gui import QgsMapCanvasItem
-from qgis.PyQt.QtCore import QPointF, QRectF, Qt
+from qgis.PyQt.QtCore import QPointF, QRectF
 from qgis.PyQt.QtGui import QColor, QFont
 
-try:
-    ALIGN_LEFT = Qt.AlignmentFlag.AlignLeft
-except AttributeError:  # pragma: no cover - PyQt5
-    ALIGN_LEFT = Qt.AlignLeft
+from .qt_compat import ALIGN_LEFT
 
 
 class MeasureOverlay(QgsMapCanvasItem):
