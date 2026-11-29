@@ -13,8 +13,8 @@
 3. [Installation](#3-installation)
 4. [Drawing a feature](#4-drawing-a-feature)
    1. [Reshaping an existing feature](#41-reshaping-an-existing-feature)
-   2. [Sampling settings](#42-sampling-settings)
-   3. [Feature difference](#43-feature-difference)
+   2. [Sampling](#42-sampling)
+   3. [Difference/cut](#43-differencecut)
 5. [The digitize toolbar](#5-the-digitize-toolbar)
 6. [Snapping with Ctrl](#6-snapping-with-ctrl)
 7. [Attribute form and defaults](#7-attribute-form-and-defaults)
@@ -46,10 +46,9 @@ It restores the feature set of the classic `freehandEditing` plugin:
 - the actions are enabled only for editable line/polygon layers.
 
 The UI is available in English (source language), Spanish, Portuguese (Brazil),
-French, German, Italian and Indonesian. With an English QGIS locale the action
-reads **Freehand digitize**; with a Spanish locale it reads **Dibujo a mano
-alzada**. This guide uses the English labels and shows the Spanish one where
-useful.
+French, German, Italian and Indonesian. This guide uses the short English action
+names shown in the tooltips: **Add**, **Reshape**, **Difference/cut**, **Clip**,
+**Split**, **Sampling** and **Help**.
 
 ---
 
@@ -89,8 +88,7 @@ After installation, the action appears in the **Digitize** toolbar and in
 1. Select the **line or polygon layer** where the feature must be created.
 2. Start editing. The actions are disabled until the layer is in edit mode, and
    they are disabled again when editing stops.
-3. Click **Freehand digitize** (Spanish: **Dibujo a mano alzada**) in the Digitize
-   toolbar or choose **Vector → Freehand Digitize**.
+3. Click **Add** in the Digitize toolbar or choose **Vector → Freehand Digitize**.
 4. Drag with the **left mouse button** to draw the stroke.
 5. Release to finish. The feature is added to the active layer.
 
@@ -104,8 +102,8 @@ The reshape action modifies existing geometries instead of creating new ones:
 1. Select the **line or polygon layer** that contains the geometry.
 2. Optional: select one or more features to restrict the operation. If nothing
    is selected, every feature under the stroke is considered.
-3. Click **Reformar geometría** (English: **Reshape feature**) in the Digitize
-   toolbar or choose **Vector → Freehand Digitize**.
+3. Click **Reshape** in the Digitize toolbar or choose **Vector → Freehand
+   Digitize**.
 4. Draw a stroke across the geometry you want to change. For a line or a polygon
    boundary the stroke must cross it at least twice; a stroke that crosses once
    is ignored.
@@ -117,14 +115,13 @@ reshaped. A warning is shown when the stroke crosses no feature or when no
 candidate could be reshaped. `Esc` cancels the stroke, and `Ctrl` snapping works
 on the first and last vertex exactly as in the creation tool.
 
-### 4.2 Sampling settings
+### 4.2 Sampling
 
-The gear action **Configuración de muestreo** (English: **Sampling settings**)
-controls how many vertices are captured:
+The **Sampling** action controls how many vertices are captured:
 
-1. Choose **Píxeles** or **Unidades de la capa**.
+1. Choose **Pixels** or **Layer units**.
 2. Set the **minimum distance** between vertices.
-3. Press **Aceptar**; the setting applies to the next stroke in both creation and
+3. Press **OK**; the setting applies to the next stroke in both creation and
    reshape.
 
 Defaults are 1.5 px and 0.5 layer units. The layer-unit default becomes 0.0001°
@@ -138,18 +135,18 @@ on-screen density or a projected CRS for metric sampling.
 The edit-session rule applies to the map tools, not to this dialog: sampling can
 be configured even when no layer is being edited.
 
-### 4.3 Feature difference
+### 4.3 Difference/cut
 
 The difference action subtracts one existing feature from another:
 
 1. Start editing the line/polygon layer.
 2. Select exactly two features, or leave the selection as is and use the mouse
    pick flow.
-3. Click **Diferencia de entidades** (English: **Feature difference**).
+3. Click **Difference/cut**.
 4. If two features are selected, choose the target and cutter in the dialog.
    Otherwise click the **target** feature and then the **cutter** feature on the
    map; the dialog opens with those two.
-5. Press **Aplicar**. The target becomes `target − cutter`; the cutter is not
+5. Press **Apply**. The target becomes `target − cutter`; the cutter is not
    modified. One `Ctrl+Z` restores the target.
 
 The target keeps its attributes. If the result is empty (the cutter covers it)
@@ -311,15 +308,15 @@ Technical messages are written to the QGIS message log with the
 
 ## 12. Clip, split and live measurements
 
-### Clip feature
+### Clip
 
-Select two features, or click the target and then the cutter, and choose **Clip
-feature**. The target is replaced by its intersection with the cutter; the
+Select two features, or click the target and then the cutter, and choose **Clip**.
+The target is replaced by its intersection with the cutter; the
 cutter is not modified. The result must keep the layer geometry type.
 
-### Split feature
+### Split
 
-Select exactly one line or polygon, activate **Split feature**, and draw a stroke
+Select exactly one line or polygon, activate **Split**, and draw a stroke
 across it. The original attributes are copied to the new parts and the operation
 is one undo command.
 

@@ -35,8 +35,8 @@ start see <a href="https://github.com/geociencio/freehand-digitize/blob/main/doc
 <li><a href="#3-installation">Installation</a></li>
 <li><a href="#4-drawing-a-feature">Drawing a feature</a></li>
 <li><a href="#41-reshaping-an-existing-feature">Reshaping an existing feature</a></li>
-<li><a href="#42-sampling-settings">Sampling settings</a></li>
-<li><a href="#43-feature-difference">Feature difference</a></li>
+<li><a href="#42-sampling">Sampling</a></li>
+<li><a href="#43-differencecut">Difference/cut</a></li>
 <li><a href="#5-the-digitize-toolbar">The digitize toolbar</a></li>
 <li><a href="#6-snapping-with-ctrl">Snapping with Ctrl</a></li>
 <li><a href="#7-attribute-form-and-defaults">Attribute form and defaults</a></li>
@@ -65,10 +65,9 @@ the map. On release, the stroke becomes a feature in the active vector layer.</p
 <li>the actions are enabled only for editable line/polygon layers.</li>
 </ul>
 <p>The UI is available in English (source language), Spanish, Portuguese (Brazil),
-French, German, Italian and Indonesian. With an English QGIS locale the action
-reads <strong>Freehand digitize</strong>; with a Spanish locale it reads <strong>Dibujo a mano
-alzada</strong>. This guide uses the English labels and shows the Spanish one where
-useful.</p>
+French, German, Italian and Indonesian. This guide uses the short English action
+names shown in the tooltips: <strong>Add</strong>, <strong>Reshape</strong>, <strong>Difference/cut</strong>, <strong>Clip</strong>,
+<strong>Split</strong>, <strong>Sampling</strong> and <strong>Help</strong>.</p>
 <hr />
 <h2 id="2-requirements">2. Requirements</h2>
 <ul>
@@ -98,8 +97,7 @@ useful.</p>
 <li>Select the <strong>line or polygon layer</strong> where the feature must be created.</li>
 <li>Start editing. The actions are disabled until the layer is in edit mode, and
    they are disabled again when editing stops.</li>
-<li>Click <strong>Freehand digitize</strong> (Spanish: <strong>Dibujo a mano alzada</strong>) in the Digitize
-   toolbar or choose <strong>Vector → Freehand Digitize</strong>.</li>
+<li>Click <strong>Add</strong> in the Digitize toolbar or choose <strong>Vector → Freehand Digitize</strong>.</li>
 <li>Drag with the <strong>left mouse button</strong> to draw the stroke.</li>
 <li>Release to finish. The feature is added to the active layer.</li>
 </ol>
@@ -111,8 +109,8 @@ first point is repeated to build the ring. A line needs at least two points.</p>
 <li>Select the <strong>line or polygon layer</strong> that contains the geometry.</li>
 <li>Optional: select one or more features to restrict the operation. If nothing
    is selected, every feature under the stroke is considered.</li>
-<li>Click <strong>Reformar geometría</strong> (English: <strong>Reshape feature</strong>) in the Digitize
-   toolbar or choose <strong>Vector → Freehand Digitize</strong>.</li>
+<li>Click <strong>Reshape</strong> in the Digitize toolbar or choose <strong>Vector → Freehand
+   Digitize</strong>.</li>
 <li>Draw a stroke across the geometry you want to change. For a line or a polygon
    boundary the stroke must cross it at least twice; a stroke that crosses once
    is ignored.</li>
@@ -123,13 +121,12 @@ first point is repeated to build the ring. A line needs at least two points.</p>
 reshaped. A warning is shown when the stroke crosses no feature or when no
 candidate could be reshaped. <code>Esc</code> cancels the stroke, and <code>Ctrl</code> snapping works
 on the first and last vertex exactly as in the creation tool.</p>
-<h3 id="42-sampling-settings">4.2 Sampling settings</h3>
-<p>The gear action <strong>Configuración de muestreo</strong> (English: <strong>Sampling settings</strong>)
-controls how many vertices are captured:</p>
+<h3 id="42-sampling">4.2 Sampling</h3>
+<p>The <strong>Sampling</strong> action controls how many vertices are captured:</p>
 <ol>
-<li>Choose <strong>Píxeles</strong> or <strong>Unidades de la capa</strong>.</li>
+<li>Choose <strong>Pixels</strong> or <strong>Layer units</strong>.</li>
 <li>Set the <strong>minimum distance</strong> between vertices.</li>
-<li>Press <strong>Aceptar</strong>; the setting applies to the next stroke in both creation and
+<li>Press <strong>OK</strong>; the setting applies to the next stroke in both creation and
    reshape.</li>
 </ol>
 <p>Defaults are 1.5 px and 0.5 layer units. The layer-unit default becomes 0.0001°
@@ -140,17 +137,17 @@ layer-unit sampling is not a uniform ground distance. Use pixels for a uniform
 on-screen density or a projected CRS for metric sampling.</p>
 <p>The edit-session rule applies to the map tools, not to this dialog: sampling can
 be configured even when no layer is being edited.</p>
-<h3 id="43-feature-difference">4.3 Feature difference</h3>
+<h3 id="43-differencecut">4.3 Difference/cut</h3>
 <p>The difference action subtracts one existing feature from another:</p>
 <ol>
 <li>Start editing the line/polygon layer.</li>
 <li>Select exactly two features, or leave the selection as is and use the mouse
    pick flow.</li>
-<li>Click <strong>Diferencia de entidades</strong> (English: <strong>Feature difference</strong>).</li>
+<li>Click <strong>Difference/cut</strong>.</li>
 <li>If two features are selected, choose the target and cutter in the dialog.
    Otherwise click the <strong>target</strong> feature and then the <strong>cutter</strong> feature on the
    map; the dialog opens with those two.</li>
-<li>Press <strong>Aplicar</strong>. The target becomes <code>target − cutter</code>; the cutter is not
+<li>Press <strong>Apply</strong>. The target becomes <code>target − cutter</code>; the cutter is not
    modified. One <code>Ctrl+Z</code> restores the target.</li>
 </ol>
 <p>The target keeps its attributes. If the result is empty (the cutter covers it)
@@ -412,12 +409,12 @@ be meaningless.</p>
 <strong>Freehand Digitize</strong> tag. Open <strong>View → Panels → Log Messages</strong> to inspect them.</p>
 <hr />
 <h2 id="12-clip-split-and-live-measurements">12. Clip, split and live measurements</h2>
-<h3 id="clip-feature">Clip feature</h3>
-<p>Select two features, or click the target and then the cutter, and choose <strong>Clip
-feature</strong>. The target is replaced by its intersection with the cutter; the
+<h3 id="clip">Clip</h3>
+<p>Select two features, or click the target and then the cutter, and choose <strong>Clip</strong>.
+The target is replaced by its intersection with the cutter; the
 cutter is not modified. The result must keep the layer geometry type.</p>
-<h3 id="split-feature">Split feature</h3>
-<p>Select exactly one line or polygon, activate <strong>Split feature</strong>, and draw a stroke
+<h3 id="split">Split</h3>
+<p>Select exactly one line or polygon, activate <strong>Split</strong>, and draw a stroke
 across it. The original attributes are copied to the new parts and the operation
 is one undo command.</p>
 <h3 id="live-measurements">Live measurements</h3>
