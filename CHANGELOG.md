@@ -6,6 +6,7 @@
 
 - Clip feature: intersect the target with a selected or mouse-picked cutter.
 - Theme-aware icon set for all actions, with light/dark SVGs and native fallback.
+- User guide action table with the real SVG icons.
 - Split a selected line/polygon with a stroke; attributes preserved, one undo.
 - Live length/area overlay while drawing.
 - Offline Help action opening the bundled `help/index-en.html`, with a GitHub

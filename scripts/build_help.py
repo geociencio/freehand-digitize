@@ -47,6 +47,8 @@ def render() -> str:
         absolute_links(SOURCE.read_text(encoding="utf-8")),
         extensions=["tables", "fenced_code", "toc"],
     )
+    # The offline page lives one level below the plugin root.
+    body = body.replace('src="../../icons/', 'src="../icons/')
     return f"""<!doctype html>
 <html lang="en">
 <head>

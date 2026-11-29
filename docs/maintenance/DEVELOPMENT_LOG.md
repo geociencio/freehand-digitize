@@ -5,6 +5,15 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - Iconos SVG en la guía (20:55)
+
+### Resultado
+- Tabla de acciones con iconos light; rutas reescritas a `../icons` en la ayuda.
+- 183 tests (70 unitarios + 113 integración); help/docs checks verdes.
+- Sin release; 2.2.0 pendiente de aprobación de 2.1.0.
+
+---
+
 ## [2026-11-29] - Set de iconos theme-aware (20:20)
 
 ### Resultado

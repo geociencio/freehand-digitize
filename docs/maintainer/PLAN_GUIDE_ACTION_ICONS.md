@@ -1,6 +1,6 @@
 # Implementation Plan — Action Icons in the User Guide
 
-> **Status: PROPOSED** — no code changes until approval.
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — part of 2.2.0.
 >
 > Target: **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -117,7 +117,19 @@ Expected total: unchanged plus one helper test.
 
 ---
 
-## 8. Approval
+## 8. Results
+
+- Section 5.1 now has an Icon column with the seven light SVGs.
+- `build_help.py` rewrites `../../icons/` to `../icons/` for the offline page.
+- Added `tests/test_help_html.py` for icon presence and path rewriting.
+- Tests: **183** (70 unit + 113 integration).
+- `help-html-check` and `docs-check` pass.
+- Version remains 2.1.0; ships with 2.2.0.
+- **Commit:** to be filled after the guide-icon commit.
+
+---
+
+## 9. Approval
 
 The plan is **PROPOSED**. Implementation starts only after approval.
 

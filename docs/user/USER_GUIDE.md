@@ -182,16 +182,16 @@ The plugin uses the QGIS **Digitize** toolbar. The action order is:
 Add → Reshape → Difference/cut → Clip → Split → Sampling → Tolerance → Help
 ```
 
-| Action | Behaviour |
-| :--- | :--- |
-| **Add** | Draw a new line or polygon. |
-| **Reshape** | Reshape existing features under a stroke. |
-| **Difference/cut** | Subtract the cutter from the target. |
-| **Clip** | Keep the target ∩ cutter. |
-| **Split** | Split one selected feature with a stroke. |
-| **Sampling** | Configure pixel or layer-unit vertex spacing. |
-| **Tolerance** | Simplification tolerance in layer units. |
-| **Help** | Open the bundled offline user guide. |
+| Icon | Action | Behaviour |
+| :---: | :--- | :--- |
+| <img src="../../icons/light/add.svg" width="24" alt="Add"> | **Add** | Draw a new line or polygon. |
+| <img src="../../icons/light/reshape.svg" width="24" alt="Reshape"> | **Reshape** | Reshape existing features under a stroke. |
+| <img src="../../icons/light/difference.svg" width="24" alt="Difference/cut"> | **Difference/cut** | Subtract the cutter from the target. |
+| <img src="../../icons/light/clip.svg" width="24" alt="Clip"> | **Clip** | Keep the target ∩ cutter. |
+| <img src="../../icons/light/split.svg" width="24" alt="Split"> | **Split** | Split one selected feature with a stroke. |
+| <img src="../../icons/light/sampling.svg" width="24" alt="Sampling"> | **Sampling** | Configure pixel or layer-unit vertex spacing. |
+|  | **Tolerance** | Simplification tolerance in layer units (spin box). |
+| <img src="../../icons/light/help.svg" width="24" alt="Help"> | **Help** | Open the bundled offline user guide. |
 
 Tooltips start with the action name, for example `Add — …` or
 `Difference/cut — …`. Icons have light and dark variants and follow the active
