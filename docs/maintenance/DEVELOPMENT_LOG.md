@@ -11,7 +11,7 @@
 - Clip, split y longitud/área en vivo implementados.
 - Toolbar: create, reshape, difference, clip, split, sampling, spinbox, help.
 - 175 tests (68 unitarios + 107 integración); QGIS 3.28/4.2 y Docker verdes.
-- `make pre-release` y ZIP temporal (`package --repo-check`) verdes.
+- `make pre-release`, ZIP temporal y Qt6 verdes; CI `46304676848` verde.
 - 66 mensajes en seis catálogos; ZIP incluye help/index-en.html.
 - Versión 2.1.0; 2.2.0 sin release.
 

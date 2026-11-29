@@ -246,7 +246,8 @@ Expected total: **~185 tests** (recalculate after implementation).
 - Tests: **175** (68 unit + 107 integration); QGIS 4.2.2, QGIS 3.28 and
   Docker/Qt5 pass.
 - ZIP temp includes help and new code; version remains 2.1.0.
-- **Commit:** to be filled after the 2.2.0 implementation commit.
+- **Commit:** `8a449f3 feat: add clip, split and live measurements`; Qt6 fix
+  `2728b80 fix: use the scoped Qt alignment enum`.
 
 ---
 
