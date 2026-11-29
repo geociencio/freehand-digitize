@@ -216,7 +216,7 @@ real `QgisInterface` API is mirrored correctly.
 - `make help-html-check` is part of `make pre-release`; the ZIP includes
   `help/index-en.html`.
 - Version remains 2.1.0; help is in `[Unreleased]` for 2.2.0.
-- **Commit:** to be filled after the help commit.
+- **Commit:** `cb64b11 feat: add offline help action`.
 
 ---
 
