@@ -5,6 +5,20 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - Release 2.1.0 (14:20)
+
+### Resultado
+- Tag `v2.1.0` y GitHub Release publicados.
+- ZIP 2.1.0 validado y desplegado en QGIS 4.
+- Nota con aviso de traducciones iniciales.
+- Portal: 2.1.0 pendiente de subida manual.
+
+### Artefacto
+- `dist/freehand_digitize.2.1.0.zip`
+- SHA256 `b1b5f46d22099cb4793118221e8a22e4bdb58544b1d148f14ebba4361871f4c7`
+
+---
+
 ## [2026-11-29] - Preparación de 2.1.0 (14:10)
 
 ### Resultado

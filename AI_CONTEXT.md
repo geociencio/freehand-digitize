@@ -95,13 +95,13 @@ make zip             # package + validate ZIP
 - 2.0.0 ZIP is **approved and public** on plugins.qgis.org (plugin ID 7091).
 - 2.0.1 ZIP is approved and public (103 downloads).
 - 2.0.2 ZIP is **approved and public** on the portal (15 downloads).
-- 2.1.0 is prepared; the ZIP is built and validated. Tag/GitHub Release pending
-  in this release step; portal upload is manual.
+- 2.1.0 tag and GitHub Release are published; ZIP is built/validated and
+  deployed locally. Portal upload is manual.
+- 2.1.0 catalogs are initial translations; native review is pending.
 
 ## Pending
 
-- 2.1.0 has a release note with the initial-translation disclaimer. After the
-  tag, upload the ZIP to the portal; native translation review remains open.
+- Upload 2.1.0 to the portal; native translation review remains open.
 - Optional: real QGIS 3.28 smoke test (the ZIP declares 3.28).
 - Roadmap approved; no stage started. On request, Stage 1 is
   Backspace-to-remove-vertex for 2.1.0.

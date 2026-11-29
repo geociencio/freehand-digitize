@@ -52,10 +52,10 @@ make zip
 
 1. **2.0.2 is approved and public** on the portal (15 downloads). The 2.1.0
    release gate is open.
-2. **Release 2.1.0**: version, note, gates and ZIP are ready. Tag/GitHub Release
-   are being published; upload `dist/freehand_digitize.2.1.0.zip` to the portal.
+2. **Upload 2.1.0 to the portal**: tag `v2.1.0` and GitHub Release are published;
+   upload `dist/freehand_digitize.2.1.0.zip` at plugins.qgis.org.
 3. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
-   2.2.0 after 2.1.0.
+   2.2.0 after 2.1.0 portal approval.
 4. **English i18n base + five catalogs implemented** (unreleased). Version stays
    2.0.2. **Gated:** 2.0.2 portal upload/approval; do not tag/publish 2.1.0
    until 2.0.2 is public in the portal.
@@ -65,7 +65,7 @@ make zip
    difference and display labels; 157 tests.
 7. **P1 implemented**: docs index/contribution files, CI hardening, `.ts`
    packaging and QGIS 3.28 verification (93/93).
-8. Release 2.1.0 now; create `docs/releases/notes/v2.1.0.md` before the tag.
+8. 2.1.0 is released on GitHub; portal upload and native translation review remain.
 9. Sync the remaining documentation drift (`FEATURE_PARITY`, `ARCHITECTURE_EN`,
    README, CHANGELOG, `pyproject.toml`).
 10. Run the real QGIS 3.28 smoke test (or raise `qgisMinimumVersion`).
