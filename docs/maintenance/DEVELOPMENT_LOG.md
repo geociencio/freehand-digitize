@@ -11,7 +11,8 @@
 - 7 iconos light + 7 dark; Clip integrado en el set.
 - Carga por paleta, fallback nativo y refresco con `themeChanged`.
 - `make icons-check` y CI; ZIP incluye 14 SVG.
-- 181 tests (68 unitarios + 113 integración); QGIS 3.28/4.2 verdes.
+- 181 tests (68 unitarios + 113 integración); QGIS 3.28/4.2 y Docker verdes.
+- CI `46309326610` verde.
 
 ---
 

@@ -191,7 +191,7 @@ Expected total: **~183 tests**.
 - Tests: **181** (68 unit + 113 integration); QGIS 3.28/4.2 and Docker pass.
 - ZIP includes all 14 icons.
 - Version remains 2.1.0; ships with 2.2.0.
-- **Commit:** to be filled after the icon commit.
+- **Commit:** `726631f feat: add a theme-aware action icon set`.
 
 ---
 
