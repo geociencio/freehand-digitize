@@ -1,8 +1,7 @@
 # Implementation Plan — English as the i18n Base
 
-> **Status: IMPLEMENTED (2026-11-22), UNRELEASED** — English source and six
-> catalogs are in the working tree. Version stays **2.0.2**; no tag or portal
-> upload until 2.0.2 is public in the portal.
+> **Status: IMPLEMENTED and released in 2.1.0 (2026-11-29)** — English source and
+> six catalogs are shipped. Native review of the new catalogs is pending.
 >
 > Type: i18n refactor | Target version: **2.1.0 (release gated)** | Date: 2026-11-22
 > Revision 2: includes the `pt_BR`, `fr`, `de`, `it` and `id` catalogs in the

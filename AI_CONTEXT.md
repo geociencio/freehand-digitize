@@ -12,7 +12,7 @@ for **QGIS 3.28–4.x** (Qt5/Qt6), without external Python dependencies.
 
 ## Current state (2026-11-29)
 
-- Version **2.0.2**; `metadata.txt` validated with `qgis-manage validate --strict`.
+- Version **2.1.0**; `metadata.txt` validated with `qgis-manage validate --strict`.
 - 2.0.1 fixes the deleted-layer `RuntimeError` with `sip.isdeleted` and the
   layer `destroyed` signal.
 - Feature parity restored: tolerance spinbox + persistence, geographic-CRS
@@ -94,13 +94,14 @@ make zip             # package + validate ZIP
   SHA256 assets.
 - 2.0.0 ZIP is **approved and public** on plugins.qgis.org (plugin ID 7091).
 - 2.0.1 ZIP is approved and public (103 downloads).
-- 2.0.2 ZIP is **approved and public** on the portal (15 downloads); the 2.1.0
-  gate is open.
+- 2.0.2 ZIP is **approved and public** on the portal (15 downloads).
+- 2.1.0 is prepared; the ZIP is built and validated. Tag/GitHub Release pending
+  in this release step; portal upload is manual.
 
 ## Pending
 
-- Release 2.1.0: review translations, bump version, create the release note,
-  tag, publish and upload to the portal.
+- 2.1.0 has a release note with the initial-translation disclaimer. After the
+  tag, upload the ZIP to the portal; native translation review remains open.
 - Optional: real QGIS 3.28 smoke test (the ZIP declares 3.28).
 - Roadmap approved; no stage started. On request, Stage 1 is
   Backspace-to-remove-vertex for 2.1.0.

@@ -34,7 +34,7 @@ stroke across them and release.
 | Secondary button | Finishes the current stroke (like the original plugin). |
 | `Esc` | Cancels the stroke; with no stroke it deactivates the tool. |
 | No dependencies | No external Python packages; uses `qgis.PyQt`. |
-| Languages | English source UI with Spanish, Portuguese (Brazil), French, German, Italian and Indonesian catalogs. |
+| Languages | English source UI with Spanish, Portuguese (Brazil), French, German, Italian and Indonesian catalogs (initial translations; native review pending). |
 
 ### Parity with `freehandEditing`
 

@@ -5,6 +5,19 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - Preparación de 2.1.0 (14:10)
+
+### Resultado
+- Versión 2.1.0 en metadata/pyproject y CHANGELOG.
+- Nota `docs/releases/notes/v2.1.0.md` con aviso de traducciones iniciales.
+- 157 tests, QGIS 3.28/4.2 y Docker verdes.
+- ZIP 2.1.0 validado: seis `.ts` + `.qm`; SHA `b1b5f46d…`.
+
+### Siguiente
+- Tag, GitHub Release y subida manual al portal.
+
+---
+
 ## [2026-11-29] - 2.0.2 aprobado en el portal (13:40)
 
 ### Estado

@@ -52,9 +52,8 @@ make zip
 
 1. **2.0.2 is approved and public** on the portal (15 downloads). The 2.1.0
    release gate is open.
-2. **Release 2.1.0**: native-review the catalogs, bump metadata/pyproject,
-   move `[Unreleased]` to 2.1.0, create `docs/releases/notes/v2.1.0.md`, run
-   gates, tag, GitHub Release and portal upload.
+2. **Release 2.1.0**: version, note, gates and ZIP are ready. Tag/GitHub Release
+   are being published; upload `dist/freehand_digitize.2.1.0.zip` to the portal.
 3. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
    2.2.0 after 2.1.0.
 4. **English i18n base + five catalogs implemented** (unreleased). Version stays

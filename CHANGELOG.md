@@ -1,6 +1,16 @@
 # Changelog
 
-## [Unreleased]
+## [2.1.0] - 2026-11-29
+
+> Translation note: Spanish preserves the previous wording; the `pt_BR`, `fr`,
+> `de`, `it` and `id` catalogs are initial community drafts. Native review is
+> pending and feedback is welcome.
+
+### Added
+
+- English source UI with `es`, `pt_BR`, `fr`, `de`, `it` and `id` catalogs.
+- Documentation index, contribution/security/support files and templates.
+- Sample GeoJSON data and a real QGIS 3.28 CI job.
 
 ### Changed
 
@@ -8,7 +18,7 @@
   previous wording, and `pt_BR`, `fr`, `de`, `it` and `id` catalogs are included.
 - Ship the six `.ts` catalogs alongside `.qm`; add sample data and verify QGIS
   3.28 in CI.
-- Release is gated until the 2.0.x portal submissions are resolved.
+- Release gated until the 2.0.x portal submissions were resolved.
 
 ### Fixed
 
@@ -106,7 +116,8 @@ QGIS 3.28–4.x (Qt5/Qt6).
 - `supportsQt6` in `metadata.txt` (deprecated with qgis-manage 0.17; QGIS 4
   Ready is marked with `qgisMaximumVersion >= 4.0`).
 
-[Unreleased]: https://github.com/geociencio/freehand-digitize/compare/v2.0.2...HEAD
+[Unreleased]: https://github.com/geociencio/freehand-digitize/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/geociencio/freehand-digitize/compare/v2.0.2...v2.1.0
 [2.0.2]: https://github.com/geociencio/freehand-digitize/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/geociencio/freehand-digitize/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/geociencio/freehand-digitize/releases/tag/v2.0.0

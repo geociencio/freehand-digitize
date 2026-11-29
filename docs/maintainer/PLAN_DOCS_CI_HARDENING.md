@@ -1,7 +1,6 @@
 # Implementation Plan — Documentation, CI and QGIS Packaging Hardening
 
-> **Status: IMPLEMENTED (2026-11-25)** — docs, CI and packaging updated;
-> plugin version unchanged (**2.0.2**).
+> **Status: IMPLEMENTED and released in 2.1.0 (2026-11-29)**.
 >
 > Type: docs/CI/packaging | Plugin version: unchanged (**2.0.2**)
 > Date: 2026-11-22 | Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)

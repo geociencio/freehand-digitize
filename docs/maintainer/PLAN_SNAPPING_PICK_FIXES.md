@@ -1,7 +1,6 @@
 # Implementation Plan — Snapping and Difference Pick Fixes
 
-> **Status: IMPLEMENTED (2026-11-25), UNRELEASED** — fixes are in the working
-> tree for 2.1.0; no tag yet.
+> **Status: IMPLEMENTED and released in 2.1.0 (2026-11-29)**.
 >
 > Target: **2.1.0** (with the already-unreleased i18n work) | Date: 2026-11-22
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
