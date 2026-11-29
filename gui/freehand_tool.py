@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from qgis.core import QgsMessageLog, QgsPointXY
+from qgis.core import QgsDistanceArea, QgsMessageLog, QgsPointXY, QgsProject, QgsUnitTypes
 from qgis.gui import QgsMapTool, QgsRubberBand
 from qgis.PyQt.QtCore import QCoreApplication, pyqtSignal
 from qgis.PyQt.QtGui import QColor
@@ -18,10 +18,12 @@ from ..core.geometry_rules import (
     has_enough_points,
     is_supported_geometry,
 )
+from ..core.measure import format_area, format_length
 from ..core.stroke import SamplingOptions, StrokeRecorder
 from .cursor import build_pencil_cursor
 from .geometry_factory import build_geometry
 from .layer_utils import is_layer_alive
+from .measure_overlay import MeasureOverlay
 from .qt_compat import (
     KEY_CONTROL,
     KEY_ESCAPE,
@@ -34,6 +36,7 @@ from .texts import edit_mode_required_text, layer_gone_text
 
 MODE_CREATE = "create"
 MODE_RESHAPE = "reshape"
+MODE_SPLIT = "split"
 
 
 class FreehandTool(QgsMapTool):
@@ -71,10 +74,11 @@ class FreehandTool(QgsMapTool):
         super().__init__(canvas)
         self.canvas = canvas
         self.iface = iface
-        self.mode = mode if mode in (MODE_CREATE, MODE_RESHAPE) else MODE_CREATE
+        self.mode = mode if mode in (MODE_CREATE, MODE_RESHAPE, MODE_SPLIT) else MODE_CREATE
         self._sampling_store = sampling_store
         self._recorder = StrokeRecorder()
         self._rubber: QgsRubberBand | None = None
+        self._measure_overlay: MeasureOverlay | None = None
         self._layer: Any = None
         self._kind = KIND_UNKNOWN
         self._drawing = False
@@ -102,6 +106,7 @@ class FreehandTool(QgsMapTool):
         self._drawing = False
         self._recorder.reset()
         self._clear_rubber()
+        self._clear_measure()
         self._layer = None
         self._kind = KIND_UNKNOWN
 
@@ -134,10 +139,14 @@ class FreehandTool(QgsMapTool):
 
         self._layer = layer
         self._kind = (
-            KIND_LINE if self.mode == MODE_RESHAPE else geometry_kind(int(layer.geometryType()))
+            KIND_LINE
+            if self.mode in (MODE_RESHAPE, MODE_SPLIT)
+            else geometry_kind(int(layer.geometryType()))
         )
         self._drawing = True
         self._recorder = self._new_recorder()
+        if self._measure_overlay is None:
+            self._measure_overlay = MeasureOverlay(self.canvas)
 
         device = event.pos()
         map_point = event.mapPoint()
@@ -171,6 +180,7 @@ class FreehandTool(QgsMapTool):
             (device.x(), device.y()),
         ):
             self._rubber.addPoint(event.mapPoint())
+            self._update_measure(layer, event.pos())
 
     def canvasReleaseEvent(self, event: Any) -> None:  # noqa: N802 - Qt API name
         """Finish the stroke on any button release (upstream behaviour)."""
@@ -210,6 +220,36 @@ class FreehandTool(QgsMapTool):
         super().keyReleaseEvent(event)
 
     # -- helpers ----------------------------------------------------------
+    def _clear_measure(self) -> None:
+        """Hide the measurement overlay."""
+        if self._measure_overlay is not None:
+            self._measure_overlay.clear()
+
+    def _update_measure(self, layer: Any, position: Any) -> None:
+        """Update the live length/area overlay from the recorded points."""
+        if self._measure_overlay is None:
+            return
+        points = self._recorder.points
+        if len(points) < 2:
+            self._measure_overlay.clear()
+            return
+        area = QgsDistanceArea()
+        crs = layer.crs()
+        area.setSourceCrs(crs, QgsProject.instance().transformContext())
+        geographic = crs.isGeographic()
+        if geographic:
+            area.setEllipsoid(QgsProject.instance().ellipsoid() or "WGS84")
+        coords = [QgsPointXY(x, y) for x, y in points]
+        if self._kind == KIND_POLYGON and len(coords) >= 3:
+            value = area.measurePolygon(coords)
+            unit = "m²" if geographic else QgsUnitTypes.toAbbreviatedString(crs.mapUnits()) + "²"
+            text = format_area(value, unit)
+        else:
+            value = area.measureLine(coords)
+            unit = "m" if geographic else QgsUnitTypes.toAbbreviatedString(crs.mapUnits())
+            text = format_length(value, unit)
+        self._measure_overlay.set_measure(text, position)
+
     def _prepare_draw_layer(self) -> Any:
         """Return a live, supported, editable layer or warn and return None."""
         layer = self._active_layer()
@@ -256,6 +296,7 @@ class FreehandTool(QgsMapTool):
         self._drawing = False
         self._recorder.reset()
         self._clear_rubber()
+        self._clear_measure()
         self._layer = None
         self._kind = KIND_UNKNOWN
 

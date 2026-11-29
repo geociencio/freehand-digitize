@@ -30,12 +30,12 @@ Do you want to use it anyway?</source>
 ¿Quieres usarla de todos modos?</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="218" />
+            <location filename="../gui/freehand_tool.py" line="258" />
             <source>Select the layer where you want to draw first.</source>
             <translation>Selecciona primero la capa donde quieres dibujar.</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="228" />
+            <location filename="../gui/freehand_tool.py" line="268" />
             <source>This tool only draws on line or polygon layers.</source>
             <translation>Esta herramienta solo dibuja en capas de línea o polígono.</translation>
         </message>
@@ -251,27 +251,93 @@ Se desactiva con CRS geográficos, donde la simplificación siempre usa 0.</tran
             <translation>Diferencia aplicada.</translation>
         </message>
         <message>
+            <location filename="../gui/texts.py" line="305" />
             <location filename="../gui/texts.py" line="291" />
+            <source>Clip feature</source>
+            <translation>Recortar entidad</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="296" />
+            <source>Keep only the part of the target that intersects the cutter. The target is updated; the cutter is not modified.</source>
+            <translation>Conserva solo la parte de la entidad objetivo que interseca con la de corte. La objetivo se actualiza; la de corte no se modifica.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="310" />
+            <source>Freehand Digitize: clip feature</source>
+            <translation>Freehand Digitize: recortar entidad</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="315" />
+            <source>Clip applied.</source>
+            <translation>Recorte aplicado.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="320" />
+            <source>The clipped geometry is empty; the feature was not changed.</source>
+            <translation>La geometría recortada está vacía; no se modificó la entidad.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="327" />
+            <source>Layer “{name}” rejected the clip.</source>
+            <translation>La capa «{name}» rechazó el recorte.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="334" />
+            <source>The clipped geometry type is not compatible with the layer.</source>
+            <translation>El tipo de geometría recortada no es compatible con la capa.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="342" />
+            <source>Split feature</source>
+            <translation>Dividir entidad</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="347" />
+            <source>Draw a stroke across the selected feature to split it.</source>
+            <translation>Dibuja un trazo que cruce la entidad seleccionada para dividirla.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="355" />
+            <source>Select exactly one feature to split.</source>
+            <translation>Selecciona exactamente una entidad para dividir.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="360" />
+            <source>The stroke did not split the selected feature.</source>
+            <translation>El trazo no dividió la entidad seleccionada.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="367" />
+            <source>Freehand Digitize: split feature</source>
+            <translation>Freehand Digitize: dividir entidad</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="372" />
+            <source>Feature split.</source>
+            <translation>Entidad dividida.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="377" />
             <source>Freehand Digitize user guide</source>
             <translation>Guía de usuario de Freehand Digitize</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="296" />
+            <location filename="../gui/texts.py" line="382" />
             <source>Open the offline user guide in your browser.</source>
             <translation>Abre la guía de usuario offline en el navegador.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="303" />
+            <location filename="../gui/texts.py" line="389" />
             <source>The offline guide was not found; the online guide was opened instead.</source>
             <translation>No se encontró la guía offline; se abrió la guía en línea.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="311" />
+            <location filename="../gui/texts.py" line="397" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>La capa ya no está disponible; se canceló la operación.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="683" />
+            <location filename="../freehand_plugin.py" line="874" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Selecciona una capa vectorial de línea o polígono editable antes de dibujar.</translation>
         </message>

@@ -16,10 +16,10 @@
         "overall_effectiveness_score": 1.0,
         "task_completion_rate": 1.0,
         "avg_retries_per_session": 1.0,
-        "tests_ok": 161,
-        "tests_static": 161,
-        "tests_executed": 161,
-        "test_count": 161,
+        "tests_ok": 175,
+        "tests_static": 175,
+        "tests_executed": 175,
+        "test_count": 175,
         "quality_score_latest": 56.2,
         "maintainability_score": 99.9,
         "security_score": 100.0,
@@ -37,8 +37,8 @@
             "MISSING_DOCSTRING": 0,
             "MISSING_TYPE_HINTS": 0
         },
-        "tests_unit": 64,
-        "tests_integration": 97,
+        "tests_unit": 68,
+        "tests_integration": 107,
         "i18n_catalogs": [
             "es",
             "pt_BR",
@@ -66,17 +66,17 @@
         "tests_local": {
             "date": "2026-11-19",
             "command": "PYTHONPATH=.. uv run --frozen python -m unittest discover tests",
-            "result": "161 ran, 97 skipped (integration), OK"
+            "result": "175 ran, 107 skipped (integration), OK"
         },
         "tests_qgis": {
             "date": "2026-11-19",
             "command": "make test-qgis",
-            "result": "97 ran, OK (QGIS 4.2.2, Qt6)"
+            "result": "107 ran, OK (QGIS 4.2.2, Qt6)"
         },
         "tests_container": {
             "date": "2026-11-19",
             "command": "make docker-test",
-            "result": "97 ran, OK (qgis/qgis:latest, Qt5)"
+            "result": "107 ran, OK (qgis/qgis:latest, Qt5)"
         },
         "packaging": {
             "date": "2026-11-19",
@@ -87,12 +87,12 @@
         "docs_check": {
             "date": "2026-11-19",
             "command": "make docs-check",
-            "result": "43 documentation files, relative links OK"
+            "result": "44 documentation files, relative links OK"
         },
         "i18n_check": {
             "date": "2026-11-19",
             "command": "make i18n-check",
-            "result": "7 catalog tests OK; 53 messages x 6 catalogs"
+            "result": "7 catalog tests OK; 66 messages x 6 catalogs"
         },
         "github_actions": {
             "date": "2026-11-20",
@@ -103,7 +103,7 @@
         },
         "tests_qgis_328": {
             "command": "QGIS 3.28 container integration",
-            "result": "97 ran, OK (QGIS 3.28)",
+            "result": "107 ran, OK (QGIS 3.28)",
             "date": "2026-11-25"
         }
     },

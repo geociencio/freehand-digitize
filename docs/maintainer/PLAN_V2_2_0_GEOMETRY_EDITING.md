@@ -1,6 +1,7 @@
 # Implementation Plan — v2.2.0 Geometry Editing
 
-> **Status: PROPOSED** — no code changes until the user approves.
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — clip, split and live
+> measurements are in the working tree for 2.2.0; no version bump/release yet.
 >
 > Target: **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -231,7 +232,25 @@ Expected total: **~185 tests** (recalculate after implementation).
 
 ---
 
-## 12. Approval
+## 12. Results
+
+- Clip feature implemented in `gui/clip_creator.py`, reusing the target/cutter
+  dialog and pick tool.
+- Split implemented in `gui/split_creator.py` with one undo and attribute
+  preservation.
+- Live length/area overlay implemented in `core/measure.py` and
+  `gui/measure_overlay.py`.
+- Toolbar order verified: create, reshape, difference, clip, split, sampling,
+  tolerance spinbox, help.
+- Six catalogs contain 66 messages each.
+- Tests: **175** (68 unit + 107 integration); QGIS 4.2.2, QGIS 3.28 and
+  Docker/Qt5 pass.
+- ZIP temp includes help and new code; version remains 2.1.0.
+- **Commit:** to be filled after the 2.2.0 implementation commit.
+
+---
+
+## 13. Approval
 
 The plan is **PROPOSED**. Implementation starts only after approval.
 

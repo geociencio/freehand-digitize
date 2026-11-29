@@ -30,12 +30,12 @@ Do you want to use it anyway?</source>
 Deseja usá-la mesmo assim?</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="218" />
+            <location filename="../gui/freehand_tool.py" line="258" />
             <source>Select the layer where you want to draw first.</source>
             <translation>Selecione primeiro a camada onde deseja desenhar.</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="228" />
+            <location filename="../gui/freehand_tool.py" line="268" />
             <source>This tool only draws on line or polygon layers.</source>
             <translation>Esta ferramenta só desenha em camadas de linha ou polígono.</translation>
         </message>
@@ -251,27 +251,93 @@ Desativada para SRC geográficos, onde a simplificação sempre usa 0.</translat
             <translation>Diferença aplicada.</translation>
         </message>
         <message>
+            <location filename="../gui/texts.py" line="305" />
             <location filename="../gui/texts.py" line="291" />
+            <source>Clip feature</source>
+            <translation>Recortar feição</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="296" />
+            <source>Keep only the part of the target that intersects the cutter. The target is updated; the cutter is not modified.</source>
+            <translation>Mantenha apenas a parte da feição de destino que intersecta a de corte. A de destino é atualizada; a de corte não é modificada.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="310" />
+            <source>Freehand Digitize: clip feature</source>
+            <translation>Freehand Digitize: recortar feição</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="315" />
+            <source>Clip applied.</source>
+            <translation>Recorte aplicado.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="320" />
+            <source>The clipped geometry is empty; the feature was not changed.</source>
+            <translation>A geometria recortada está vazia; a feição não foi alterada.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="327" />
+            <source>Layer “{name}” rejected the clip.</source>
+            <translation>A camada “{name}” rejeitou o recorte.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="334" />
+            <source>The clipped geometry type is not compatible with the layer.</source>
+            <translation>O tipo de geometria recortada não é compatível com a camada.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="342" />
+            <source>Split feature</source>
+            <translation>Dividir feição</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="347" />
+            <source>Draw a stroke across the selected feature to split it.</source>
+            <translation>Desenhe um traço que cruze a feição selecionada para dividi-la.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="355" />
+            <source>Select exactly one feature to split.</source>
+            <translation>Selecione exatamente uma feição para dividir.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="360" />
+            <source>The stroke did not split the selected feature.</source>
+            <translation>O traço não dividiu a feição selecionada.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="367" />
+            <source>Freehand Digitize: split feature</source>
+            <translation>Freehand Digitize: dividir feição</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="372" />
+            <source>Feature split.</source>
+            <translation>Feição dividida.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="377" />
             <source>Freehand Digitize user guide</source>
             <translation>Guia do usuário do Freehand Digitize</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="296" />
+            <location filename="../gui/texts.py" line="382" />
             <source>Open the offline user guide in your browser.</source>
             <translation>Abre o guia do usuário offline no navegador.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="303" />
+            <location filename="../gui/texts.py" line="389" />
             <source>The offline guide was not found; the online guide was opened instead.</source>
             <translation>O guia offline não foi encontrado; o guia online foi aberto.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="311" />
+            <location filename="../gui/texts.py" line="397" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>A camada não está mais disponível; a operação foi cancelada.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="683" />
+            <location filename="../freehand_plugin.py" line="874" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Selecione uma camada vetorial de linha ou polígono editável antes de desenhar.</translation>
         </message>

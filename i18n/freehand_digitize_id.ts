@@ -30,12 +30,12 @@ Do you want to use it anyway?</source>
 Apakah Anda tetap ingin menggunakannya?</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="218" />
+            <location filename="../gui/freehand_tool.py" line="258" />
             <source>Select the layer where you want to draw first.</source>
             <translation>Pilih lapisan tempat Anda ingin menggambar terlebih dahulu.</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="228" />
+            <location filename="../gui/freehand_tool.py" line="268" />
             <source>This tool only draws on line or polygon layers.</source>
             <translation>Alat ini hanya menggambar pada lapisan garis atau poligon.</translation>
         </message>
@@ -251,27 +251,93 @@ Dinonaktifkan untuk CRS geografis, di mana penyederhanaan selalu menggunakan 0.<
             <translation>Selisih diterapkan.</translation>
         </message>
         <message>
+            <location filename="../gui/texts.py" line="305" />
             <location filename="../gui/texts.py" line="291" />
+            <source>Clip feature</source>
+            <translation>Pangkas fitur</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="296" />
+            <source>Keep only the part of the target that intersects the cutter. The target is updated; the cutter is not modified.</source>
+            <translation>Pertahankan hanya bagian fitur target yang berpotongan dengan fitur pemotong. Fitur target diperbarui; fitur pemotong tidak diubah.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="310" />
+            <source>Freehand Digitize: clip feature</source>
+            <translation>Freehand Digitize: pangkas fitur</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="315" />
+            <source>Clip applied.</source>
+            <translation>Pemangkasan diterapkan.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="320" />
+            <source>The clipped geometry is empty; the feature was not changed.</source>
+            <translation>Geometri hasil pemangkasan kosong; fitur tidak diubah.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="327" />
+            <source>Layer “{name}” rejected the clip.</source>
+            <translation>Lapisan “{name}” menolak pemangkasan.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="334" />
+            <source>The clipped geometry type is not compatible with the layer.</source>
+            <translation>Jenis geometri hasil pemangkasan tidak kompatibel dengan lapisan.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="342" />
+            <source>Split feature</source>
+            <translation>Pisahkan fitur</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="347" />
+            <source>Draw a stroke across the selected feature to split it.</source>
+            <translation>Gambar goresan yang melintasi fitur yang dipilih untuk memisahkannya.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="355" />
+            <source>Select exactly one feature to split.</source>
+            <translation>Pilih tepat satu fitur untuk dipisahkan.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="360" />
+            <source>The stroke did not split the selected feature.</source>
+            <translation>Goresan tidak memisahkan fitur yang dipilih.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="367" />
+            <source>Freehand Digitize: split feature</source>
+            <translation>Freehand Digitize: pisahkan fitur</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="372" />
+            <source>Feature split.</source>
+            <translation>Fitur dipisahkan.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="377" />
             <source>Freehand Digitize user guide</source>
             <translation>Panduan pengguna Freehand Digitize</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="296" />
+            <location filename="../gui/texts.py" line="382" />
             <source>Open the offline user guide in your browser.</source>
             <translation>Buka panduan pengguna offline di browser.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="303" />
+            <location filename="../gui/texts.py" line="389" />
             <source>The offline guide was not found; the online guide was opened instead.</source>
             <translation>Panduan offline tidak ditemukan; panduan online telah dibuka.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="311" />
+            <location filename="../gui/texts.py" line="397" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>Lapisan tidak lagi tersedia; operasi dibatalkan.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="683" />
+            <location filename="../freehand_plugin.py" line="874" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Pilih lapisan vektor garis atau poligon yang dapat diedit sebelum menggambar.</translation>
         </message>

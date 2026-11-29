@@ -282,7 +282,27 @@ Technical messages are written to the QGIS message log with the
 
 ---
 
-## 12. Getting help
+## 12. Clip, split and live measurements
+
+### Clip feature
+
+Select two features, or click the target and then the cutter, and choose **Clip
+feature**. The target is replaced by its intersection with the cutter; the
+cutter is not modified. The result must keep the layer geometry type.
+
+### Split feature
+
+Select exactly one line or polygon, activate **Split feature**, and draw a stroke
+across it. The original attributes are copied to the new parts and the operation
+is one undo command.
+
+### Live measurements
+
+While drawing, a small overlay shows the current length (line) or area (polygon).
+It is hidden when the stroke finishes or is cancelled and does not change the
+stored geometry.
+
+## 13. Getting help
 
 Use the **Help** button in the Freehand Digitize toolbar, or **Help → Plugins →
 Freehand Digitize user guide**. QGIS opens the bundled offline guide; if it is
@@ -290,7 +310,7 @@ missing, the GitHub guide opens instead.
 
 ---
 
-## 13. Known limitations
+## 14. Known limitations
 
 - **UI languages**: English is the source language; Spanish, Portuguese (Brazil),
   French, German, Italian and Indonesian catalogs are included.

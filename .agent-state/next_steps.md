@@ -56,8 +56,8 @@ make zip
    upload `dist/freehand_digitize.2.1.0.zip` at plugins.qgis.org.
 3. **Help/user-guide action implemented** (unreleased 2.2.0), offline HTML
    with GitHub fallback; package includes `help/index-en.html`.
-4. **v2.2.0 plan PROPOSED**: clip, split and live length/area
-   (`docs/maintainer/PLAN_V2_2_0_GEOMETRY_EDITING.md`).
+4. **v2.2.0 implemented** (unreleased): clip, split and live length/area;
+   release after 2.1.0 portal approval.
 5. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
    2.2.0 after 2.1.0 portal approval.
 6. **English i18n base + five catalogs implemented** (unreleased). Version stays

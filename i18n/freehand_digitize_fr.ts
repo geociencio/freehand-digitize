@@ -30,12 +30,12 @@ Do you want to use it anyway?</source>
 Voulez-vous l'utiliser quand même ?</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="218" />
+            <location filename="../gui/freehand_tool.py" line="258" />
             <source>Select the layer where you want to draw first.</source>
             <translation>Sélectionnez d'abord la couche dans laquelle vous voulez dessiner.</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="228" />
+            <location filename="../gui/freehand_tool.py" line="268" />
             <source>This tool only draws on line or polygon layers.</source>
             <translation>Cet outil ne dessine que sur des couches de lignes ou de polygones.</translation>
         </message>
@@ -251,27 +251,93 @@ Désactivée pour les CRS géographiques, où la simplification utilise toujours
             <translation>Différence appliquée.</translation>
         </message>
         <message>
+            <location filename="../gui/texts.py" line="305" />
             <location filename="../gui/texts.py" line="291" />
+            <source>Clip feature</source>
+            <translation>Découper l'entité</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="296" />
+            <source>Keep only the part of the target that intersects the cutter. The target is updated; the cutter is not modified.</source>
+            <translation>Conservez uniquement la partie de l'entité cible qui intersecte l'entité de découpe. La cible est mise à jour ; celle de découpe n'est pas modifiée.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="310" />
+            <source>Freehand Digitize: clip feature</source>
+            <translation>Freehand Digitize : découper l'entité</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="315" />
+            <source>Clip applied.</source>
+            <translation>Découpe appliquée.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="320" />
+            <source>The clipped geometry is empty; the feature was not changed.</source>
+            <translation>La géométrie découpée est vide ; l'entité n'a pas été modifiée.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="327" />
+            <source>Layer “{name}” rejected the clip.</source>
+            <translation>La couche « {name} » a rejeté la découpe.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="334" />
+            <source>The clipped geometry type is not compatible with the layer.</source>
+            <translation>Le type de géométrie découpée n'est pas compatible avec la couche.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="342" />
+            <source>Split feature</source>
+            <translation>Diviser l'entité</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="347" />
+            <source>Draw a stroke across the selected feature to split it.</source>
+            <translation>Dessinez un tracé traversant l'entité sélectionnée pour la diviser.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="355" />
+            <source>Select exactly one feature to split.</source>
+            <translation>Sélectionnez exactement une entité à diviser.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="360" />
+            <source>The stroke did not split the selected feature.</source>
+            <translation>Le tracé n'a pas divisé l'entité sélectionnée.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="367" />
+            <source>Freehand Digitize: split feature</source>
+            <translation>Freehand Digitize : diviser l'entité</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="372" />
+            <source>Feature split.</source>
+            <translation>Entité divisée.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="377" />
             <source>Freehand Digitize user guide</source>
             <translation>Guide d'utilisation de Freehand Digitize</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="296" />
+            <location filename="../gui/texts.py" line="382" />
             <source>Open the offline user guide in your browser.</source>
             <translation>Ouvre le guide d'utilisation hors ligne dans le navigateur.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="303" />
+            <location filename="../gui/texts.py" line="389" />
             <source>The offline guide was not found; the online guide was opened instead.</source>
             <translation>Le guide hors ligne est introuvable ; le guide en ligne a été ouvert.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="311" />
+            <location filename="../gui/texts.py" line="397" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>La couche n'est plus disponible ; l'opération a été annulée.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="683" />
+            <location filename="../freehand_plugin.py" line="874" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Sélectionnez une couche vectorielle de lignes ou de polygones modifiable avant de dessiner.</translation>
         </message>

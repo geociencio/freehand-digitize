@@ -30,12 +30,12 @@ Do you want to use it anyway?</source>
 Möchten Sie sie trotzdem verwenden?</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="218" />
+            <location filename="../gui/freehand_tool.py" line="258" />
             <source>Select the layer where you want to draw first.</source>
             <translation>Wählen Sie zuerst den Layer aus, in dem Sie zeichnen möchten.</translation>
         </message>
         <message>
-            <location filename="../gui/freehand_tool.py" line="228" />
+            <location filename="../gui/freehand_tool.py" line="268" />
             <source>This tool only draws on line or polygon layers.</source>
             <translation>Dieses Werkzeug zeichnet nur auf Linien- oder Polygon-Layern.</translation>
         </message>
@@ -251,27 +251,93 @@ Bei geografischen KBS deaktiviert, wo die Vereinfachung immer 0 verwendet.</tran
             <translation>Differenz angewendet.</translation>
         </message>
         <message>
+            <location filename="../gui/texts.py" line="305" />
             <location filename="../gui/texts.py" line="291" />
+            <source>Clip feature</source>
+            <translation>Objekt zuschneiden</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="296" />
+            <source>Keep only the part of the target that intersects the cutter. The target is updated; the cutter is not modified.</source>
+            <translation>Behalten Sie nur den Teil des Zielobjekts, der das Schneideobjekt schneidet. Das Ziel wird aktualisiert; das Schneideobjekt wird nicht verändert.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="310" />
+            <source>Freehand Digitize: clip feature</source>
+            <translation>Freehand Digitize: Objekt zuschneiden</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="315" />
+            <source>Clip applied.</source>
+            <translation>Zuschnitt angewendet.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="320" />
+            <source>The clipped geometry is empty; the feature was not changed.</source>
+            <translation>Die zugeschnittene Geometrie ist leer; das Objekt wurde nicht verändert.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="327" />
+            <source>Layer “{name}” rejected the clip.</source>
+            <translation>Der Layer „{name}“ hat den Zuschnitt abgelehnt.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="334" />
+            <source>The clipped geometry type is not compatible with the layer.</source>
+            <translation>Der Geometrietyp des Zuschnitts ist nicht mit dem Layer kompatibel.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="342" />
+            <source>Split feature</source>
+            <translation>Objekt teilen</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="347" />
+            <source>Draw a stroke across the selected feature to split it.</source>
+            <translation>Zeichnen Sie einen Strich über das ausgewählte Objekt, um es zu teilen.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="355" />
+            <source>Select exactly one feature to split.</source>
+            <translation>Wählen Sie genau ein Objekt zum Teilen aus.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="360" />
+            <source>The stroke did not split the selected feature.</source>
+            <translation>Der Strich hat das ausgewählte Objekt nicht geteilt.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="367" />
+            <source>Freehand Digitize: split feature</source>
+            <translation>Freehand Digitize: Objekt teilen</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="372" />
+            <source>Feature split.</source>
+            <translation>Objekt geteilt.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="377" />
             <source>Freehand Digitize user guide</source>
             <translation>Freehand Digitize Benutzerhandbuch</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="296" />
+            <location filename="../gui/texts.py" line="382" />
             <source>Open the offline user guide in your browser.</source>
             <translation>Öffnet das Offline-Benutzerhandbuch im Browser.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="303" />
+            <location filename="../gui/texts.py" line="389" />
             <source>The offline guide was not found; the online guide was opened instead.</source>
             <translation>Das Offline-Handbuch wurde nicht gefunden; das Online-Handbuch wurde geöffnet.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="311" />
+            <location filename="../gui/texts.py" line="397" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>Der Layer ist nicht mehr verfügbar; der Vorgang wurde abgebrochen.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="683" />
+            <location filename="../freehand_plugin.py" line="874" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Wählen Sie vor dem Zeichnen einen bearbeitbaren Vektorlayer mit Linien oder Polygonen aus.</translation>
         </message>

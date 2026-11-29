@@ -177,6 +177,23 @@ class TestFreehandDigitizePlugin(unittest.TestCase):
         self.assertIsNone(self.plugin._difference_pick_tool)
         self.iface.setActiveLayer(self.layer)
 
+    def test_toolbar_order(self) -> None:
+        """The approved 2.2.0 toolbar order is preserved."""
+        labels = [a.text() for a in self.plugin._toolbar.actions()]
+        self.assertEqual(
+            labels,
+            [
+                "Freehand digitize",
+                "Reshape feature",
+                "Feature difference",
+                "Clip feature",
+                "Split feature",
+                "Sampling settings",
+                "",
+                "Freehand Digitize user guide",
+            ],
+        )
+
     def test_help_action_is_in_toolbar_and_help_menu(self) -> None:
         """The help action is discoverable in both locations."""
         self.assertIsNotNone(self.plugin.help_action)

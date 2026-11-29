@@ -286,6 +286,92 @@ def difference_applied_text() -> str:
     return QCoreApplication.translate("FreehandDigitize", "Difference applied.")
 
 
+def clip_action_text() -> str:
+    """Return the clip action text."""
+    return QCoreApplication.translate("FreehandDigitize", "Clip feature")
+
+
+def clip_action_tooltip() -> str:
+    """Return the clip action tooltip."""
+    return QCoreApplication.translate(
+        "FreehandDigitize",
+        "Keep only the part of the target that intersects the cutter. The target "
+        "is updated; the cutter is not modified.",
+    )
+
+
+def clip_dialog_title() -> str:
+    """Return the clip dialog title."""
+    return QCoreApplication.translate("FreehandDigitize", "Clip feature")
+
+
+def clip_edit_command_text() -> str:
+    """Return the undo-stack label for a clip operation."""
+    return QCoreApplication.translate("FreehandDigitize", "Freehand Digitize: clip feature")
+
+
+def clip_applied_text() -> str:
+    """Return the information message after a successful clip."""
+    return QCoreApplication.translate("FreehandDigitize", "Clip applied.")
+
+
+def clip_empty_text() -> str:
+    """Return the warning for an empty clip result."""
+    return QCoreApplication.translate(
+        "FreehandDigitize", "The clipped geometry is empty; the feature was not changed."
+    )
+
+
+def clip_rejected_text(name: str) -> str:
+    """Return the warning for a provider-rejected clip."""
+    return QCoreApplication.translate(
+        "FreehandDigitize", "Layer “{name}” rejected the clip."
+    ).format(name=name)
+
+
+def clip_type_text() -> str:
+    """Return the warning for an incompatible clip geometry type."""
+    return QCoreApplication.translate(
+        "FreehandDigitize",
+        "The clipped geometry type is not compatible with the layer.",
+    )
+
+
+def split_action_text() -> str:
+    """Return the split action text."""
+    return QCoreApplication.translate("FreehandDigitize", "Split feature")
+
+
+def split_action_tooltip() -> str:
+    """Return the split action tooltip."""
+    return QCoreApplication.translate(
+        "FreehandDigitize",
+        "Draw a stroke across the selected feature to split it.",
+    )
+
+
+def split_select_one_text() -> str:
+    """Return the warning shown without exactly one selected feature."""
+    return QCoreApplication.translate("FreehandDigitize", "Select exactly one feature to split.")
+
+
+def split_no_result_text() -> str:
+    """Return the warning shown when the stroke cannot split the feature."""
+    return QCoreApplication.translate(
+        "FreehandDigitize", "The stroke did not split the selected feature."
+    )
+
+
+def split_edit_command_text() -> str:
+    """Return the undo-stack label for a split operation."""
+    return QCoreApplication.translate("FreehandDigitize", "Freehand Digitize: split feature")
+
+
+def split_applied_text() -> str:
+    """Return the information message after a successful split."""
+    return QCoreApplication.translate("FreehandDigitize", "Feature split.")
+
+
 def help_action_text() -> str:
     """Return the help action text."""
     return QCoreApplication.translate("FreehandDigitize", "Freehand Digitize user guide")

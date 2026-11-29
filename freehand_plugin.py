@@ -36,20 +36,24 @@ from .core.constants import (
 )
 from .core.geometry_rules import effective_tolerance, is_supported_geometry
 from .core.settings import SamplingStore, ToleranceStore
+from .gui.clip_creator import ClipCreator
 from .gui.difference_creator import DifferenceCreator
 from .gui.difference_dialog import DifferenceDialog
 from .gui.difference_pick_tool import DifferencePickTool
 from .gui.feature_creator import FeatureCreator
-from .gui.freehand_tool import MODE_RESHAPE, FreehandTool
+from .gui.freehand_tool import MODE_RESHAPE, MODE_SPLIT, FreehandTool
 from .gui.help import open_help
 from .gui.i18n import install_translations, remove_translations
 from .gui.layer_utils import is_layer_alive
 from .gui.qt_compat import QAction, exec_dialog
 from .gui.reshape_creator import ReshapeCreator
 from .gui.sampling_dialog import SamplingDialog
+from .gui.split_creator import SplitCreator
 from .gui.texts import (
     action_text,
     action_tooltip,
+    clip_action_text,
+    clip_action_tooltip,
     difference_action_text,
     difference_action_tooltip,
     difference_pick_cutter_text,
@@ -64,6 +68,8 @@ from .gui.texts import (
     reshape_action_tooltip,
     sampling_action_text,
     sampling_action_tooltip,
+    split_action_text,
+    split_action_tooltip,
     tolerance_tooltip,
     tolerance_tooltip_geographic,
 )
@@ -84,17 +90,26 @@ class FreehandDigitizePlugin:
         self.canvas = iface.mapCanvas()
         self.action = None
         self.reshape_action = None
+        self.split_action = None
         self.sampling_action = None
         self.difference_action = None
+        self.clip_action = None
+        self.split_action = None
         self.help_action = None
         self._help_in_help_menu = False
         self.spinbox = None
         self.spinbox_action = None
         self.tool = None
         self.reshape_tool = None
+        self.split_tool = None
+        self.split_tool = None
         self._creator = None
         self._reshape_creator = None
+        self._split_creator = None
         self._difference_creator = None
+        self._clip_creator = None
+        self._clip_pick_tool = None
+        self._clip_pick_layer = None
         self._difference_pick_tool = None
         self._difference_pick_layer = None
         self._toolbar = None
@@ -116,7 +131,9 @@ class FreehandDigitizePlugin:
         self._sampling_store = SamplingStore(self._settings)
         self._creator = FeatureCreator(self.iface, self._settings)
         self._reshape_creator = ReshapeCreator(self.iface)
+        self._split_creator = SplitCreator(self.iface)
         self._difference_creator = DifferenceCreator(self.iface)
+        self._clip_creator = ClipCreator(self.iface)
 
         self.tool = FreehandTool(self.canvas, self.iface, sampling_store=self._sampling_store)
         self.tool.geometryFinished.connect(self._on_geometry_finished)
@@ -127,6 +144,13 @@ class FreehandDigitizePlugin:
             sampling_store=self._sampling_store,
         )
         self.reshape_tool.geometryFinished.connect(self._on_reshape_finished)
+        self.split_tool = FreehandTool(
+            self.canvas,
+            self.iface,
+            mode=MODE_SPLIT,
+            sampling_store=self._sampling_store,
+        )
+        self.split_tool.geometryFinished.connect(self._on_split_finished)
 
         self.action = self._make_action(
             "mActionCaptureLine.svg",
@@ -140,6 +164,12 @@ class FreehandDigitizePlugin:
             reshape_action_tooltip(),
             "freehandDigitizeReshapeAction",
         )
+        self.split_action = self._make_action(
+            "mActionSplitFeatures.svg",
+            split_action_text(),
+            split_action_tooltip(),
+            "freehandDigitizeSplitAction",
+        )
         self.sampling_action = self._make_action(
             "mActionOptions.svg",
             sampling_action_text(),
@@ -152,6 +182,12 @@ class FreehandDigitizePlugin:
             difference_action_tooltip(),
             "freehandDigitizeDifferenceAction",
         )
+        self.clip_action = self._make_action(
+            "mActionClip.svg",
+            clip_action_text(),
+            clip_action_tooltip(),
+            "freehandDigitizeClipAction",
+        )
         self.help_action = self._make_action(
             "mActionHelpContents.svg",
             help_action_text(),
@@ -161,27 +197,41 @@ class FreehandDigitizePlugin:
         self.help_action.setCheckable(False)
         self.action.triggered.connect(self._on_action_triggered)
         self.reshape_action.triggered.connect(self._on_reshape_triggered)
+        self.split_action.triggered.connect(self._on_split_triggered)
         self.sampling_action.triggered.connect(self._on_sampling_settings)
         self.difference_action.triggered.connect(self._on_difference_triggered)
+        self.clip_action.triggered.connect(self._on_clip_triggered)
         self.help_action.triggered.connect(self._on_help_triggered)
         self.tool.setAction(self.action)
         self.reshape_tool.setAction(self.reshape_action)
+        self.split_tool.setAction(self.split_action)
 
         self._toolbar = self.iface.digitizeToolBar()
         if self._toolbar is None:
             self._toolbar = self.iface.addToolBar(TOOLBAR_NAME)
             self._toolbar.setObjectName("FreehandDigitizeToolbar")
             self._own_toolbar = True
-        self._toolbar.addAction(self.action)
-        self._toolbar.addAction(self.reshape_action)
-        self._toolbar.addAction(self.sampling_action)
-        self._toolbar.addAction(self.difference_action)
+        for action in (
+            self.action,
+            self.reshape_action,
+            self.difference_action,
+            self.clip_action,
+            self.split_action,
+            self.sampling_action,
+        ):
+            self._toolbar.addAction(action)
+        for action in (
+            self.action,
+            self.reshape_action,
+            self.difference_action,
+            self.clip_action,
+            self.split_action,
+            self.sampling_action,
+            self.help_action,
+        ):
+            self.iface.addPluginToVectorMenu(MENU_NAME, action)
+        self._create_spinbox()
         self._toolbar.addAction(self.help_action)
-        self.iface.addPluginToVectorMenu(MENU_NAME, self.action)
-        self.iface.addPluginToVectorMenu(MENU_NAME, self.reshape_action)
-        self.iface.addPluginToVectorMenu(MENU_NAME, self.sampling_action)
-        self.iface.addPluginToVectorMenu(MENU_NAME, self.difference_action)
-        self.iface.addPluginToVectorMenu(MENU_NAME, self.help_action)
         try:
             help_menu = self.iface.pluginHelpMenu()
         except (AttributeError, RuntimeError, TypeError):
@@ -190,7 +240,6 @@ class FreehandDigitizePlugin:
             help_menu.addAction(self.help_action)
             self._help_in_help_menu = True
 
-        self._create_spinbox()
         self.iface.currentLayerChanged.connect(self._on_current_layer_changed)
         self.canvas.mapToolSet.connect(self._on_map_tool_set)
         self._on_current_layer_changed()
@@ -200,6 +249,8 @@ class FreehandDigitizePlugin:
         self._disconnect_signals()
         self._deactivate_tool()
         self._deactivate_difference()
+        self._deactivate_clip()
+        self._deactivate_tool()
         self._cleanup_tools()
         self._cleanup_actions()
         self._remove_translator()
@@ -217,11 +268,12 @@ class FreehandDigitizePlugin:
 
     def _cleanup_tools(self) -> None:
         """Cancel and release both map tools."""
-        for tool in (self.tool, self.reshape_tool):
+        for tool in (self.tool, self.reshape_tool, self.split_tool):
             if tool is not None:
                 tool.cancel_stroke()
         self.tool = None
         self.reshape_tool = None
+        self.split_tool = None
 
     def _remove_help_menu_action(self) -> None:
         """Remove the help action from the plugin Help menu, if present."""
@@ -248,6 +300,8 @@ class FreehandDigitizePlugin:
             self.reshape_action,
             self.sampling_action,
             self.difference_action,
+            self.clip_action,
+            self.split_action,
             self.help_action,
         ):
             if action is not None:
@@ -257,8 +311,11 @@ class FreehandDigitizePlugin:
                 action.deleteLater()
         self.action = None
         self.reshape_action = None
+        self.split_action = None
         self.sampling_action = None
         self.difference_action = None
+        self.clip_action = None
+        self.split_action = None
         self.help_action = None
 
         if self._own_toolbar and self._toolbar is not None:
@@ -315,9 +372,30 @@ class FreehandDigitizePlugin:
         self._set_checked(self.reshape_action, True)
         self._update_ui_state()
 
+    def _on_split_triggered(self, checked: bool) -> None:
+        """Activate or deactivate the split tool."""
+        if checked:
+            self._activate_split_tool()
+        else:
+            self._deactivate_tool()
+
+    def _activate_split_tool(self) -> None:
+        """Validate the layer and install the split tool."""
+        if self.split_tool is None:
+            return
+        layer = self.iface.activeLayer()
+        if not self._is_drawable(layer):
+            self._set_checked(self.split_action, False)
+            self._warn(self._activation_warning(layer))
+            self._update_ui_state()
+            return
+        self.canvas.setMapTool(self.split_tool)
+        self._set_checked(self.split_action, True)
+        self._update_ui_state()
+
     def _deactivate_tool(self) -> None:
         """Cancel strokes, unset the active map tool and uncheck both actions."""
-        for tool in (self.tool, self.reshape_tool):
+        for tool in (self.tool, self.reshape_tool, self.split_tool):
             if tool is not None:
                 tool.cancel_stroke()
                 try:
@@ -327,6 +405,7 @@ class FreehandDigitizePlugin:
                     pass
         self._set_checked(self.action, False)
         self._set_checked(self.reshape_action, False)
+        self._set_checked(self.split_action, False)
 
     def _on_map_tool_set(self, new_tool, old_tool=None) -> None:  # noqa: ARG002
         """Keep both action check states in sync with the canvas tool."""
@@ -336,6 +415,10 @@ class FreehandDigitizePlugin:
             self.reshape_action.setChecked(new_tool is self.reshape_tool)
         if self.difference_action is not None:
             self.difference_action.setChecked(new_tool is self._difference_pick_tool)
+        if self.clip_action is not None:
+            self.clip_action.setChecked(new_tool is self._clip_pick_tool)
+        if self.split_action is not None:
+            self.split_action.setChecked(new_tool is self.split_tool)
 
     def _on_geometry_finished(self, geometry, layer) -> None:
         """Create the feature for a finished creation stroke."""
@@ -362,6 +445,16 @@ class FreehandDigitizePlugin:
             self._set_checked(self.reshape_action, False)
             return
         self._reshape_creator.reshape(layer, geometry)
+
+    def _on_split_finished(self, geometry, layer) -> None:
+        """Split the selected feature with the finished stroke."""
+        if self._split_creator is None:
+            return
+        if not is_layer_alive(layer):
+            self._warn(layer_gone_text())
+            self._set_checked(self.split_action, False)
+            return
+        self._split_creator.split(layer, geometry)
 
     def _on_help_triggered(self, _checked: bool = False) -> None:
         """Open the offline user guide."""
@@ -469,6 +562,94 @@ class FreehandDigitizePlugin:
         self._difference_pick_tool = None
         self._difference_pick_layer = None
 
+    # -- clip -------------------------------------------------------------
+    def _on_clip_triggered(self, checked: bool) -> None:
+        """Start the clip dialog or the mouse pick tool."""
+        if checked:
+            self._activate_clip()
+        else:
+            self._deactivate_clip()
+
+    def _activate_clip(self) -> None:
+        """Use the selected pair or activate the pick tool."""
+        layer = self.iface.activeLayer()
+        if not self._is_drawable(layer):
+            self._set_checked(self.clip_action, False)
+            self._warn(self._activation_warning(layer))
+            self._update_ui_state()
+            return
+        selected = layer.selectedFeatureIds()
+        if len(selected) == 2:
+            self._open_clip_dialog(layer, selected)
+            self._set_checked(self.clip_action, False)
+            return
+        self._start_clip_pick(layer)
+
+    def _start_clip_pick(self, layer) -> None:
+        """Activate the two-click pick tool for clip."""
+        self._deactivate_clip_pick()
+        tool = DifferencePickTool(self.canvas, layer)
+        tool.targetPicked.connect(self._on_clip_target_picked)
+        tool.featuresPicked.connect(self._on_clip_features_picked)
+        tool.duplicateTarget.connect(self._on_difference_duplicate)
+        tool.pickCancelled.connect(self._on_clip_cancelled)
+        self._clip_pick_tool = tool
+        self._clip_pick_layer = layer
+        self.canvas.setMapTool(tool)
+        self._set_checked(self.clip_action, True)
+        self._info(difference_pick_target_text())
+
+    def _on_clip_target_picked(self, _feature_id: int) -> None:
+        """Ask for the cutter after the target click."""
+        self._info(difference_pick_cutter_text())
+
+    def _on_clip_features_picked(self, target_id: int, cutter_id: int) -> None:
+        """Open the clip dialog for the two picked features."""
+        layer = self._clip_pick_layer
+        if layer is None:
+            self._deactivate_clip()
+            return
+        self._open_clip_dialog(layer, [target_id, cutter_id])
+        self._deactivate_clip()
+
+    def _on_clip_cancelled(self) -> None:
+        """Cancel the clip pick."""
+        self._deactivate_clip()
+
+    def _open_clip_dialog(self, layer, feature_ids: list[int]) -> None:
+        """Show the target/cutter dialog and apply the clip."""
+        if self._clip_creator is None:
+            return
+        if not is_layer_alive(layer):
+            self._warn(layer_gone_text())
+            return
+        dialog = DifferenceDialog(layer, feature_ids, self.iface.mainWindow(), operation="clip")
+        if exec_dialog(dialog) and dialog.target_id is not None:
+            self._clip_creator.apply(layer, dialog.target_id, dialog.cutter_id or 0)
+
+    def _deactivate_clip(self) -> None:
+        """Cancel the clip pick and uncheck the action."""
+        self._deactivate_clip_pick()
+        self._set_checked(self.clip_action, False)
+
+    def _deactivate_clip_pick(self) -> None:
+        """Release the clip pick tool."""
+        tool = self._clip_pick_tool
+        if tool is not None:
+            tool.reset()
+            self._disconnect(tool.targetPicked, self._on_clip_target_picked)
+            self._disconnect(tool.featuresPicked, self._on_clip_features_picked)
+            self._disconnect(tool.duplicateTarget, self._on_difference_duplicate)
+            self._disconnect(tool.pickCancelled, self._on_clip_cancelled)
+            try:
+                if self.canvas.mapTool() is tool:
+                    self.canvas.unsetMapTool(tool)
+            except (AttributeError, RuntimeError):
+                pass
+            tool.deleteLater()
+        self._clip_pick_tool = None
+        self._clip_pick_layer = None
+
     # -- tolerance spinbox ------------------------------------------------
     def _make_action(
         self,
@@ -569,17 +750,25 @@ class FreehandDigitizePlugin:
         self._update_ui_state()
 
     # -- UI state ---------------------------------------------------------
+    def _set_tool_actions_enabled(self, enabled: bool) -> None:
+        """Enable/disable every drawing and editing action."""
+        for action in (
+            self.action,
+            self.reshape_action,
+            self.difference_action,
+            self.clip_action,
+            self.split_action,
+        ):
+            if action is not None:
+                action.setEnabled(enabled)
+
     def _update_ui_state(self, *_args) -> None:
         """Enable the actions and spinbox according to the active layer."""
         if self.action is None:
             return
         layer = self.iface.activeLayer()
         drawable = self._is_drawable(layer)
-        self.action.setEnabled(drawable)
-        if self.reshape_action is not None:
-            self.reshape_action.setEnabled(drawable)
-        if self.difference_action is not None:
-            self.difference_action.setEnabled(drawable)
+        self._set_tool_actions_enabled(drawable)
 
         geographic = self._is_geographic(layer)
         tolerance_enabled = drawable and not geographic
@@ -593,6 +782,7 @@ class FreehandDigitizePlugin:
 
         if not drawable:
             self._deactivate_difference()
+            self._deactivate_clip()
             if self._any_action_checked():
                 self._deactivate_tool()
 

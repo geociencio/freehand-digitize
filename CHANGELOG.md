@@ -4,6 +4,9 @@
 
 ### Added
 
+- Clip feature: intersect the target with a selected or mouse-picked cutter.
+- Split a selected line/polygon with a stroke; attributes preserved, one undo.
+- Live length/area overlay while drawing.
 - Offline Help action opening the bundled `help/index-en.html`, with a GitHub
   fallback and toolbar/Help/Vector menu entries.
 

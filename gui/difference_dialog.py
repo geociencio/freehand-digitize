@@ -15,6 +15,7 @@ from qgis.PyQt.QtWidgets import (
 )
 
 from .texts import (
+    clip_dialog_title,
     difference_apply_text,
     difference_cutter_label,
     difference_dialog_title,
@@ -38,17 +39,20 @@ class DifferenceDialog(QDialog):
         layer: Any,
         feature_ids: list[int],
         parent: Any = None,
+        operation: str = "difference",
     ) -> None:
         super().__init__(parent)
         self._layer = layer
         self._ids = list(feature_ids)
+        self._operation = operation
         self.target_id: int | None = None
         self.cutter_id: int | None = None
         self._build_ui()
 
     def _build_ui(self) -> None:
         """Build the two feature combos and the buttons."""
-        self.setWindowTitle(difference_dialog_title())
+        title = clip_dialog_title() if self._operation == "clip" else difference_dialog_title()
+        self.setWindowTitle(title)
         layout = QVBoxLayout(self)
         form = QFormLayout()
 

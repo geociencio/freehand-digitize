@@ -22,6 +22,9 @@ stroke across them and release.
 | Sampling settings | One vertex every N **pixels** or N **layer units**; a geographic CRS warns that layer units are degrees. |
 | Edit-session aware | Create/reshape are enabled only while the layer is in edit mode; stopping editing cancels the stroke. |
 | Feature difference | Select two features, or click the target and cutter, to subtract one from the other; one undo command. |
+| Clip feature | Keep only the part of the target that intersects the cutter; one undo command. |
+| Split feature | Split one selected line/polygon with a stroke; attributes preserved. |
+| Live measurements | Show length or area while drawing; hidden on finish/cancel. |
 | Simplification tolerance | `QDoubleSpinBox` 0–5, 3 decimals, step 0.1; persisted between sessions. |
 | Geographic CRS | The tolerance is disabled and 0 is applied (degrees are not metres). |
 | `Ctrl` snapping | Snaps the first and last vertex to existing vertices (QGIS snapping engine). |
@@ -225,7 +228,7 @@ The `uv` modernization guide is in
 - [Snapping and difference pick fixes](docs/maintainer/PLAN_SNAPPING_PICK_FIXES.md)
 - [Documentation, CI and packaging hardening](docs/maintainer/PLAN_DOCS_CI_HARDENING.md)
 - [Help / user guide action](docs/maintainer/PLAN_HELP_ACTION.md)
-- [v2.2.0 geometry editing (proposed)](docs/maintainer/PLAN_V2_2_0_GEOMETRY_EDITING.md)
+- [v2.2.0 geometry editing](docs/maintainer/PLAN_V2_2_0_GEOMETRY_EDITING.md)
 - [Documentation style guide](docs/maintainer/DOCS_STYLE_GUIDE.md)
 - [Commit guidelines](docs/maintainer/COMMIT_GUIDELINES.md)
 - [User guide conventions](docs/maintainer/USER_GUIDE_CONVENTIONS.md)
