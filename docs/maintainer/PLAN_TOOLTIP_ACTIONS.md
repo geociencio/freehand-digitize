@@ -154,7 +154,7 @@ null icon. Add a plugin-local `icons/clip.svg`:
   Docker/Qt5 pass.
 - ZIP includes `icons/clip.svg` and `help/index-en.html`.
 - Version remains 2.1.0; ships with 2.2.0.
-- **Commit:** to be filled after the tooltip commit.
+- **Commit:** `2f6f63e feat: prefix action tooltips and add the clip icon`.
 
 ---
 
