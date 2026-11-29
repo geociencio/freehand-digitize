@@ -59,7 +59,7 @@
 - [x] English i18n base + `es`/`pt_BR`/`fr`/`de`/`it`/`id` catalogs
       implemented; 146 tests green. Version stays 2.0.2; release gated until
       2.0.2 is public in the portal.
-- [x] 2.0.2 uploaded to plugins.qgis.org; approval pending.
+- [x] 2.0.2 approved and public on plugins.qgis.org (15 downloads).
 - [x] Snapping/pick fixes implemented (157 tests, unreleased 2.1.0).
 - [x] Docs/CI/packaging hardening implemented (P1); QGIS 3.28 verified.
 - [x] Versioned release notes implemented (`docs/releases/notes/vX.Y.Z.md`),

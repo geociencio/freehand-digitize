@@ -10,7 +10,7 @@ A QGIS plugin that restores the freehand line/polygon digitizing features of the
 classic [`freehandEditing`](https://github.com/vinayan/freehandEditing) plugin
 for **QGIS 3.28–4.x** (Qt5/Qt6), without external Python dependencies.
 
-## Current state (2026-11-25)
+## Current state (2026-11-29)
 
 - Version **2.0.2**; `metadata.txt` validated with `qgis-manage validate --strict`.
 - 2.0.1 fixes the deleted-layer `RuntimeError` with `sip.isdeleted` and the
@@ -93,14 +93,14 @@ make zip             # package + validate ZIP
 - Tag `v2.0.2` created and pushed; GitHub Release published with the ZIP and
   SHA256 assets.
 - 2.0.0 ZIP is **approved and public** on plugins.qgis.org (plugin ID 7091).
-- 2.0.1 ZIP is **approved and public** on plugins.qgis.org (36 downloads).
-- 2.0.2 ZIP is published on GitHub, deployed and **uploaded to the portal;
-  approval pending** (original GitHub artifact).
+- 2.0.1 ZIP is approved and public (103 downloads).
+- 2.0.2 ZIP is **approved and public** on the portal (15 downloads); the 2.1.0
+  gate is open.
 
 ## Pending
 
-- Portal: 2.0.2 uploaded, approval pending; after approval, open the 2.1.0
-  release gate.
+- Release 2.1.0: review translations, bump version, create the release note,
+  tag, publish and upload to the portal.
 - Optional: real QGIS 3.28 smoke test (the ZIP declares 3.28).
 - Roadmap approved; no stage started. On request, Stage 1 is
   Backspace-to-remove-vertex for 2.1.0.

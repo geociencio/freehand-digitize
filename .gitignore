@@ -33,3 +33,6 @@ logs/
 pyqt6_checker.log
 .DS_Store
 .gh-cache/
+
+# Local IDE
+.idea/

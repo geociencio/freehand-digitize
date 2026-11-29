@@ -1,7 +1,7 @@
 # Next Steps — Freehand Digitize 2.0.2
 
-**Updated:** 2026-11-25
-**Session:** start_2026-11-25
+**Updated:** 2026-11-29
+**Session:** start_2026-11-29
 
 ## ✅ Current state
 
@@ -50,12 +50,13 @@ make zip
 
 ## 📌 Remaining
 
-1. **2.0.2 portal approval**: 2.0.1 is approved and public; 2.0.2 is uploaded
-   and pending approval. Do not rebuild it; the submitted artifact is the
-   original GitHub ZIP (`74246a6e…`).
-2. After 2.0.2 portal approval, announce the patch and open the 2.1.0 release gate.
-3. **Feature roadmap approved**; no stage started. On request, begin Stage 1
-   (Backspace) for 2.1.0.
+1. **2.0.2 is approved and public** on the portal (15 downloads). The 2.1.0
+   release gate is open.
+2. **Release 2.1.0**: native-review the catalogs, bump metadata/pyproject,
+   move `[Unreleased]` to 2.1.0, create `docs/releases/notes/v2.1.0.md`, run
+   gates, tag, GitHub Release and portal upload.
+3. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
+   2.2.0 after 2.1.0.
 4. **English i18n base + five catalogs implemented** (unreleased). Version stays
    2.0.2. **Gated:** 2.0.2 portal upload/approval; do not tag/publish 2.1.0
    until 2.0.2 is public in the portal.
@@ -65,8 +66,7 @@ make zip
    difference and display labels; 157 tests.
 7. **P1 implemented**: docs index/contribution files, CI hardening, `.ts`
    packaging and QGIS 3.28 verification (93/93).
-8. Release 2.1.0 only after 2.0.2 is public in the portal; create
-   `docs/releases/notes/v2.1.0.md` at that point.
+8. Release 2.1.0 now; create `docs/releases/notes/v2.1.0.md` before the tag.
 9. Sync the remaining documentation drift (`FEATURE_PARITY`, `ARCHITECTURE_EN`,
    README, CHANGELOG, `pyproject.toml`).
 10. Run the real QGIS 3.28 smoke test (or raise `qgisMinimumVersion`).

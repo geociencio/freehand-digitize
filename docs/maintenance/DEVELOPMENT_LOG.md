@@ -5,6 +5,20 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - 2.0.2 aprobado en el portal (13:40)
+
+### Estado
+- 2.0.2 es la última versión estable en plugins.qgis.org; 15 descargas.
+- 2.0.1: 103 descargas; 2.0.0: 156.
+- El gate de 2.1.0 está abierto.
+- 2.1.0 ya tiene i18n + P0 + P1 implementados; falta release.
+
+### Siguiente
+- Revisión nativa de traducciones.
+- Bump a 2.1.0, nota, gates, tag, GitHub Release y portal.
+
+---
+
 ## [2026-11-25] - Hardening de docs, CI y paquete (22:20)
 
 ### Resultado
