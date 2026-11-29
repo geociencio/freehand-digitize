@@ -46,298 +46,298 @@ Voulez-vous l'utiliser quand même ?</translation>
         </message>
         <message>
             <location filename="../gui/texts.py" line="24" />
-            <source>Drag with the left mouse button to draw a line or polygon on the active layer.
+            <source>Add — Drag with the left mouse button to draw a line or polygon on the active layer.
 Hold Ctrl to snap the first and last vertex; Esc cancels the stroke.</source>
-            <translation>Faites glisser le bouton gauche de la souris pour dessiner une ligne ou un polygone sur la couche active.
+            <translation>Ajouter — Faites glisser le bouton gauche de la souris pour dessiner une ligne ou un polygone sur la couche active.
 Maintenez Ctrl pour accrocher le premier et le dernier sommet ; Échap annule le tracé.</translation>
         </message>
         <message>
             <location filename="../gui/texts.py" line="34" />
-            <source>Simplification tolerance in layer units (0 = no simplification).
+            <source>Tolerance — Simplification tolerance in layer units (0 = no simplification).
 Disabled for geographic CRS, where simplification always uses 0.</source>
-            <translation>Tolérance de simplification en unités de la couche (0 = aucune simplification).
+            <translation>Tolérance — Tolérance de simplification en unités de la couche (0 = aucune simplification).
 Désactivée pour les CRS géographiques, où la simplification utilise toujours 0.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="43" />
-            <source>The active layer uses a geographic CRS: the tolerance is ignored and simplification uses 0.</source>
-            <translation>La couche active utilise un CRS géographique : la tolérance est ignorée et la simplification utilise 0.</translation>
+            <location filename="../gui/texts.py" line="44" />
+            <source>Tolerance — The active layer uses a geographic CRS: the tolerance is ignored and simplification uses 0.</source>
+            <translation>Tolérance — La couche active utilise un CRS géographique : la tolérance est ignorée et la simplification utilise 0.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="52" />
+            <location filename="../gui/texts.py" line="53" />
             <source>Freehand Digitize: add feature</source>
             <translation>Freehand Digitize : ajouter une entité</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="57" />
+            <location filename="../gui/texts.py" line="58" />
             <source>Reshape feature</source>
             <translation>Remodeler l'entité</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="62" />
-            <source>Draw a stroke crossing the geometry you want to reshape. If there is a selection, only the selected features are reshaped.</source>
-            <translation>Dessinez un tracé traversant la géométrie à remodeler. S'il existe une sélection, seules les entités sélectionnées sont remodelées.</translation>
+            <location filename="../gui/texts.py" line="63" />
+            <source>Reshape — Draw a stroke crossing the geometry you want to reshape. If there is a selection, only the selected features are reshaped.</source>
+            <translation>Remodeler — Dessinez un tracé traversant la géométrie à remodeler. S'il existe une sélection, seules les entités sélectionnées sont remodelées.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="71" />
+            <location filename="../gui/texts.py" line="72" />
             <source>Freehand Digitize: reshape feature(s)</source>
             <translation>Freehand Digitize : remodeler l'entité/les entités</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="76" />
+            <location filename="../gui/texts.py" line="77" />
             <source>The stroke does not cross any feature.</source>
             <translation>Le tracé ne traverse aucune entité.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="81" />
+            <location filename="../gui/texts.py" line="82" />
             <source>The stroke did not reshape any feature.</source>
             <translation>Le tracé n'a remodelé aucune entité.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="86" />
+            <location filename="../gui/texts.py" line="87" />
             <source>The reshaped geometry is not valid; nothing was changed.</source>
             <translation>La géométrie remodelée n'est pas valide ; rien n'a été modifié.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="93" />
+            <location filename="../gui/texts.py" line="94" />
             <source>Layer “{name}” rejected the reshape.</source>
             <translation>La couche « {name} » a rejeté le remodelage.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="100" />
+            <location filename="../gui/texts.py" line="101" />
             <source>{count} feature(s) reshaped.</source>
             <translation>{count} entité(s) remodelée(s).</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="107" />
+            <location filename="../gui/texts.py" line="108" />
             <source>Start editing layer “{name}” before drawing.</source>
             <translation>Activez la modification de la couche « {name} » avant de dessiner.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="127" />
-            <location filename="../gui/texts.py" line="114" />
+            <location filename="../gui/texts.py" line="128" />
+            <location filename="../gui/texts.py" line="115" />
             <source>Sampling settings</source>
             <translation>Paramètres d'échantillonnage</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="119" />
-            <source>Choose the unit and the minimum distance between stroke vertices.</source>
-            <translation>Choisissez l'unité et la distance minimale entre les sommets du tracé.</translation>
+            <location filename="../gui/texts.py" line="120" />
+            <source>Sampling — Choose the unit and the minimum distance between stroke vertices.</source>
+            <translation>Échantillonnage — Choisissez l'unité et la distance minimale entre les sommets du tracé.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="132" />
+            <location filename="../gui/texts.py" line="133" />
             <source>Sampling unit:</source>
             <translation>Unité d'échantillonnage :</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="137" />
+            <location filename="../gui/texts.py" line="138" />
             <source>Pixels</source>
             <translation>Pixels</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="142" />
+            <location filename="../gui/texts.py" line="143" />
             <source>Layer units</source>
             <translation>Unités de la couche</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="147" />
+            <location filename="../gui/texts.py" line="148" />
             <source>Minimum distance:</source>
             <translation>Distance minimale :</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="152" />
+            <location filename="../gui/texts.py" line="153" />
             <source>Minimum distance between stroke vertices.</source>
             <translation>Distance minimale entre les sommets du tracé.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="159" />
+            <location filename="../gui/texts.py" line="160" />
             <source>Pixels: independent of CRS and zoom. Layer units: depends on the CRS.</source>
             <translation>Pixels : indépendant du CRS et du zoom. Unités de la couche : dépend du CRS.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="167" />
+            <location filename="../gui/texts.py" line="168" />
             <source>The active layer uses a geographic CRS. In layer units the distance is measured in degrees; one degree of longitude is not a constant length (it depends on latitude). Use pixels for a uniform on-screen density.</source>
             <translation>La couche active utilise un CRS géographique. En unités de la couche, la distance est mesurée en degrés ; un degré de longitude n'a pas une longueur constante (elle dépend de la latitude). Utilisez les pixels pour une densité uniforme à l'écran.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="177" />
+            <location filename="../gui/texts.py" line="178" />
             <source>OK</source>
             <translation>OK</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="182" />
+            <location filename="../gui/texts.py" line="183" />
             <source>Cancel</source>
             <translation>Annuler</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="187" />
+            <location filename="../gui/texts.py" line="188" />
             <source>Reset</source>
             <translation>Réinitialiser</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="206" />
-            <location filename="../gui/texts.py" line="192" />
+            <location filename="../gui/texts.py" line="208" />
+            <location filename="../gui/texts.py" line="193" />
             <source>Feature difference</source>
             <translation>Différence d'entités</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="197" />
-            <source>Subtract one feature from another. With two selected features the dialog opens; otherwise click the target and then the cutter.</source>
-            <translation>Soustrayez une entité d'une autre. Avec deux entités sélectionnées, la boîte de dialogue s'ouvre ; sinon, cliquez sur la cible puis sur l'entité de découpe.</translation>
+            <location filename="../gui/texts.py" line="198" />
+            <source>Difference/cut — Subtract one feature from another. With two selected features the dialog opens; otherwise click the target and then the cutter.</source>
+            <translation>Différence/découper — Soustrayez une entité d'une autre. Avec deux entités sélectionnées, la boîte de dialogue s'ouvre ; sinon, cliquez sur la cible puis sur l'entité de découpe.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="211" />
+            <location filename="../gui/texts.py" line="213" />
             <source>Target feature:</source>
             <translation>Entité cible :</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="216" />
+            <location filename="../gui/texts.py" line="218" />
             <source>Cutter feature:</source>
             <translation>Entité de découpe :</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="221" />
+            <location filename="../gui/texts.py" line="223" />
             <source>The target feature is updated; the cutter is not modified.</source>
             <translation>L'entité cible est mise à jour ; l'entité de découpe n'est pas modifiée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="229" />
+            <location filename="../gui/texts.py" line="231" />
             <source>Click the target feature.</source>
             <translation>Cliquez sur l'entité cible.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="234" />
+            <location filename="../gui/texts.py" line="236" />
             <source>Click the cutter feature.</source>
             <translation>Cliquez sur l'entité de découpe.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="239" />
+            <location filename="../gui/texts.py" line="241" />
             <source>The cutter feature must be different from the target.</source>
             <translation>L'entité de découpe doit être différente de la cible.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="246" />
+            <location filename="../gui/texts.py" line="248" />
             <source>The difference is empty; the feature was not changed.</source>
             <translation>La différence est vide ; l'entité n'a pas été modifiée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="253" />
+            <location filename="../gui/texts.py" line="255" />
             <source>The resulting geometry is not valid; the feature was not changed.</source>
             <translation>La géométrie résultante n'est pas valide ; l'entité n'a pas été modifiée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="261" />
+            <location filename="../gui/texts.py" line="263" />
             <source>The cutter does not intersect the target; the feature was not changed.</source>
             <translation>L'entité de découpe n'intersecte pas la cible ; l'entité n'a pas été modifiée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="269" />
+            <location filename="../gui/texts.py" line="271" />
             <source>Layer “{name}” rejected the difference.</source>
             <translation>La couche « {name} » a rejeté la différence.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="276" />
+            <location filename="../gui/texts.py" line="278" />
             <source>Freehand Digitize: feature difference</source>
             <translation>Freehand Digitize : différence d'entités</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="281" />
+            <location filename="../gui/texts.py" line="283" />
             <source>Apply</source>
             <translation>Appliquer</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="286" />
+            <location filename="../gui/texts.py" line="288" />
             <source>Difference applied.</source>
             <translation>Différence appliquée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="305" />
-            <location filename="../gui/texts.py" line="291" />
+            <location filename="../gui/texts.py" line="307" />
+            <location filename="../gui/texts.py" line="293" />
             <source>Clip feature</source>
             <translation>Découper l'entité</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="296" />
-            <source>Keep only the part of the target that intersects the cutter. The target is updated; the cutter is not modified.</source>
-            <translation>Conservez uniquement la partie de l'entité cible qui intersecte l'entité de découpe. La cible est mise à jour ; celle de découpe n'est pas modifiée.</translation>
+            <location filename="../gui/texts.py" line="298" />
+            <source>Clip — Keep only the part of the target that intersects the cutter. The target is updated; the cutter is not modified.</source>
+            <translation>Découper — Conservez uniquement la partie de l'entité cible qui intersecte l'entité de découpe. La cible est mise à jour ; celle de découpe n'est pas modifiée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="310" />
+            <location filename="../gui/texts.py" line="312" />
             <source>Freehand Digitize: clip feature</source>
             <translation>Freehand Digitize : découper l'entité</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="315" />
+            <location filename="../gui/texts.py" line="317" />
             <source>Clip applied.</source>
             <translation>Découpe appliquée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="320" />
+            <location filename="../gui/texts.py" line="322" />
             <source>The clipped geometry is empty; the feature was not changed.</source>
             <translation>La géométrie découpée est vide ; l'entité n'a pas été modifiée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="327" />
+            <location filename="../gui/texts.py" line="329" />
             <source>Layer “{name}” rejected the clip.</source>
             <translation>La couche « {name} » a rejeté la découpe.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="334" />
+            <location filename="../gui/texts.py" line="336" />
             <source>The clipped geometry type is not compatible with the layer.</source>
             <translation>Le type de géométrie découpée n'est pas compatible avec la couche.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="342" />
+            <location filename="../gui/texts.py" line="344" />
             <source>Split feature</source>
             <translation>Diviser l'entité</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="347" />
-            <source>Draw a stroke across the selected feature to split it.</source>
-            <translation>Dessinez un tracé traversant l'entité sélectionnée pour la diviser.</translation>
+            <location filename="../gui/texts.py" line="349" />
+            <source>Split — Draw a stroke across the selected feature to split it.</source>
+            <translation>Diviser — Dessinez un tracé traversant l'entité sélectionnée pour la diviser.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="355" />
+            <location filename="../gui/texts.py" line="357" />
             <source>Select exactly one feature to split.</source>
             <translation>Sélectionnez exactement une entité à diviser.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="360" />
+            <location filename="../gui/texts.py" line="362" />
             <source>The stroke did not split the selected feature.</source>
             <translation>Le tracé n'a pas divisé l'entité sélectionnée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="367" />
+            <location filename="../gui/texts.py" line="369" />
             <source>Freehand Digitize: split feature</source>
             <translation>Freehand Digitize : diviser l'entité</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="372" />
+            <location filename="../gui/texts.py" line="374" />
             <source>Feature split.</source>
             <translation>Entité divisée.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="377" />
+            <location filename="../gui/texts.py" line="379" />
             <source>Freehand Digitize user guide</source>
             <translation>Guide d'utilisation de Freehand Digitize</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="382" />
-            <source>Open the offline user guide in your browser.</source>
-            <translation>Ouvre le guide d'utilisation hors ligne dans le navigateur.</translation>
+            <location filename="../gui/texts.py" line="384" />
+            <source>Help/user guide — Open the offline user guide in your browser.</source>
+            <translation>Aide/guide d'utilisation — Ouvre le guide d'utilisation hors ligne dans le navigateur.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="389" />
+            <location filename="../gui/texts.py" line="391" />
             <source>The offline guide was not found; the online guide was opened instead.</source>
             <translation>Le guide hors ligne est introuvable ; le guide en ligne a été ouvert.</translation>
         </message>
         <message>
-            <location filename="../gui/texts.py" line="397" />
+            <location filename="../gui/texts.py" line="399" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>La couche n'est plus disponible ; l'opération a été annulée.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="874" />
+            <location filename="../freehand_plugin.py" line="884" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Sélectionnez une couche vectorielle de lignes ou de polygones modifiable avant de dessiner.</translation>
         </message>

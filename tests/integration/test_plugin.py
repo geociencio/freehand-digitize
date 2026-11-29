@@ -194,6 +194,10 @@ class TestFreehandDigitizePlugin(unittest.TestCase):
             ],
         )
 
+    def test_clip_action_has_an_icon(self) -> None:
+        """Clip has a package-local icon, not a null QGIS theme name."""
+        self.assertFalse(self.plugin.clip_action.icon().isNull())
+
     def test_help_action_is_in_toolbar_and_help_menu(self) -> None:
         """The help action is discoverable in both locations."""
         self.assertIsNotNone(self.plugin.help_action)

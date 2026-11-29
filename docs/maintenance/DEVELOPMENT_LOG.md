@@ -5,6 +5,17 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - Tooltips e icono Clip (19:45)
+
+### Resultado
+- Tooltips con prefijo: Add, Reshape, Difference/cut, Clip, Split, Sampling,
+  Help/user guide y Tolerance.
+- `icons/clip.svg` propio; fallback `mActionEditCut.svg`.
+- 177 tests (68 unitarios + 109 integración); QGIS 3.28/4.2 y Docker verdes.
+- 66 mensajes por catálogo; ZIP incluye el icono.
+
+---
+
 ## [2026-11-29] - 2.1.0 enviada al portal (19:15)
 
 ### Resultado

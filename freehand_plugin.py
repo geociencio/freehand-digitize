@@ -16,6 +16,8 @@ code working on Qt5 and Qt6.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from qgis.core import (
     QgsApplication,
     QgsMessageLog,
@@ -23,6 +25,7 @@ from qgis.core import (
     QgsVectorLayer,
 )
 from qgis.PyQt.QtCore import QCoreApplication
+from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QDoubleSpinBox
 
 from .core.constants import (
@@ -183,11 +186,14 @@ class FreehandDigitizePlugin:
             "freehandDigitizeDifferenceAction",
         )
         self.clip_action = self._make_action(
-            "mActionClip.svg",
+            "mActionEditCut.svg",
             clip_action_text(),
             clip_action_tooltip(),
             "freehandDigitizeClipAction",
         )
+        clip_icon = QIcon(str(Path(__file__).resolve().parent / "icons" / "clip.svg"))
+        if not clip_icon.isNull():
+            self.clip_action.setIcon(clip_icon)
         self.help_action = self._make_action(
             "mActionHelpContents.svg",
             help_action_text(),

@@ -1,6 +1,6 @@
 # Implementation Plan — Action-Prefixed Tooltips
 
-> **Status: PROPOSED** — no code changes until approval.
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — part of 2.2.0.
 >
 > Target: **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -145,7 +145,20 @@ null icon. Add a plugin-local `icons/clip.svg`:
 
 ---
 
-## 7. Approval
+## 7. Results
+
+- All nine action tooltips use `<Action> — <explanation>`.
+- Custom `icons/clip.svg` added; fallback is `mActionEditCut.svg`.
+- Six catalogs updated and compiled (66 messages each).
+- Tests: **177** (68 unit + 109 integration); QGIS 4.2.2, QGIS 3.28 and
+  Docker/Qt5 pass.
+- ZIP includes `icons/clip.svg` and `help/index-en.html`.
+- Version remains 2.1.0; ships with 2.2.0.
+- **Commit:** to be filled after the tooltip commit.
+
+---
+
+## 8. Approval
 
 The plan is **PROPOSED**. Implementation starts only after approval.
 

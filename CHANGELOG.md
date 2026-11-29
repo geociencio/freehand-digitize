@@ -5,6 +5,7 @@
 ### Added
 
 - Clip feature: intersect the target with a selected or mouse-picked cutter.
+- Custom Clip toolbar icon (`icons/clip.svg`) with a theme-icon fallback.
 - Split a selected line/polygon with a stroke; attributes preserved, one undo.
 - Live length/area overlay while drawing.
 - Offline Help action opening the bundled `help/index-en.html`, with a GitHub
@@ -23,6 +24,9 @@
 - Sample GeoJSON data and a real QGIS 3.28 CI job.
 
 ### Changed
+
+- Action tooltips now start with the action name, e.g. `Add — …` or
+  `Difference/cut — …`.
 
 - English is now the UI source language; the Spanish catalog preserves the
   previous wording, and `pt_BR`, `fr`, `de`, `it` and `id` catalogs are included.

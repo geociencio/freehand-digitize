@@ -23,9 +23,9 @@ def action_tooltip() -> str:
     """Return the action tooltip."""
     return QCoreApplication.translate(
         "FreehandDigitize",
-        "Drag with the left mouse button to draw a line or polygon on the active "
-        "layer.\nHold Ctrl to snap the first and last vertex; Esc cancels the "
-        "stroke.",
+        "Add — Drag with the left mouse button to draw a line or polygon on the "
+        "active layer.\nHold Ctrl to snap the first and last vertex; Esc cancels "
+        "the stroke.",
     )
 
 
@@ -33,8 +33,9 @@ def tolerance_tooltip() -> str:
     """Return the projection-aware tolerance tooltip."""
     return QCoreApplication.translate(
         "FreehandDigitize",
-        "Simplification tolerance in layer units (0 = no simplification).\n"
-        "Disabled for geographic CRS, where simplification always uses 0.",
+        "Tolerance — Simplification tolerance in layer units (0 = no "
+        "simplification).\nDisabled for geographic CRS, where simplification "
+        "always uses 0.",
     )
 
 
@@ -42,8 +43,8 @@ def tolerance_tooltip_geographic() -> str:
     """Return the tooltip shown for geographic layers."""
     return QCoreApplication.translate(
         "FreehandDigitize",
-        "The active layer uses a geographic CRS: the tolerance is ignored and "
-        "simplification uses 0.",
+        "Tolerance — The active layer uses a geographic CRS: the tolerance is "
+        "ignored and simplification uses 0.",
     )
 
 
@@ -61,8 +62,8 @@ def reshape_action_tooltip() -> str:
     """Return the reshape action tooltip."""
     return QCoreApplication.translate(
         "FreehandDigitize",
-        "Draw a stroke crossing the geometry you want to reshape. If there is a "
-        "selection, only the selected features are reshaped.",
+        "Reshape — Draw a stroke crossing the geometry you want to reshape. If "
+        "there is a selection, only the selected features are reshaped.",
     )
 
 
@@ -118,7 +119,7 @@ def sampling_action_tooltip() -> str:
     """Return the sampling-settings action tooltip."""
     return QCoreApplication.translate(
         "FreehandDigitize",
-        "Choose the unit and the minimum distance between stroke vertices.",
+        "Sampling — Choose the unit and the minimum distance between stroke vertices.",
     )
 
 
@@ -196,8 +197,9 @@ def difference_action_tooltip() -> str:
     """Return the feature-difference action tooltip."""
     return QCoreApplication.translate(
         "FreehandDigitize",
-        "Subtract one feature from another. With two selected features the dialog "
-        "opens; otherwise click the target and then the cutter.",
+        "Difference/cut — Subtract one feature from another. With two selected "
+        "features the dialog opens; otherwise click the target and then the "
+        "cutter.",
     )
 
 
@@ -295,8 +297,8 @@ def clip_action_tooltip() -> str:
     """Return the clip action tooltip."""
     return QCoreApplication.translate(
         "FreehandDigitize",
-        "Keep only the part of the target that intersects the cutter. The target "
-        "is updated; the cutter is not modified.",
+        "Clip — Keep only the part of the target that intersects the cutter. The "
+        "target is updated; the cutter is not modified.",
     )
 
 
@@ -346,7 +348,7 @@ def split_action_tooltip() -> str:
     """Return the split action tooltip."""
     return QCoreApplication.translate(
         "FreehandDigitize",
-        "Draw a stroke across the selected feature to split it.",
+        "Split — Draw a stroke across the selected feature to split it.",
     )
 
 
@@ -380,7 +382,7 @@ def help_action_text() -> str:
 def help_action_tooltip() -> str:
     """Return the help action tooltip."""
     return QCoreApplication.translate(
-        "FreehandDigitize", "Open the offline user guide in your browser."
+        "FreehandDigitize", "Help/user guide — Open the offline user guide in your browser."
     )
 
 
