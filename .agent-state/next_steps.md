@@ -56,22 +56,24 @@ make zip
    upload `dist/freehand_digitize.2.1.0.zip` at plugins.qgis.org.
 3. **Help/user-guide action implemented** (unreleased 2.2.0), offline HTML
    with GitHub fallback; package includes `help/index-en.html`.
-4. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
+4. **v2.2.0 plan PROPOSED**: clip, split and live length/area
+   (`docs/maintainer/PLAN_V2_2_0_GEOMETRY_EDITING.md`).
+5. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
    2.2.0 after 2.1.0 portal approval.
-5. **English i18n base + five catalogs implemented** (unreleased). Version stays
+6. **English i18n base + five catalogs implemented** (unreleased). Version stays
    2.0.2. **Gated:** 2.0.2 portal upload/approval; do not tag/publish 2.1.0
    until 2.0.2 is public in the portal.
-6. **Versioned release notes implemented**: `docs/releases/notes/vX.Y.Z.md`,
+7. **Versioned release notes implemented**: `docs/releases/notes/vX.Y.Z.md`,
    `make release-notes-check` and the release workflow now use `--notes-file`.
-7. **P0 implemented**: terminal Ctrl snap, negative/zero FIDs, no-overlap
+8. **P0 implemented**: terminal Ctrl snap, negative/zero FIDs, no-overlap
    difference and display labels; 157 tests.
-8. **P1 implemented**: docs index/contribution files, CI hardening, `.ts`
+9. **P1 implemented**: docs index/contribution files, CI hardening, `.ts`
    packaging and QGIS 3.28 verification (93/93).
-9. 2.1.0 is released on GitHub; portal upload and native translation review remain.
-10. Sync the remaining documentation drift (`FEATURE_PARITY`, `ARCHITECTURE_EN`,
+10. 2.1.0 is released on GitHub; portal upload and native translation review remain.
+11. Sync the remaining documentation drift (`FEATURE_PARITY`, `ARCHITECTURE_EN`,
    README, CHANGELOG, `pyproject.toml`).
-11. Run the real QGIS 3.28 smoke test (or raise `qgisMinimumVersion`).
-12. Optional: add `ai-context-core` and `make context` if the team wants the
+12. Run the real QGIS 3.28 smoke test (or raise `qgisMinimumVersion`).
+13. Optional: add `ai-context-core` and `make context` if the team wants the
    generated context bundle; `AI_CONTEXT.md` is curated manually for now.
 
 ## ▶️ How to resume

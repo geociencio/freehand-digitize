@@ -1,11 +1,11 @@
 # Implementation Plan — Staged Editing Features
 
-> **Status: APPROVED (roadmap only)** — approved by the user on 2026-11-20.
-> **No stage has started**; each stage requires an explicit kickoff. Code remains
-> at v2.0.0.
+> **Status: RE-SCOPED (2026-11-29)** — 2.1.0 shipped i18n + P0 + P1; the
+> remaining features are re-scoped by the user. Each feature still needs its own
+> implementation plan/approval.
 >
-> Version target: 2.1.0 (quick wins), 2.2.0 (geometry editing), 2.3.0 (overlap
-> guard) | Date: 2026-11-20
+> Version target: 2.2.0 (geometry editing: help, clip, split, live length/area),
+> 2.3.0 (quick wins, ring/part, overlap guard) | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
 
 ---
@@ -22,7 +22,26 @@ others.
 
 ---
 
-## 2. Stages at a glance
+## 1.1 Scope decision (2026-11-29)
+
+The original table below is historical. The authoritative scope is:
+
+| Release | Feature | Status |
+| :--- | :--- | :--- |
+| **2.1.0** | English i18n base + six catalogs, P0 snapping/FID fixes, P1 docs/CI/QGIS 3.28 | Released on GitHub; portal upload pending |
+| **2.2.0** | Offline Help action | Implemented unreleased |
+| **2.2.0** | Clip feature (target ∩ cutter) | Planned |
+| **2.2.0** | Split a feature with a stroke | Planned |
+| **2.2.0** | Live length/area while drawing | Planned |
+| **2.3.0** | Backspace, vertex counter, smoothing, pause/resume, shortcuts/always-snap | Moved from 2.1.0/2.2.0 |
+| **2.3.0** | Add ring / add part | Moved from 2.2.0 |
+| **2.3.0** | Overlap guard | Moved from 2.3.0 |
+
+2.2.0 must stay focused: the three geometry operations plus the already-shipped
+Help action. 2.3.0 is intentionally larger and should be split into sub-batches
+at kickoff if needed.
+
+## 2. Stages at a glance (historical)
 
 | Stage | Feature | Release | Effort | Risk |
 | :---: | :--- | :---: | :---: | :---: |
@@ -34,10 +53,11 @@ others.
 | — | **Release 2.1.0 gate** | | | |
 | 6 | Live length/area | 2.2.0 | M (1–2 d) | Medium |
 | 7 | Split a feature with a stroke | 2.2.0 | M/L (2–3 d) | High |
-| 8 | Add a ring/hole to a polygon | 2.2.0 | M (1–2 d) | Medium |
-| 9 | Add a part to a multipart feature | 2.2.0 | M (1–2 d) | Medium |
+| 8 | Add a ring/hole to a polygon | 2.3.0 | M (1–2 d) | Medium |
+| 9 | Add a part to a multipart feature | 2.3.0 | M (1–2 d) | Medium |
 | — | **Release 2.2.0 gate** | | | |
 | 10 | Overlap guard for new features | 2.3.0 | M (2–3 d) | Medium |
+| 11 | **Clip feature** | 2.2.0 | M (1–2 d) | Medium |
 
 Effort is indicative; the actual estimate is refined at each stage kickoff.
 
@@ -357,14 +377,17 @@ API evidence: `QgsGeometry.addPart(part, geomType)` exists in QGIS 4.2.2.
 
 ## 13. Release 2.2.0 — Geometry editing
 
+Scope: offline Help (done), Clip, Split, Live length/area. Ring/part are moved to
+2.3.0.
+
 1. Version 2.2.0; changelog, README, user guide, architecture.
-2. Full gates, ZIP, security, Qt6, Docker.
-3. Deploy and smoke-test split/ring/part.
+2. Full gates, ZIP, security, Qt6, Docker, QGIS 3.28.
+3. Deploy and smoke-test help/clip/split/measure.
 4. Tag, GitHub Release, portal upload (manual).
 5. State/metrics/log.
 
-Acceptance: split/ring/part are independent actions; each has a dedicated undo;
-difference/reshape/create behavior unchanged.
+Acceptance: help/clip/split/measure are independent actions; each geometry edit
+has a dedicated undo; difference/reshape/create behavior unchanged.
 
 ---
 

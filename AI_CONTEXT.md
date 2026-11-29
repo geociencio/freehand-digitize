@@ -105,6 +105,8 @@ make zip             # package + validate ZIP
 - Offline Help action is implemented for 2.2.0 (unreleased): toolbar, Help menu,
   Vector menu, bundled `help/index-en.html`, GitHub fallback. Package verified
   with `help/index-en.html`; no version bump.
+- 2.2.0 plan (`PLAN_V2_2_0_GEOMETRY_EDITING.md`) is PROPOSED: clip, split and
+  live length/area. 2.3.0 contains the remaining roadmap features.
 - Optional: real QGIS 3.28 smoke test (the ZIP declares 3.28).
 - Roadmap approved; no stage started. On request, Stage 1 is
   Backspace-to-remove-vertex for 2.1.0.
