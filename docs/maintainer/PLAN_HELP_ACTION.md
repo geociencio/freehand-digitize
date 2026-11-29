@@ -89,7 +89,8 @@ URL. No network access at plugin load; only the fallback uses the browser.
 
 ### Placement
 
-1. Toolbar: append after the difference action.
+1. Toolbar: append **last**, after the tolerance spinbox, in the approved 2.2.0
+   order: create, reshape, difference, clip, split, sampling, spinbox, help.
 2. `iface.pluginHelpMenu()`: preferred QGIS help location. Wrap in
    `hasattr`/`try` so QGIS 3.28 without the method still works.
 3. Vector menu: add as fallback/also, using `addPluginToVectorMenu`.

@@ -140,9 +140,10 @@ To avoid clutter, show the overlay only while drawing; optionally add a
 ## 5. Actions and UX
 
 - Add **Clip feature**, **Split feature** and a measure overlay; Help already
-  exists.
-- Toolbar order: create, reshape, sampling, difference, clip, split, help; the
-  tolerance spinbox stays.
+  exists and must remain the last toolbar item.
+- Toolbar order (approved): **create, reshape, difference, clip, split, sampling,
+  tolerance spinbox, help**. Build the first six actions, then the spinbox, then
+  add Help last so the order is deterministic.
 - Vector menu entries for clip/split.
 - Clip/split require an editable line/polygon layer and edit session.
 - One active map tool at a time; actions uncheck correctly.
