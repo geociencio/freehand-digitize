@@ -5,6 +5,16 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - Set de iconos theme-aware (20:20)
+
+### Resultado
+- 7 iconos light + 7 dark; Clip integrado en el set.
+- Carga por paleta, fallback nativo y refresco con `themeChanged`.
+- `make icons-check` y CI; ZIP incluye 14 SVG.
+- 181 tests (68 unitarios + 113 integración); QGIS 3.28/4.2 verdes.
+
+---
+
 ## [2026-11-29] - Tooltips e icono Clip (19:45)
 
 ### Resultado

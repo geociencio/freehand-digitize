@@ -16,8 +16,6 @@ code working on Qt5 and Qt6.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 from qgis.core import (
     QgsApplication,
     QgsMessageLog,
@@ -25,7 +23,6 @@ from qgis.core import (
     QgsVectorLayer,
 )
 from qgis.PyQt.QtCore import QCoreApplication
-from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QDoubleSpinBox
 
 from .core.constants import (
@@ -47,6 +44,7 @@ from .gui.feature_creator import FeatureCreator
 from .gui.freehand_tool import MODE_RESHAPE, MODE_SPLIT, FreehandTool
 from .gui.help import open_help
 from .gui.i18n import install_translations, remove_translations
+from .gui.icons import ACTION_ICON_FALLBACKS, action_icon
 from .gui.layer_utils import is_layer_alive
 from .gui.qt_compat import QAction, exec_dialog
 from .gui.reshape_creator import ReshapeCreator
@@ -100,6 +98,8 @@ class FreehandDigitizePlugin:
         self.split_action = None
         self.help_action = None
         self._help_in_help_menu = False
+        self._icon_actions = {}
+        self._theme_connected = False
         self.spinbox = None
         self.spinbox_action = None
         self.tool = None
@@ -191,9 +191,6 @@ class FreehandDigitizePlugin:
             clip_action_tooltip(),
             "freehandDigitizeClipAction",
         )
-        clip_icon = QIcon(str(Path(__file__).resolve().parent / "icons" / "clip.svg"))
-        if not clip_icon.isNull():
-            self.clip_action.setIcon(clip_icon)
         self.help_action = self._make_action(
             "mActionHelpContents.svg",
             help_action_text(),
@@ -208,6 +205,21 @@ class FreehandDigitizePlugin:
         self.difference_action.triggered.connect(self._on_difference_triggered)
         self.clip_action.triggered.connect(self._on_clip_triggered)
         self.help_action.triggered.connect(self._on_help_triggered)
+        self._icon_actions = {
+            "add": self.action,
+            "reshape": self.reshape_action,
+            "difference": self.difference_action,
+            "clip": self.clip_action,
+            "split": self.split_action,
+            "sampling": self.sampling_action,
+            "help": self.help_action,
+        }
+        self._apply_action_icons()
+        try:
+            QgsApplication.themeChanged.connect(self._on_theme_changed)
+            self._theme_connected = True
+        except (AttributeError, RuntimeError, TypeError):
+            self._theme_connected = False
         self.tool.setAction(self.action)
         self.reshape_tool.setAction(self.reshape_action)
         self.split_tool.setAction(self.split_action)
@@ -252,6 +264,9 @@ class FreehandDigitizePlugin:
 
     def unload(self) -> None:
         """Remove every widget, action and signal connection."""
+        if self._theme_connected:
+            self._disconnect(QgsApplication.themeChanged, self._on_theme_changed)
+            self._theme_connected = False
         self._disconnect_signals()
         self._deactivate_tool()
         self._deactivate_difference()
@@ -281,6 +296,16 @@ class FreehandDigitizePlugin:
         self.reshape_tool = None
         self.split_tool = None
 
+    def _on_theme_changed(self, *_args) -> None:
+        """Refresh icons after a QGIS theme change."""
+        self._apply_action_icons()
+
+    def _apply_action_icons(self) -> None:
+        """Apply the themed icon to every action."""
+        for stem, action in self._icon_actions.items():
+            if action is not None:
+                action.setIcon(action_icon(stem, ACTION_ICON_FALLBACKS[stem]))
+
     def _remove_help_menu_action(self) -> None:
         """Remove the help action from the plugin Help menu, if present."""
         if not self._help_in_help_menu or self.help_action is None:
@@ -290,6 +315,8 @@ class FreehandDigitizePlugin:
         except (AttributeError, RuntimeError, TypeError):
             pass
         self._help_in_help_menu = False
+        self._icon_actions = {}
+        self._theme_connected = False
 
     def _cleanup_actions(self) -> None:
         """Remove the spinbox, both actions and the fallback toolbar."""

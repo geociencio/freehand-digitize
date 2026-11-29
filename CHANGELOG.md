@@ -5,7 +5,7 @@
 ### Added
 
 - Clip feature: intersect the target with a selected or mouse-picked cutter.
-- Custom Clip toolbar icon (`icons/clip.svg`) with a theme-icon fallback.
+- Theme-aware icon set for all actions, with light/dark SVGs and native fallback.
 - Split a selected line/polygon with a stroke; attributes preserved, one undo.
 - Live length/area overlay while drawing.
 - Offline Help action opening the bundled `help/index-en.html`, with a GitHub

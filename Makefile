@@ -29,7 +29,7 @@ PORTAL_ZIP ?= $(shell ls -t dist/*.zip 2>/dev/null | head -1)
 .PHONY: help sync test test-qgis test-all lint format format-check flake8 mypy \
         analyzer agent-validate qgis-validate zip portal-check security-scan \
         qt6-check docker-build docker-test deploy docs-check transup transcompile \
-        transclean i18n-check release-notes-check help-html help-html-check pre-release clean
+        transclean i18n-check release-notes-check help-html help-html-check icons-check pre-release clean
 
 help:
 	@echo "Freehand Digitize targets:"
@@ -49,6 +49,7 @@ help:
 	@echo "  make release-notes-check # validate docs/releases/notes/vX.Y.Z.md"
 	@echo "  make help-html       # rebuild the offline user guide"
 	@echo "  make help-html-check # fail if help/index-en.html is stale"
+	@echo "  make icons-check     # validate light/dark action icon pairs"
 	@echo "  make transclean      # remove compiled .qm files"
 	@echo "  make agent-validate  # Agentic Forge validator"
 	@echo "  make qgis-validate   # qgis-manage validate --strict"
@@ -116,6 +117,9 @@ help-html:
 help-html-check:
 	$(UV_RUN) python scripts/build_help.py --check
 
+icons-check:
+	$(UV_RUN) python scripts/check_icons.py
+
 flake8:
 	$(UV_RUN) flake8 $(FLAKE8_TARGETS) --config .flake8
 
@@ -170,7 +174,7 @@ docker-test:
 deploy:
 	$(UV_RUN) qgis-manage deploy --no-compile --qgis-version $(QGIS_VERSION)
 
-pre-release: format-check lint docs-check i18n-check release-notes-check help-html-check flake8 mypy analyzer agent-validate test test-qgis qgis-validate
+pre-release: format-check lint docs-check i18n-check release-notes-check help-html-check icons-check flake8 mypy analyzer agent-validate test test-qgis qgis-validate
 	@echo "✅ Pre-release validation complete"
 
 clean:

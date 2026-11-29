@@ -1,6 +1,6 @@
 # Implementation Plan — Theme-Aware Icon Set (Option E)
 
-> **Status: PROPOSED** — no code changes until approval.
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — part of 2.2.0.
 >
 > Target: **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -181,7 +181,21 @@ Expected total: **~183 tests**.
 
 ---
 
-## 9. Approval
+## 9. Results
+
+- Added seven light and seven dark SVG icons under `icons/light` and
+  `icons/dark`; removed the single `icons/clip.svg`.
+- Added `gui/icons.py` with palette-based selection and native fallback.
+- Connected `QgsApplication.themeChanged` and disconnect it on unload.
+- Added `scripts/check_icons.py`, `make icons-check` and CI coverage.
+- Tests: **181** (68 unit + 113 integration); QGIS 3.28/4.2 and Docker pass.
+- ZIP includes all 14 icons.
+- Version remains 2.1.0; ships with 2.2.0.
+- **Commit:** to be filled after the icon commit.
+
+---
+
+## 10. Approval
 
 The plan is **PROPOSED**. Implementation starts only after approval.
 

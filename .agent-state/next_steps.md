@@ -57,8 +57,8 @@ make zip
 3. **Help/user-guide action implemented** (unreleased 2.2.0), offline HTML
    with GitHub fallback; package includes `help/index-en.html`.
 4. **v2.2.0 implemented** (unreleased): clip, split, live length/area,
-   action-prefixed tooltips and the Clip icon; release only after 2.1.0
-   portal approval.
+   action-prefixed tooltips and the theme-aware icon set; release only after
+   2.1.0 portal approval.
 5. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
    2.2.0 after 2.1.0 portal approval.
 6. **English i18n base + five catalogs implemented** (unreleased). Version stays

@@ -194,9 +194,19 @@ class TestFreehandDigitizePlugin(unittest.TestCase):
             ],
         )
 
-    def test_clip_action_has_an_icon(self) -> None:
-        """Clip has a package-local icon, not a null QGIS theme name."""
-        self.assertFalse(self.plugin.clip_action.icon().isNull())
+    def test_all_actions_have_icons(self) -> None:
+        """Every action uses a non-null themed icon."""
+        for stem, action in self.plugin._icon_actions.items():
+            with self.subTest(stem=stem):
+                self.assertFalse(action.icon().isNull())
+
+    def test_theme_change_refreshes_icons(self) -> None:
+        """The theme signal triggers the icon refresh."""
+        from unittest.mock import patch
+
+        with patch.object(self.plugin, "_apply_action_icons") as apply:
+            self.plugin._on_theme_changed()
+        apply.assert_called_once_with()
 
     def test_help_action_is_in_toolbar_and_help_menu(self) -> None:
         """The help action is discoverable in both locations."""
