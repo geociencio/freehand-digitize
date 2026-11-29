@@ -229,6 +229,7 @@ The `uv` modernization guide is in
 - [Documentation, CI and packaging hardening](docs/maintainer/PLAN_DOCS_CI_HARDENING.md)
 - [Help / user guide action](docs/maintainer/PLAN_HELP_ACTION.md)
 - [v2.2.0 geometry editing](docs/maintainer/PLAN_V2_2_0_GEOMETRY_EDITING.md)
+- [Action-prefixed tooltips (proposed)](docs/maintainer/PLAN_TOOLTIP_ACTIONS.md)
 - [Documentation style guide](docs/maintainer/DOCS_STYLE_GUIDE.md)
 - [Commit guidelines](docs/maintainer/COMMIT_GUIDELINES.md)
 - [User guide conventions](docs/maintainer/USER_GUIDE_CONVENTIONS.md)

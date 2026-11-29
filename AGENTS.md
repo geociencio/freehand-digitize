@@ -339,6 +339,7 @@ Load only the relevant `SKILL.md` on demand.
 - **Documentation, CI and packaging hardening (implemented)**: `docs/maintainer/PLAN_DOCS_CI_HARDENING.md`
 - **Help / user guide action (implemented)**: `docs/maintainer/PLAN_HELP_ACTION.md`
 - **v2.2.0 geometry editing (implemented, unreleased)**: `docs/maintainer/PLAN_V2_2_0_GEOMETRY_EDITING.md`
+- **Action-prefixed tooltips (proposed)**: `docs/maintainer/PLAN_TOOLTIP_ACTIONS.md`
 - **User guide**: `docs/user/USER_GUIDE.md`
 - **i18n guide**: `scripts/i18n/README.md`
 - **Architecture**: `docs/ARCHITECTURE_EN.md`
