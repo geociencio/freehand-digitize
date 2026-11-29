@@ -1,6 +1,6 @@
 # Freehand Digitize — User Guide
 
-> Version 2.0.0 | Last Updated: 2026-11-19
+> Version 2.2.0 (unreleased) | Last Updated: 2026-11-29
 >
 > Feature and workflow guide for the Freehand Digitize QGIS plugin. For a quick
 > start see [README.md](../../README.md); for the design see
@@ -22,7 +22,9 @@
 9. [CRS behaviour](#9-crs-behaviour)
 10. [Keyboard and mouse reference](#10-keyboard-and-mouse-reference)
 11. [Troubleshooting](#11-troubleshooting)
-12. [Known limitations](#12-known-limitations)
+12. [Clip, split and live measurements](#12-clip-split-and-live-measurements)
+13. [Getting help](#13-getting-help)
+14. [Known limitations](#14-known-limitations)
 
 ---
 
@@ -38,7 +40,10 @@ It restores the feature set of the classic `freehandEditing` plugin:
 - `Ctrl` snapping of the first and last vertex;
 - QGIS attribute form, provider defaults and a single undo command;
 - a prompt when the resulting geometry is invalid;
-- the action is enabled only for editable line/polygon layers.
+- feature difference, clip and split operations with one undo command;
+- live length/area while drawing;
+- an offline user guide;
+- the actions are enabled only for editable line/polygon layers.
 
 The UI is available in English (source language), Spanish, Portuguese (Brazil),
 French, German, Italian and Indonesian. With an English QGIS locale the action
@@ -152,8 +157,8 @@ or invalid, the target is left unchanged and a warning is shown. This is a
 difference, not a split: the result remains one feature, possibly multipart.
 Cross-layer difference is not supported in this version.
 
-If the stroke is too short (fewer points than the geometry needs), nothing is
-created and the tool stays active.
+Clip and split use the same target/cutter and selection rules; see
+[Clip, split and live measurements](#12-clip-split-and-live-measurements).
 
 ### While drawing
 
@@ -168,8 +173,30 @@ created and the tool stays active.
 
 ## 5. The digitize toolbar
 
-The tolerance spin box sits in the QGIS **Digitize** toolbar, next to the
-standard digitizing tools.
+The plugin uses the QGIS **Digitize** toolbar. The action order is:
+
+```text
+Add → Reshape → Difference/cut → Clip → Split → Sampling → Tolerance → Help
+```
+
+| Action | Behaviour |
+| :--- | :--- |
+| **Add** | Draw a new line or polygon. |
+| **Reshape** | Reshape existing features under a stroke. |
+| **Difference/cut** | Subtract the cutter from the target. |
+| **Clip** | Keep the target ∩ cutter. |
+| **Split** | Split one selected feature with a stroke. |
+| **Sampling** | Configure pixel or layer-unit vertex spacing. |
+| **Tolerance** | Simplification tolerance in layer units. |
+| **Help** | Open the bundled offline user guide. |
+
+Tooltips start with the action name, for example `Add — …` or
+`Difference/cut — …`. Icons have light and dark variants and follow the active
+QGIS theme.
+
+### Tolerance spin box
+
+The tolerance spin box sits next to the actions.
 
 | Control | Behaviour |
 | :--- | :--- |

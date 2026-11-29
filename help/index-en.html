@@ -23,7 +23,7 @@ blockquote { border-left: 4px solid #1f4e79; margin-left: 0; padding-left: 1rem;
 The online version is at <a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/USER_GUIDE.md">GitHub</a>.</div>
 <h1 id="freehand-digitize-user-guide">Freehand Digitize — User Guide</h1>
 <blockquote>
-<p>Version 2.0.0 | Last Updated: 2026-11-19</p>
+<p>Version 2.2.0 (unreleased) | Last Updated: 2026-11-29</p>
 <p>Feature and workflow guide for the Freehand Digitize QGIS plugin. For a quick
 start see <a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/README.md">README.md</a>; for the design see
 <a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/docs/ARCHITECTURE_EN.md">ARCHITECTURE_EN.md</a>.</p>
@@ -44,7 +44,9 @@ start see <a href="https://github.com/geociencio/freehand-digitize/blob/main/doc
 <li><a href="#9-crs-behaviour">CRS behaviour</a></li>
 <li><a href="#10-keyboard-and-mouse-reference">Keyboard and mouse reference</a></li>
 <li><a href="#11-troubleshooting">Troubleshooting</a></li>
-<li><a href="#12-known-limitations">Known limitations</a></li>
+<li><a href="#12-clip-split-and-live-measurements">Clip, split and live measurements</a></li>
+<li><a href="#13-getting-help">Getting help</a></li>
+<li><a href="#14-known-limitations">Known limitations</a></li>
 </ol>
 <hr />
 <h2 id="1-what-the-plugin-does">1. What the plugin does</h2>
@@ -57,7 +59,10 @@ the map. On release, the stroke becomes a feature in the active vector layer.</p
 <li><code>Ctrl</code> snapping of the first and last vertex;</li>
 <li>QGIS attribute form, provider defaults and a single undo command;</li>
 <li>a prompt when the resulting geometry is invalid;</li>
-<li>the action is enabled only for editable line/polygon layers.</li>
+<li>feature difference, clip and split operations with one undo command;</li>
+<li>live length/area while drawing;</li>
+<li>an offline user guide;</li>
+<li>the actions are enabled only for editable line/polygon layers.</li>
 </ul>
 <p>The UI is available in English (source language), Spanish, Portuguese (Brazil),
 French, German, Italian and Indonesian. With an English QGIS locale the action
@@ -152,8 +157,8 @@ be configured even when no layer is being edited.</p>
 or invalid, the target is left unchanged and a warning is shown. This is a
 difference, not a split: the result remains one feature, possibly multipart.
 Cross-layer difference is not supported in this version.</p>
-<p>If the stroke is too short (fewer points than the geometry needs), nothing is
-created and the tool stays active.</p>
+<p>Clip and split use the same target/cutter and selection rules; see
+<a href="#12-clip-split-and-live-measurements">Clip, split and live measurements</a>.</p>
 <h3 id="while-drawing">While drawing</h3>
 <ul>
 <li>The <strong>rubber band</strong> follows the pointer: red with a translucent fill for
@@ -165,8 +170,56 @@ created and the tool stays active.</p>
 </ul>
 <hr />
 <h2 id="5-the-digitize-toolbar">5. The digitize toolbar</h2>
-<p>The tolerance spin box sits in the QGIS <strong>Digitize</strong> toolbar, next to the
-standard digitizing tools.</p>
+<p>The plugin uses the QGIS <strong>Digitize</strong> toolbar. The action order is:</p>
+<pre><code class="language-text">Add → Reshape → Difference/cut → Clip → Split → Sampling → Tolerance → Help
+</code></pre>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Action</th>
+<th style="text-align: left;">Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Add</strong></td>
+<td style="text-align: left;">Draw a new line or polygon.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reshape</strong></td>
+<td style="text-align: left;">Reshape existing features under a stroke.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Difference/cut</strong></td>
+<td style="text-align: left;">Subtract the cutter from the target.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Clip</strong></td>
+<td style="text-align: left;">Keep the target ∩ cutter.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Split</strong></td>
+<td style="text-align: left;">Split one selected feature with a stroke.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Sampling</strong></td>
+<td style="text-align: left;">Configure pixel or layer-unit vertex spacing.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Tolerance</strong></td>
+<td style="text-align: left;">Simplification tolerance in layer units.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Help</strong></td>
+<td style="text-align: left;">Open the bundled offline user guide.</td>
+</tr>
+</tbody>
+</table>
+<p>Tooltips start with the action name, for example <code>Add — …</code> or
+<code>Difference/cut — …</code>. Icons have light and dark variants and follow the active
+QGIS theme.</p>
+<h3 id="tolerance-spin-box">Tolerance spin box</h3>
+<p>The tolerance spin box sits next to the actions.</p>
 <table>
 <thead>
 <tr>
