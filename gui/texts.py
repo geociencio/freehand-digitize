@@ -286,6 +286,26 @@ def difference_applied_text() -> str:
     return QCoreApplication.translate("FreehandDigitize", "Difference applied.")
 
 
+def help_action_text() -> str:
+    """Return the help action text."""
+    return QCoreApplication.translate("FreehandDigitize", "Freehand Digitize user guide")
+
+
+def help_action_tooltip() -> str:
+    """Return the help action tooltip."""
+    return QCoreApplication.translate(
+        "FreehandDigitize", "Open the offline user guide in your browser."
+    )
+
+
+def help_fallback_text() -> str:
+    """Return the warning shown when the offline guide is missing."""
+    return QCoreApplication.translate(
+        "FreehandDigitize",
+        "The offline guide was not found; the online guide was opened instead.",
+    )
+
+
 def layer_gone_text() -> str:
     """Return the warning used when the layer was deleted."""
     return QCoreApplication.translate(

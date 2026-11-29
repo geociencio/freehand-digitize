@@ -337,7 +337,7 @@ Load only the relevant `SKILL.md` on demand.
 - **Security policy**: `SECURITY.md`
 - **Snapping and difference pick fixes (implemented in 2.1.0)**: `docs/maintainer/PLAN_SNAPPING_PICK_FIXES.md`
 - **Documentation, CI and packaging hardening (implemented)**: `docs/maintainer/PLAN_DOCS_CI_HARDENING.md`
-- **Help / user guide action (proposed)**: `docs/maintainer/PLAN_HELP_ACTION.md`
+- **Help / user guide action (implemented)**: `docs/maintainer/PLAN_HELP_ACTION.md`
 - **User guide**: `docs/user/USER_GUIDE.md`
 - **i18n guide**: `scripts/i18n/README.md`
 - **Architecture**: `docs/ARCHITECTURE_EN.md`

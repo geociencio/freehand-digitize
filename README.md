@@ -125,7 +125,7 @@ version.
 5. Release to apply. All features under the stroke are reshaped in one undo
    command; with a selection, only selected features are considered.
 
-The full user guide is in [`docs/user/USER_GUIDE.md`](docs/user/USER_GUIDE.md).
+The full user guide is in [`docs/user/USER_GUIDE.md`](docs/user/USER_GUIDE.md). The plugin also exposes an offline **Help** action in the toolbar and Help menu.
 
 ### Shortcuts and mouse buttons
 
@@ -224,7 +224,7 @@ The `uv` modernization guide is in
 - [Release notes plan](docs/maintainer/PLAN_RELEASE_NOTES.md)
 - [Snapping and difference pick fixes](docs/maintainer/PLAN_SNAPPING_PICK_FIXES.md)
 - [Documentation, CI and packaging hardening](docs/maintainer/PLAN_DOCS_CI_HARDENING.md)
-- [Help / user guide action (proposed)](docs/maintainer/PLAN_HELP_ACTION.md)
+- [Help / user guide action](docs/maintainer/PLAN_HELP_ACTION.md)
 - [Documentation style guide](docs/maintainer/DOCS_STYLE_GUIDE.md)
 - [Commit guidelines](docs/maintainer/COMMIT_GUIDELINES.md)
 - [User guide conventions](docs/maintainer/USER_GUIDE_CONVENTIONS.md)

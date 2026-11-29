@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 
 from tests.integration.qgis_env import ensure_qgis_app, requires_qgis
 
@@ -175,6 +176,33 @@ class TestFreehandDigitizePlugin(unittest.TestCase):
         self.QCoreApplication.processEvents()
         self.assertIsNone(self.plugin._difference_pick_tool)
         self.iface.setActiveLayer(self.layer)
+
+    def test_help_action_is_in_toolbar_and_help_menu(self) -> None:
+        """The help action is discoverable in both locations."""
+        self.assertIsNotNone(self.plugin.help_action)
+        self.assertIn(self.plugin.help_action, self.plugin._toolbar.actions())
+        self.assertIn(self.plugin.help_action, self.iface.help_menu.actions())
+
+    def test_help_action_opens_local_guide(self) -> None:
+        """Pressing help invokes the local guide opener."""
+        with patch("freehand_digitize.freehand_plugin.open_help", return_value=True) as opener:
+            self.plugin.help_action.trigger()
+        opener.assert_called_once_with()
+        self.assertFalse(self.iface.messages.warnings)
+
+    def test_help_action_warns_on_missing_local_guide(self) -> None:
+        """A missing local guide falls back with a warning."""
+        with patch("freehand_digitize.freehand_plugin.open_help", return_value=False):
+            self.plugin.help_action.trigger()
+        self.assertTrue(self.iface.messages.warnings)
+
+    def test_help_html_exists(self) -> None:
+        """The packaged offline guide exists and has the expected title."""
+        from freehand_digitize.gui.help import help_html_path
+
+        path = help_html_path()
+        self.assertTrue(path.is_file())
+        self.assertIn("Freehand Digitize — User Guide", path.read_text(encoding="utf-8"))
 
     def test_sampling_action_exists_without_editing(self) -> None:
         """Sampling settings stay available outside an edit session."""

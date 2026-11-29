@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freehand Digitize — User Guide</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+       max-width: 860px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.55;
+       color: #202124; }
+h1, h2, h3 { color: #1f4e79; }
+code { background: #f1f3f4; padding: .1rem .25rem; border-radius: 3px; }
+pre { background: #f6f8fa; padding: 1rem; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #dadce0; padding: .35rem .5rem; text-align: left; }
+blockquote { border-left: 4px solid #1f4e79; margin-left: 0; padding-left: 1rem;
+             color: #555; }
+.note { background: #eef4fb; border: 1px solid #c7d8ec; padding: .75rem 1rem; }
+</style>
+</head>
+<body>
+<div class="note">Offline help generated from the Freehand Digitize user guide.
+The online version is at <a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/USER_GUIDE.md">GitHub</a>.</div>
+<h1 id="freehand-digitize-user-guide">Freehand Digitize — User Guide</h1>
+<blockquote>
+<p>Version 2.0.0 | Last Updated: 2026-11-19</p>
+<p>Feature and workflow guide for the Freehand Digitize QGIS plugin. For a quick
+start see <a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/README.md">README.md</a>; for the design see
+<a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/docs/ARCHITECTURE_EN.md">ARCHITECTURE_EN.md</a>.</p>
+</blockquote>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-what-the-plugin-does">What the plugin does</a></li>
+<li><a href="#2-requirements">Requirements</a></li>
+<li><a href="#3-installation">Installation</a></li>
+<li><a href="#4-drawing-a-feature">Drawing a feature</a></li>
+<li><a href="#41-reshaping-an-existing-feature">Reshaping an existing feature</a></li>
+<li><a href="#42-sampling-settings">Sampling settings</a></li>
+<li><a href="#43-feature-difference">Feature difference</a></li>
+<li><a href="#5-the-digitize-toolbar">The digitize toolbar</a></li>
+<li><a href="#6-snapping-with-ctrl">Snapping with Ctrl</a></li>
+<li><a href="#7-attribute-form-and-defaults">Attribute form and defaults</a></li>
+<li><a href="#8-undo-cancel-and-invalid-geometries">Undo, cancel and invalid geometries</a></li>
+<li><a href="#9-crs-behaviour">CRS behaviour</a></li>
+<li><a href="#10-keyboard-and-mouse-reference">Keyboard and mouse reference</a></li>
+<li><a href="#11-troubleshooting">Troubleshooting</a></li>
+<li><a href="#12-known-limitations">Known limitations</a></li>
+</ol>
+<hr />
+<h2 id="1-what-the-plugin-does">1. What the plugin does</h2>
+<p>Freehand Digitize lets you draw <strong>lines and polygons</strong> by dragging the mouse over
+the map. On release, the stroke becomes a feature in the active vector layer.</p>
+<p>It restores the feature set of the classic <code>freehandEditing</code> plugin:</p>
+<ul>
+<li>freehand line and polygon drawing with a pencil cursor;</li>
+<li>adjustable simplification tolerance, persisted between sessions;</li>
+<li><code>Ctrl</code> snapping of the first and last vertex;</li>
+<li>QGIS attribute form, provider defaults and a single undo command;</li>
+<li>a prompt when the resulting geometry is invalid;</li>
+<li>the action is enabled only for editable line/polygon layers.</li>
+</ul>
+<p>The UI is available in English (source language), Spanish, Portuguese (Brazil),
+French, German, Italian and Indonesian. With an English QGIS locale the action
+reads <strong>Freehand digitize</strong>; with a Spanish locale it reads <strong>Dibujo a mano
+alzada</strong>. This guide uses the English labels and shows the Spanish one where
+useful.</p>
+<hr />
+<h2 id="2-requirements">2. Requirements</h2>
+<ul>
+<li><strong>QGIS 3.28 or newer</strong>, including QGIS 4.x (Qt5/Qt6).</li>
+<li>No external Python packages. QGIS provides PyQt, GDAL and GEOS.</li>
+<li>A vector layer of type <strong>line</strong> or <strong>polygon</strong> that supports editing.</li>
+</ul>
+<hr />
+<h2 id="3-installation">3. Installation</h2>
+<h3 id="from-the-zip">From the ZIP</h3>
+<ol>
+<li>Download <code>dist/freehand_digitize.&lt;version&gt;.zip</code>.</li>
+<li>In QGIS open <strong>Plugins → Manage and Install Plugins → Install from ZIP</strong>.</li>
+<li>Select the ZIP and enable <strong>Freehand Digitize</strong> in the installed plugins
+   list.</li>
+</ol>
+<h3 id="from-the-repository-development">From the repository (development)</h3>
+<pre><code class="language-bash">uv run qgis-manage deploy --no-compile --qgis-version 4
+</code></pre>
+<p>Alternatively, copy the plugin folder to
+<code>~/.local/share/QGIS/QGIS4/profiles/default/python/plugins/freehand_digitize</code>.</p>
+<p>After installation, the action appears in the <strong>Digitize</strong> toolbar and in
+<strong>Vector → Freehand Digitize</strong>.</p>
+<hr />
+<h2 id="4-drawing-a-feature">4. Drawing a feature</h2>
+<ol>
+<li>Select the <strong>line or polygon layer</strong> where the feature must be created.</li>
+<li>Start editing. The actions are disabled until the layer is in edit mode, and
+   they are disabled again when editing stops.</li>
+<li>Click <strong>Freehand digitize</strong> (Spanish: <strong>Dibujo a mano alzada</strong>) in the Digitize
+   toolbar or choose <strong>Vector → Freehand Digitize</strong>.</li>
+<li>Drag with the <strong>left mouse button</strong> to draw the stroke.</li>
+<li>Release to finish. The feature is added to the active layer.</li>
+</ol>
+<p>A polygon is closed automatically: you only need three distinct points, and the
+first point is repeated to build the ring. A line needs at least two points.</p>
+<h3 id="41-reshaping-an-existing-feature">4.1 Reshaping an existing feature</h3>
+<p>The reshape action modifies existing geometries instead of creating new ones:</p>
+<ol>
+<li>Select the <strong>line or polygon layer</strong> that contains the geometry.</li>
+<li>Optional: select one or more features to restrict the operation. If nothing
+   is selected, every feature under the stroke is considered.</li>
+<li>Click <strong>Reformar geometría</strong> (English: <strong>Reshape feature</strong>) in the Digitize
+   toolbar or choose <strong>Vector → Freehand Digitize</strong>.</li>
+<li>Draw a stroke across the geometry you want to change. For a line or a polygon
+   boundary the stroke must cross it at least twice; a stroke that crosses once
+   is ignored.</li>
+<li>Release to apply. The action is one undo command: <code>Ctrl+Z</code> restores every
+   reshaped feature.</li>
+</ol>
+<p>If a selection exists, only selected features that also intersect the stroke are
+reshaped. A warning is shown when the stroke crosses no feature or when no
+candidate could be reshaped. <code>Esc</code> cancels the stroke, and <code>Ctrl</code> snapping works
+on the first and last vertex exactly as in the creation tool.</p>
+<h3 id="42-sampling-settings">4.2 Sampling settings</h3>
+<p>The gear action <strong>Configuración de muestreo</strong> (English: <strong>Sampling settings</strong>)
+controls how many vertices are captured:</p>
+<ol>
+<li>Choose <strong>Píxeles</strong> or <strong>Unidades de la capa</strong>.</li>
+<li>Set the <strong>minimum distance</strong> between vertices.</li>
+<li>Press <strong>Aceptar</strong>; the setting applies to the next stroke in both creation and
+   reshape.</li>
+</ol>
+<p>Defaults are 1.5 px and 0.5 layer units. The layer-unit default becomes 0.0001°
+when the active layer uses a geographic CRS. Each unit keeps its own distance.</p>
+<p><strong>Geographic CRS warning:</strong> in a geographic layer, layer units are degrees. One
+degree of longitude is not a constant length (it shrinks with latitude), so
+layer-unit sampling is not a uniform ground distance. Use pixels for a uniform
+on-screen density or a projected CRS for metric sampling.</p>
+<p>The edit-session rule applies to the map tools, not to this dialog: sampling can
+be configured even when no layer is being edited.</p>
+<h3 id="43-feature-difference">4.3 Feature difference</h3>
+<p>The difference action subtracts one existing feature from another:</p>
+<ol>
+<li>Start editing the line/polygon layer.</li>
+<li>Select exactly two features, or leave the selection as is and use the mouse
+   pick flow.</li>
+<li>Click <strong>Diferencia de entidades</strong> (English: <strong>Feature difference</strong>).</li>
+<li>If two features are selected, choose the target and cutter in the dialog.
+   Otherwise click the <strong>target</strong> feature and then the <strong>cutter</strong> feature on the
+   map; the dialog opens with those two.</li>
+<li>Press <strong>Aplicar</strong>. The target becomes <code>target − cutter</code>; the cutter is not
+   modified. One <code>Ctrl+Z</code> restores the target.</li>
+</ol>
+<p>The target keeps its attributes. If the result is empty (the cutter covers it)
+or invalid, the target is left unchanged and a warning is shown. This is a
+difference, not a split: the result remains one feature, possibly multipart.
+Cross-layer difference is not supported in this version.</p>
+<p>If the stroke is too short (fewer points than the geometry needs), nothing is
+created and the tool stays active.</p>
+<h3 id="while-drawing">While drawing</h3>
+<ul>
+<li>The <strong>rubber band</strong> follows the pointer: red with a translucent fill for
+  polygons, a red line for lines.</li>
+<li>Vertices are thinned by device-pixel distance, so the stroke does not become
+  excessively dense.</li>
+<li>Moving the pointer does not create intermediate features; only the release
+  finishes the operation.</li>
+</ul>
+<hr />
+<h2 id="5-the-digitize-toolbar">5. The digitize toolbar</h2>
+<p>The tolerance spin box sits in the QGIS <strong>Digitize</strong> toolbar, next to the
+standard digitizing tools.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Control</th>
+<th style="text-align: left;">Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Tolerance</strong> (<code>0.000</code>–<code>5.000</code>)</td>
+<td style="text-align: left;">Simplification tolerance in layer units. <code>0</code> disables simplification.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Decimals / step</td>
+<td style="text-align: left;">3 decimals, step <code>0.1</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Persistence</td>
+<td style="text-align: left;">The value is stored in QGIS settings (<code>freehand_digitize/tolerance</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;">Legacy migration</td>
+<td style="text-align: left;">The old <code>freehandEdit/tolerance</code> value is imported on first use.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Geographic CRS</td>
+<td style="text-align: left;">The spin box is disabled and the effective tolerance is <code>0</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The simplification is applied before the feature is validated and inserted. If
+the simplified geometry is empty, the original stroke is kept.</p>
+<hr />
+<h2 id="6-snapping-with-ctrl">6. Snapping with Ctrl</h2>
+<p>Hold <strong>Ctrl</strong> when you press the mouse button to snap the <strong>first vertex</strong>, and
+keep it held when you release to snap the <strong>last vertex</strong>.</p>
+<p>The plugin uses the QGIS snapping engine:</p>
+<ol>
+<li>it first tries the current layer (<code>snapToCurrentLayer</code>, vertex type);</li>
+<li>if there is no match, it tries the configured background layers
+   (<code>snapToMap</code>);</li>
+<li>if there is still no match, the free pointer position is used.</li>
+</ol>
+<p>Snapping respects the QGIS snapping configuration (mode, tolerance and enabled
+layers). If snapping is disabled or the tolerance is too small, no vertex is
+snapped and the stroke starts/ends at the pointer.</p>
+<p>This is an improvement over the original plugin, which only snapped the first
+point.</p>
+<hr />
+<h2 id="7-attribute-form-and-defaults">7. Attribute form and defaults</h2>
+<p>When QGIS is configured to <strong>enter attribute values</strong> after digitizing, the
+attribute form opens before the feature is added.</p>
+<ul>
+<li><strong>Accept</strong> adds the feature with the edited attributes.</li>
+<li><strong>Cancel</strong> discards the feature and removes the pending undo command.</li>
+<li>If the form is disabled in QGIS options, the feature is added directly.</li>
+</ul>
+<p>Provider default values, expressions and constraints are applied through
+<code>QgsVectorLayerUtils.createFeature</code>, so required fields and defaults behave like
+the standard QGIS digitizing tools.</p>
+<p>While the form is open, canvas clicks are ignored so a stray click cannot start
+a new stroke.</p>
+<hr />
+<h2 id="8-undo-cancel-and-invalid-geometries">8. Undo, cancel and invalid geometries</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Situation</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Feature created</td>
+<td style="text-align: left;">One undo command; <code>Ctrl+Z</code> removes the feature.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Form cancelled</td>
+<td style="text-align: left;">No feature and no empty undo command.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Layer rejects the feature</td>
+<td style="text-align: left;">The command is destroyed and a warning is shown.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Invalid geometry</td>
+<td style="text-align: left;">A dialog asks whether to use it anyway.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Stroke cancelled with <code>Esc</code></td>
+<td style="text-align: left;">The rubber band is cleared; the tool stays active.</td>
+</tr>
+</tbody>
+</table>
+<p>The invalid-geometry dialog is intentional: the plugin does not silently call
+<code>makeValid()</code>. Choose <strong>No</strong> to abandon the feature and redraw the stroke.</p>
+<hr />
+<h2 id="9-crs-behaviour">9. CRS behaviour</h2>
+<p>The stroke is recorded with <code>toLayerCoordinates</code>, so the geometry is created in
+the <strong>layer CRS</strong>, not in the project CRS. This is safe when the layer and the
+project use different CRSs (on-the-fly reprojection).</p>
+<p>The tolerance is expressed in <strong>layer units</strong>. For a geographic CRS (degrees),
+the spin box is disabled and <code>0</code> is used because a degree-based tolerance would
+be meaningless.</p>
+<hr />
+<h2 id="10-keyboard-and-mouse-reference">10. Keyboard and mouse reference</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Input</th>
+<th style="text-align: left;">Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Left button + drag</td>
+<td style="text-align: left;">Draw the stroke.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Release left button</td>
+<td style="text-align: left;">Finish and create the feature.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Release secondary/middle button</td>
+<td style="text-align: left;">Finish the stroke early (halt the drag).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ctrl</code> at press</td>
+<td style="text-align: left;">Snap the first vertex.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ctrl</code> at release</td>
+<td style="text-align: left;">Snap the last vertex.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Esc</code> with a stroke</td>
+<td style="text-align: left;">Cancel the stroke, keep the tool active.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Esc</code> with no stroke</td>
+<td style="text-align: left;">Deactivate the tool.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-troubleshooting">11. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Cause / fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">The action is disabled</td>
+<td style="text-align: left;">The active layer is not a line/polygon layer in edit mode. Select one and start editing.</td>
+</tr>
+<tr>
+<td style="text-align: left;">“Select the layer where you want to draw first.”</td>
+<td style="text-align: left;">No active layer. Select the target layer first.</td>
+</tr>
+<tr>
+<td style="text-align: left;">“This tool only draws on line or polygon layers.”</td>
+<td style="text-align: left;">Point layers are not supported.</td>
+</tr>
+<tr>
+<td style="text-align: left;">“Start editing layer ‘…’ before drawing.”</td>
+<td style="text-align: left;">Activate edit mode on the layer; the plugin no longer starts it automatically.</td>
+</tr>
+<tr>
+<td style="text-align: left;">The tolerance spin box is disabled</td>
+<td style="text-align: left;">The layer uses a geographic CRS; tolerance is forced to 0.</td>
+</tr>
+<tr>
+<td style="text-align: left;">The attribute form does not open</td>
+<td style="text-align: left;">QGIS is configured to skip the form, or the layer has no editable fields.</td>
+</tr>
+<tr>
+<td style="text-align: left;">The feature is not where expected</td>
+<td style="text-align: left;">Check the layer CRS and that you used the layer, not the project, as the target.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>Ctrl</code> does not snap</td>
+<td style="text-align: left;">QGIS snapping is disabled, no target is within tolerance, or the snapping mode excludes the layer.</td>
+</tr>
+</tbody>
+</table>
+<p>Technical messages are written to the QGIS message log with the
+<strong>Freehand Digitize</strong> tag. Open <strong>View → Panels → Log Messages</strong> to inspect them.</p>
+<hr />
+<h2 id="12-getting-help">12. Getting help</h2>
+<p>Use the <strong>Help</strong> button in the Freehand Digitize toolbar, or <strong>Help → Plugins →
+Freehand Digitize user guide</strong>. QGIS opens the bundled offline guide; if it is
+missing, the GitHub guide opens instead.</p>
+<hr />
+<h2 id="13-known-limitations">13. Known limitations</h2>
+<ul>
+<li><strong>UI languages</strong>: English is the source language; Spanish, Portuguese (Brazil),
+  French, German, Italian and Indonesian catalogs are included.</li>
+<li><strong>Snapping depends on QGIS settings</strong>; the plugin does not override them.</li>
+<li><strong>No background processing</strong>: the drawing path is interactive and synchronous.</li>
+<li><strong>Repository</strong> is <a href="https://github.com/geociencio/freehand-digitize">https://github.com/geociencio/freehand-digitize</a>; the upstream <code>freehandEditing</code> project is
+  credited as the origin.</li>
+<li><strong>No screenshots</strong> are bundled with this guide yet; if you add them, follow the
+  <a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/docs/maintainer/USER_GUIDE_CONVENTIONS.md">user guide conventions</a>.</li>
+</ul>
+<hr />
+<h2 id="related-documents">Related documents</h2>
+<ul>
+<li><a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/README.md">README.md</a> — quick start and installation.</li>
+<li><a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/docs/ARCHITECTURE_EN.md">ARCHITECTURE_EN.md</a> — technical design.</li>
+<li><a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/docs/maintainer/DOCS_STYLE_GUIDE.md">DOCS_STYLE_GUIDE.md</a> — documentation rules.</li>
+<li><a href="https://github.com/geociencio/freehand-digitize/blob/main/docs/user/LICENSE">LICENSE</a> — GPL-2.0.</li>
+</ul>
+</body>
+</html>

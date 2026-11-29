@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- Offline Help action opening the bundled `help/index-en.html`, with a GitHub
+  fallback and toolbar/Help/Vector menu entries.
+
 ## [2.1.0] - 2026-11-29
 
 > Translation note: Spanish preserves the previous wording; the `pt_BR`, `fr`,

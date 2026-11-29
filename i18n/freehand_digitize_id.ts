@@ -252,11 +252,26 @@ Dinonaktifkan untuk CRS geografis, di mana penyederhanaan selalu menggunakan 0.<
         </message>
         <message>
             <location filename="../gui/texts.py" line="291" />
+            <source>Freehand Digitize user guide</source>
+            <translation>Panduan pengguna Freehand Digitize</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="296" />
+            <source>Open the offline user guide in your browser.</source>
+            <translation>Buka panduan pengguna offline di browser.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="303" />
+            <source>The offline guide was not found; the online guide was opened instead.</source>
+            <translation>Panduan offline tidak ditemukan; panduan online telah dibuka.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="311" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>Lapisan tidak lagi tersedia; operasi dibatalkan.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="647" />
+            <location filename="../freehand_plugin.py" line="683" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Pilih lapisan vektor garis atau poligon yang dapat diedit sebelum menggambar.</translation>
         </message>

@@ -1,6 +1,7 @@
 # Implementation Plan — Help / User Guide Action
 
-> **Status: PROPOSED (revision 2)** — no code changes until approval.
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — part of 2.2.0; no version
+> bump yet.
 >
 > Target: **2.2.0** | Date: 2026-11-29
 > Revision 2: **offline help** is bundled in the ZIP; GitHub is only a fallback.
@@ -202,7 +203,24 @@ real `QgisInterface` API is mirrored correctly.
 
 ---
 
-## 9. Approval
+## 9. Results
+
+- Added `scripts/build_help.py` and `help/index-en.html` generated from the
+  user guide.
+- Added the Help action to the toolbar, plugin Help menu and Vector menu.
+- Offline HTML opens locally; GitHub is the fallback.
+- Added `help_action_text`, `help_action_tooltip` and fallback warning to the
+  six catalogs (53 messages each).
+- Tests: **161** (64 unit + 97 integration); QGIS 3.28/Qt5 and QGIS 4.2/Qt6
+  pass.
+- `make help-html-check` is part of `make pre-release`; the ZIP includes
+  `help/index-en.html`.
+- Version remains 2.1.0; help is in `[Unreleased]` for 2.2.0.
+- **Commit:** to be filled after the help commit.
+
+---
+
+## 10. Approval
 
 The plan is **PROPOSED**. Implementation starts only after approval.
 

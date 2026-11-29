@@ -102,7 +102,9 @@ make zip             # package + validate ZIP
 ## Pending
 
 - Upload 2.1.0 to the portal; native translation review remains open.
-- Help/user-guide action (`PLAN_HELP_ACTION.md`) is PROPOSED for 2.2.0.
+- Offline Help action is implemented for 2.2.0 (unreleased): toolbar, Help menu,
+  Vector menu, bundled `help/index-en.html`, GitHub fallback. Package verified
+  with `help/index-en.html`; no version bump.
 - Optional: real QGIS 3.28 smoke test (the ZIP declares 3.28).
 - Roadmap approved; no stage started. On request, Stage 1 is
   Backspace-to-remove-vertex for 2.1.0.

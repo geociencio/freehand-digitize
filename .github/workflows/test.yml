@@ -37,6 +37,7 @@ jobs:
       - run: make flake8
       - run: make docs-check
       - run: make release-notes-check
+      - run: make help-html-check
       - run: make i18n-check
       - run: make analyzer
       - run: make mypy

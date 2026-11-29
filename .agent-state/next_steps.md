@@ -54,8 +54,8 @@ make zip
    release gate is open.
 2. **Upload 2.1.0 to the portal**: tag `v2.1.0` and GitHub Release are published;
    upload `dist/freehand_digitize.2.1.0.zip` at plugins.qgis.org.
-3. **Help/user-guide action** proposed for 2.2.0
-   (`docs/maintainer/PLAN_HELP_ACTION.md`).
+3. **Help/user-guide action implemented** (unreleased 2.2.0), offline HTML
+   with GitHub fallback; package includes `help/index-en.html`.
 4. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
    2.2.0 after 2.1.0 portal approval.
 5. **English i18n base + five catalogs implemented** (unreleased). Version stays

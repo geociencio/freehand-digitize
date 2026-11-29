@@ -252,11 +252,26 @@ Desativada para SRC geográficos, onde a simplificação sempre usa 0.</translat
         </message>
         <message>
             <location filename="../gui/texts.py" line="291" />
+            <source>Freehand Digitize user guide</source>
+            <translation>Guia do usuário do Freehand Digitize</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="296" />
+            <source>Open the offline user guide in your browser.</source>
+            <translation>Abre o guia do usuário offline no navegador.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="303" />
+            <source>The offline guide was not found; the online guide was opened instead.</source>
+            <translation>O guia offline não foi encontrado; o guia online foi aberto.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="311" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>A camada não está mais disponível; a operação foi cancelada.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="647" />
+            <location filename="../freehand_plugin.py" line="683" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Selecione uma camada vetorial de linha ou polígono editável antes de desenhar.</translation>
         </message>

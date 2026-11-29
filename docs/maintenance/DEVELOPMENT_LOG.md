@@ -5,6 +5,18 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - Ayuda offline (16:20)
+
+### Resultado
+- `scripts/build_help.py` genera `help/index-en.html` desde la guía.
+- Acción Help en toolbar, Help → Plugins y menú Vector.
+- Fallback a GitHub; tres cadenas traducidas en seis catálogos.
+- 161 tests (64 unitarios + 97 integración); QGIS 3.28/4.2 y Docker verdes.
+- ZIP temporal incluye `help/index-en.html`; `examples/` excluido.
+- Sin bump: queda para 2.2.0.
+
+---
+
 ## [2026-11-29] - Release 2.1.0 (14:20)
 
 ### Resultado

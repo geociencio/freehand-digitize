@@ -19,7 +19,7 @@ from qgis.core import (
 from qgis.gui import QgsMapCanvas, QgsMapMouseEvent
 from qgis.PyQt.QtCore import QEvent, QObject, QPointF, Qt, pyqtSignal
 from qgis.PyQt.QtGui import QMouseEvent
-from qgis.PyQt.QtWidgets import QMainWindow, QToolBar
+from qgis.PyQt.QtWidgets import QMainWindow, QMenu, QToolBar
 
 from freehand_digitize.gui.qt_compat import LEFT_BUTTON
 
@@ -154,6 +154,8 @@ class FakeIface(QObject):
         self._window = QMainWindow()
         self._toolbar = QToolBar(self._window)
         self._window.addToolBar(self._toolbar)
+        self.help_menu = QMenu(self._window)
+        self.help_actions: list[Any] = []
 
     def activeLayer(self) -> QgsVectorLayer | None:  # noqa: N802
         """Return the configured active layer."""
@@ -186,8 +188,13 @@ class FakeIface(QObject):
         self._window.addToolBar(toolbar)
         return toolbar
 
+    def pluginHelpMenu(self) -> QMenu:  # noqa: N802
+        """Return the fake Help menu."""
+        return self.help_menu
+
     def addPluginToVectorMenu(self, name: str, action: Any) -> None:  # noqa: N802
         """Accept the menu registration."""
+        self.help_actions.append(action)
 
     def removePluginVectorMenu(self, name: str, action: Any) -> None:  # noqa: N802
         """Accept the menu removal."""

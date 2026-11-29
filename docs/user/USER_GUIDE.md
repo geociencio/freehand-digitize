@@ -282,7 +282,15 @@ Technical messages are written to the QGIS message log with the
 
 ---
 
-## 12. Known limitations
+## 12. Getting help
+
+Use the **Help** button in the Freehand Digitize toolbar, or **Help → Plugins →
+Freehand Digitize user guide**. QGIS opens the bundled offline guide; if it is
+missing, the GitHub guide opens instead.
+
+---
+
+## 13. Known limitations
 
 - **UI languages**: English is the source language; Spanish, Portuguese (Brazil),
   French, German, Italian and Indonesian catalogs are included.

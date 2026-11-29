@@ -252,11 +252,26 @@ Se desactiva con CRS geográficos, donde la simplificación siempre usa 0.</tran
         </message>
         <message>
             <location filename="../gui/texts.py" line="291" />
+            <source>Freehand Digitize user guide</source>
+            <translation>Guía de usuario de Freehand Digitize</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="296" />
+            <source>Open the offline user guide in your browser.</source>
+            <translation>Abre la guía de usuario offline en el navegador.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="303" />
+            <source>The offline guide was not found; the online guide was opened instead.</source>
+            <translation>No se encontró la guía offline; se abrió la guía en línea.</translation>
+        </message>
+        <message>
+            <location filename="../gui/texts.py" line="311" />
             <source>The layer is no longer available; the operation was cancelled.</source>
             <translation>La capa ya no está disponible; se canceló la operación.</translation>
         </message>
         <message>
-            <location filename="../freehand_plugin.py" line="647" />
+            <location filename="../freehand_plugin.py" line="683" />
             <source>Select an editable line or polygon vector layer before drawing.</source>
             <translation>Selecciona una capa vectorial de línea o polígono editable antes de dibujar.</translation>
         </message>

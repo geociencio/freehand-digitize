@@ -30,6 +30,7 @@ dev = [
     "detect-secrets>=1.4.0",
     "coverage>=7.0.0",
     "pyyaml>=6.0.0",
+    "markdown>=3.7",
     "qgis-manage>=0.17.0",
     "qgis-plugin-analyzer>=1.19.2",
 ]

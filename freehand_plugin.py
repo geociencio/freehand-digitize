@@ -41,6 +41,7 @@ from .gui.difference_dialog import DifferenceDialog
 from .gui.difference_pick_tool import DifferencePickTool
 from .gui.feature_creator import FeatureCreator
 from .gui.freehand_tool import MODE_RESHAPE, FreehandTool
+from .gui.help import open_help
 from .gui.i18n import install_translations, remove_translations
 from .gui.layer_utils import is_layer_alive
 from .gui.qt_compat import QAction, exec_dialog
@@ -55,6 +56,9 @@ from .gui.texts import (
     difference_pick_target_text,
     difference_same_feature_text,
     edit_mode_required_text,
+    help_action_text,
+    help_action_tooltip,
+    help_fallback_text,
     layer_gone_text,
     reshape_action_text,
     reshape_action_tooltip,
@@ -82,6 +86,8 @@ class FreehandDigitizePlugin:
         self.reshape_action = None
         self.sampling_action = None
         self.difference_action = None
+        self.help_action = None
+        self._help_in_help_menu = False
         self.spinbox = None
         self.spinbox_action = None
         self.tool = None
@@ -146,10 +152,18 @@ class FreehandDigitizePlugin:
             difference_action_tooltip(),
             "freehandDigitizeDifferenceAction",
         )
+        self.help_action = self._make_action(
+            "mActionHelpContents.svg",
+            help_action_text(),
+            help_action_tooltip(),
+            "freehandDigitizeHelpAction",
+        )
+        self.help_action.setCheckable(False)
         self.action.triggered.connect(self._on_action_triggered)
         self.reshape_action.triggered.connect(self._on_reshape_triggered)
         self.sampling_action.triggered.connect(self._on_sampling_settings)
         self.difference_action.triggered.connect(self._on_difference_triggered)
+        self.help_action.triggered.connect(self._on_help_triggered)
         self.tool.setAction(self.action)
         self.reshape_tool.setAction(self.reshape_action)
 
@@ -162,10 +176,19 @@ class FreehandDigitizePlugin:
         self._toolbar.addAction(self.reshape_action)
         self._toolbar.addAction(self.sampling_action)
         self._toolbar.addAction(self.difference_action)
+        self._toolbar.addAction(self.help_action)
         self.iface.addPluginToVectorMenu(MENU_NAME, self.action)
         self.iface.addPluginToVectorMenu(MENU_NAME, self.reshape_action)
         self.iface.addPluginToVectorMenu(MENU_NAME, self.sampling_action)
         self.iface.addPluginToVectorMenu(MENU_NAME, self.difference_action)
+        self.iface.addPluginToVectorMenu(MENU_NAME, self.help_action)
+        try:
+            help_menu = self.iface.pluginHelpMenu()
+        except (AttributeError, RuntimeError, TypeError):
+            help_menu = None
+        if help_menu is not None:
+            help_menu.addAction(self.help_action)
+            self._help_in_help_menu = True
 
         self._create_spinbox()
         self.iface.currentLayerChanged.connect(self._on_current_layer_changed)
@@ -200,6 +223,16 @@ class FreehandDigitizePlugin:
         self.tool = None
         self.reshape_tool = None
 
+    def _remove_help_menu_action(self) -> None:
+        """Remove the help action from the plugin Help menu, if present."""
+        if not self._help_in_help_menu or self.help_action is None:
+            return
+        try:
+            self.iface.pluginHelpMenu().removeAction(self.help_action)
+        except (AttributeError, RuntimeError, TypeError):
+            pass
+        self._help_in_help_menu = False
+
     def _cleanup_actions(self) -> None:
         """Remove the spinbox, both actions and the fallback toolbar."""
         if self.spinbox_action is not None and self._toolbar is not None:
@@ -209,11 +242,13 @@ class FreehandDigitizePlugin:
             self.spinbox.deleteLater()
             self.spinbox = None
 
+        self._remove_help_menu_action()
         for action in (
             self.action,
             self.reshape_action,
             self.sampling_action,
             self.difference_action,
+            self.help_action,
         ):
             if action is not None:
                 self.iface.removePluginVectorMenu(MENU_NAME, action)
@@ -224,6 +259,7 @@ class FreehandDigitizePlugin:
         self.reshape_action = None
         self.sampling_action = None
         self.difference_action = None
+        self.help_action = None
 
         if self._own_toolbar and self._toolbar is not None:
             self._toolbar.deleteLater()
@@ -326,6 +362,11 @@ class FreehandDigitizePlugin:
             self._set_checked(self.reshape_action, False)
             return
         self._reshape_creator.reshape(layer, geometry)
+
+    def _on_help_triggered(self, _checked: bool = False) -> None:
+        """Open the offline user guide."""
+        if not open_help():
+            self._warn(help_fallback_text())
 
     def _on_sampling_settings(self, _checked: bool = False) -> None:
         """Open the sampling settings dialog."""
