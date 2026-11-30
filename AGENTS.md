@@ -345,6 +345,7 @@ Load only the relevant `SKILL.md` on demand.
 - **Bilingual MkDocs code walkthrough (implemented)**: `docs/maintainer/PLAN_CODE_WALKTHROUGH_VAULT.md`
 - **Google-style docstring coverage (implemented, unreleased)**: `docs/maintainer/PLAN_DOCSTRINGS.md`
 - **ai-context-core integration (implemented)**: `docs/maintainer/PLAN_AI_CONTEXT_INTEGRATION.md`
+- **ai-context-core review/fixes (decision record)**: `docs/maintainer/AI_CONTEXT_CORE_REVIEW.md`
 - **User guide**: `docs/user/USER_GUIDE.md`
 - **i18n guide**: `scripts/i18n/README.md`
 - **Architecture**: `docs/ARCHITECTURE_EN.md`

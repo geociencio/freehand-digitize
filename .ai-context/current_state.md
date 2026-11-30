@@ -130,3 +130,5 @@ make zip             # package + validate ZIP
   negative/zero FIDs, no-overlap difference and display labels; 157 tests.
 - P1 docs/CI/packaging hardening is implemented; QGIS 3.28 passes 93/93 and
   `.ts` catalogs are in the ZIP.
+
+- AI context caveats and fixes: [AI_CONTEXT_CORE_REVIEW.md](../docs/maintainer/AI_CONTEXT_CORE_REVIEW.md).

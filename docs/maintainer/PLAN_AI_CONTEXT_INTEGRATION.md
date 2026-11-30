@@ -215,6 +215,8 @@ Estimated effort: **2–3 hours**.
 - `.ai-context/config.toml` documents that `--source external` does not embed
   `context_docs`; curated state is a companion file.
 - **Commit:** `c2beaf0 chore: integrate ai-context-core 5.1`.
+- **Review:** see [AI_CONTEXT_CORE_REVIEW.md](AI_CONTEXT_CORE_REVIEW.md) for the
+  `context-check` false-green finding and the proposed deterministic gate.
 
 ---
 

@@ -266,6 +266,7 @@ The `uv` modernization guide is in
 - [Bilingual MkDocs code walkthrough](docs/maintainer/PLAN_CODE_WALKTHROUGH_VAULT.md)
 - [Google-style docstring coverage](docs/maintainer/PLAN_DOCSTRINGS.md)
 - [ai-context-core integration](docs/maintainer/PLAN_AI_CONTEXT_INTEGRATION.md)
+- [ai-context-core review and fixes](docs/maintainer/AI_CONTEXT_CORE_REVIEW.md)
 - [Documentation style guide](docs/maintainer/DOCS_STYLE_GUIDE.md)
 - [Commit guidelines](docs/maintainer/COMMIT_GUIDELINES.md)
 - [User guide conventions](docs/maintainer/USER_GUIDE_CONVENTIONS.md)

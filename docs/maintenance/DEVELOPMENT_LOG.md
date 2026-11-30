@@ -628,3 +628,9 @@ la guía de modernización con `uv`.
 - Estado manual preservado en `.ai-context/current_state.md`; `--source external`
   no embebe `context_docs`.
 - CI ejecuta `context-check` (run `46343648315` verde); artefactos de análisis fuera del ZIP.
+
+## [2026-11-29] - Revisión de ai-context-core (22:15)
+
+- Guardado `docs/maintainer/AI_CONTEXT_CORE_REVIEW.md`.
+- `context --check` puede dar falso verde; `context_docs` se ignora con external.
+- Fixes P0/P1 propuestos; no aplicados todavía.
