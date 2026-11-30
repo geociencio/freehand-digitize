@@ -19,7 +19,18 @@ audit of public-ish callables:
 | With `Returns:` | 21 |
 | Missing docstring | 12 |
 
-Most docstrings are one line. Examples from the reference plugin use:
+### Why the existing gates do not catch this
+
+| Gate | What it checks | What it misses |
+| :--- | :--- | :--- |
+| `qgis-analyzer` | Presence; reports `Docstring Coverage: 100.0%` | No `Args`/`Returns`/`Raises` quality |
+| `qgis-manage validate` | Metadata, structure, package | Docstrings |
+| `ruff D` | Docstring presence and basic shape | Parameter/return sections |
+
+The current analyzer score is misleading: 100% coverage means "has a docstring",
+not "documents the API". That is why this plan adds `D417` and the custom checker.
+
+Examples from the reference plugin use:
 
 ```python
 """Build geological segments from a detached context.
