@@ -241,6 +241,7 @@ The `uv` modernization guide is in
 
 - [User guide](docs/user/USER_GUIDE.md)
 - [Developer docs (MkDocs source)](docsite/en/index.md)
+- [Curated AI working state](.ai-context/current_state.md)
 - [Architecture](docs/ARCHITECTURE_EN.md)
 - [Change procedure (plan first)](docs/maintainer/CHANGE_PROCEDURE.md)
 - [Reshape implementation plan](docs/maintainer/PLAN_RESHAPE.md)
@@ -264,7 +265,7 @@ The `uv` modernization guide is in
 - [Action icons in the user guide](docs/maintainer/PLAN_GUIDE_ACTION_ICONS.md)
 - [Bilingual MkDocs code walkthrough](docs/maintainer/PLAN_CODE_WALKTHROUGH_VAULT.md)
 - [Google-style docstring coverage](docs/maintainer/PLAN_DOCSTRINGS.md)
-- [ai-context-core integration (proposed)](docs/maintainer/PLAN_AI_CONTEXT_INTEGRATION.md)
+- [ai-context-core integration](docs/maintainer/PLAN_AI_CONTEXT_INTEGRATION.md)
 - [Documentation style guide](docs/maintainer/DOCS_STYLE_GUIDE.md)
 - [Commit guidelines](docs/maintainer/COMMIT_GUIDELINES.md)
 - [User guide conventions](docs/maintainer/USER_GUIDE_CONVENTIONS.md)

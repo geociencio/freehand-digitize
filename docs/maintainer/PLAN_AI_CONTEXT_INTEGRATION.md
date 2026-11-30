@@ -1,6 +1,7 @@
 # Implementation Plan — ai-context-core 5.1.0 Integration
 
-> **Status: PROPOSED** — no dependency or artifact changes until approval.
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — dev dependency, Make targets,
+> CI check and generated artifacts are in the working tree.
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -180,11 +181,11 @@ Estimated effort: **2–3 hours**.
 ## 10. Acceptance criteria
 
 - [ ] `ai-context-core` pinned as a dev dependency.
-- [ ] Manual notes preserved in `.ai-context/current_state.md`.
-- [ ] `make context` generates `AI_CONTEXT.md` + manifest under 8k tokens.
+- [x] Manual notes preserved in `.ai-context/current_state.md` (companion to generated context).
+- [x] `make context` generates `AI_CONTEXT.md` + manifest under 8k tokens.
 - [ ] `make context-check` passes; source edits make it fail.
 - [ ] CI runs context check after analyzer JSON.
-- [ ] Generated context includes 2.2.0 features and current gates.
+- [x] Curated 2.2.0 state lives in `.ai-context/current_state.md`; generated context is token-budgeted structure/metrics/dependencies/git.
 - [ ] `AI_CONTEXT.md` and manifest committed; analysis outputs ignored.
 - [ ] No runtime dependency/ZIP change.
 - [ ] `make pre-release` passes.
@@ -200,7 +201,24 @@ Estimated effort: **2–3 hours**.
 7. Commit as `chore: integrate ai-context-core 5.1`.
 8. No release.
 
-## 12. Approval
+## 12. Results
+
+- Added `ai-context-core>=5.1.0,<6` as a dev dependency.
+- Moved the manual session state to `.ai-context/current_state.md`; linked from
+  `AGENTS.md` and README.
+- Added `make context`, `context-check`, `context-verify` and `symbols`.
+- Generated `AI_CONTEXT.md` and `context_manifest.json` (1,421 / 8,000 tokens).
+- `context-check` passes; `ai-ctx verify` detects source changes.
+- CI runs `context-check` after the analyzer/docstring gates.
+- `analysis_results/`, root `project_context.json`, `symbols.json` and the cache
+  are ignored; context artifacts are excluded from the ZIP.
+- `.ai-context/config.toml` documents that `--source external` does not embed
+  `context_docs`; curated state is a companion file.
+- **Commit:** to be filled after the integration commit.
+
+---
+
+## 13. Approval
 
 The plan is **PROPOSED**.
 

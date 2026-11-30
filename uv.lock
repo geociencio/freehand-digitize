@@ -8,6 +8,19 @@ resolution-markers = [
 ]
 
 [[package]]
+name = "ai-context-core"
+version = "5.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "click" },
+    { name = "rich" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9e/74/b0f7e73bb2c2c5803b36449e3df6fd8575866498162383e81e246476bd51/ai_context_core-5.1.0.tar.gz", hash = "sha256:a77ac877f85c3766171f943a2773141e9fe8c7898ba2197e86d5042a9e2000e9", size = 114991, upload-time = "2026-10-10T21:00:55.376Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/8c/4f/0f4d4dc54a38172ec859a17fa51100bd55159c082d1475d2635a4e6175a6/ai_context_core-5.1.0-py3-none-any.whl", hash = "sha256:297ea2875dcd36a6c84f31b6b4a001682453a4056eddb93dc957c9d414ecc631", size = 122473, upload-time = "2026-10-10T21:00:53.899Z" },
+]
+
+[[package]]
 name = "ast-serialize"
 version = "0.13.1"
 source = { registry = "https://pypi.org/simple" }
@@ -470,6 +483,7 @@ source = { virtual = "." }
 
 [package.dev-dependencies]
 dev = [
+    { name = "ai-context-core" },
     { name = "bandit" },
     { name = "coverage" },
     { name = "detect-secrets" },
@@ -491,6 +505,7 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "ai-context-core", specifier = ">=5.1.0,<6" },
     { name = "bandit", specifier = ">=1.7.0" },
     { name = "coverage", specifier = ">=7.0.0" },
     { name = "detect-secrets", specifier = ">=1.4.0" },

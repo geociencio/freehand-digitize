@@ -117,6 +117,10 @@
         "analyzer": {
             "version": "1.20.0",
             "result": "7 LOW (4 GOD_OBJECT, 3 MAGIC_NUMBER), 0 errors"
+        },
+        "ai_context": {
+            "command": "make context-check",
+            "result": "AI_CONTEXT.md 1,421/8,000 tokens; manifest fresh"
         }
     },
     "retries": {

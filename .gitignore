@@ -38,3 +38,8 @@ pyqt6_checker.log
 
 # Local IDE
 .idea/
+
+# ai-context generated artifacts
+/project_context.json
+/symbols.json
+/.ai_context_cache.json

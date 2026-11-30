@@ -42,6 +42,10 @@ htmlcov/
 tests/
 docs/
 docsite/
+context_manifest.json
+project_context.json
+symbols.json
+.ai_context_cache.json
 .docsite-pkg/
 site/
 .docsite-pkg/

@@ -619,3 +619,12 @@ la guía de modernización con `uv`.
 - [Convenciones de commit](../maintainer/COMMIT_GUIDELINES.md)
 
 ---
+
+## [2026-11-29] - ai-context-core 5.1 (22:00)
+
+### Resultado
+- `ai-context-core` 5.1 como dependencia dev; `make context` y `context-check`.
+- `AI_CONTEXT.md` generado (1.421/8.000 tokens) + `context_manifest.json`.
+- Estado manual preservado en `.ai-context/current_state.md`; `--source external`
+  no embebe `context_docs`.
+- CI ejecuta `context-check`; artefactos de análisis fuera del ZIP.

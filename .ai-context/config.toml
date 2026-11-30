@@ -5,7 +5,10 @@
 # (analysis_results/project_context.json). Curated architecture notes live in
 # .ai-context/architecture_notes.md and are always embedded.
 
-context_docs = ["docs/maintainer/FEATURE_PARITY.md"]
+# context_docs only applies to the builtin source; the external analyzer does
+# not embed them. Curated state lives in current_state.md and is linked from
+# AGENTS.md.
+context_docs = []
 
 [context]
 sections = ["structure", "metrics", "dependencies", "git"]

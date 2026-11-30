@@ -51,6 +51,9 @@ help:
 	@echo "  make help-html-check # fail if help/index-en.html is stale"
 	@echo "  make icons-check     # validate light/dark action icon pairs"
 	@echo "  make docstring-check # require Args/Returns on public APIs"
+	@echo "  make context         # compile AI_CONTEXT from analyzer JSON"
+	@echo "  make context-check   # fail if AI_CONTEXT is stale"
+	@echo "  make context-verify  # verify context freshness"
 	@echo "  make docs-serve      # serve the developer docs site"
 	@echo "  make docs-build      # build the developer docs site"
 	@echo "  make docs-site-check # validate the bilingual docs site"
@@ -126,6 +129,23 @@ icons-check:
 
 docstring-check:
 	$(UV_RUN) qgis-analyzer docs validate . --style=google --strict
+
+analyzer-json:
+	mkdir -p analysis_results
+	rm -f analysis_results/project_context.json
+	$(UV_RUN) qgis-analyzer analyze . --max-cc 10 --json -o analysis_results > /dev/null
+
+context: analyzer-json
+	$(UV_RUN) ai-ctx context --source external --max-tokens 8000
+
+context-check: analyzer-json
+	$(UV_RUN) ai-ctx context --source external --max-tokens 8000 --check
+
+context-verify:
+	$(UV_RUN) ai-ctx verify
+
+symbols:
+	$(UV_RUN) ai-ctx symbols
 
 docs-serve:
 	$(UV_RUN) python scripts/prepare_docs_package.py
