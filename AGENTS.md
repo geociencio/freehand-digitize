@@ -342,6 +342,7 @@ Load only the relevant `SKILL.md` on demand.
 - **Action-prefixed tooltips (implemented, unreleased)**: `docs/maintainer/PLAN_TOOLTIP_ACTIONS.md`
 - **Theme-aware icon set (implemented, unreleased)**: `docs/maintainer/PLAN_THEME_AWARE_ICONS.md`
 - **Action icons in the user guide (implemented, unreleased)**: `docs/maintainer/PLAN_GUIDE_ACTION_ICONS.md`
+- **Bilingual code walkthrough vault (proposed)**: `docs/maintainer/PLAN_CODE_WALKTHROUGH_VAULT.md`
 - **User guide**: `docs/user/USER_GUIDE.md`
 - **i18n guide**: `scripts/i18n/README.md`
 - **Architecture**: `docs/ARCHITECTURE_EN.md`

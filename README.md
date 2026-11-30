@@ -261,6 +261,7 @@ The `uv` modernization guide is in
 - [Action-prefixed tooltips](docs/maintainer/PLAN_TOOLTIP_ACTIONS.md)
 - [Theme-aware icon set](docs/maintainer/PLAN_THEME_AWARE_ICONS.md)
 - [Action icons in the user guide](docs/maintainer/PLAN_GUIDE_ACTION_ICONS.md)
+- [Bilingual code walkthrough vault (proposed)](docs/maintainer/PLAN_CODE_WALKTHROUGH_VAULT.md)
 - [Documentation style guide](docs/maintainer/DOCS_STYLE_GUIDE.md)
 - [Commit guidelines](docs/maintainer/COMMIT_GUIDELINES.md)
 - [User guide conventions](docs/maintainer/USER_GUIDE_CONVENTIONS.md)
