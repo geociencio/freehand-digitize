@@ -41,6 +41,10 @@ findings still apply, especially the `context_docs` limitation with
 
 ### 2.1 `context --check` was not a real freshness gate (fixed in 5.1.1)
 
+5.1.1 also requires the root `project_context.json` artifact to exist for
+`--check`; it is committed rather than generated in the same CI step, otherwise
+the check would always inspect freshly generated artifacts.
+
 Reproduction:
 
 ```bash
