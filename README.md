@@ -21,10 +21,13 @@ stroke across them and release.
 | Multi-feature reshape | Every geometry under the stroke changes in one undo command. |
 | Sampling settings | One vertex every N **pixels** or N **layer units**; a geographic CRS warns that layer units are degrees. |
 | Edit-session aware | Create/reshape are enabled only while the layer is in edit mode; stopping editing cancels the stroke. |
-| Feature difference | Select two features, or click the target and cutter, to subtract one from the other; one undo command. |
-| Clip feature | Keep only the part of the target that intersects the cutter; one undo command. |
-| Split feature | Split one selected line/polygon with a stroke; attributes preserved. |
+| Difference/cut | Select two features, or click the target and cutter, to subtract one from the other; one undo command. |
+| Clip | Keep only the part of the target that intersects the cutter; one undo command. |
+| Split | Split one selected line/polygon with a stroke; attributes preserved. |
 | Live measurements | Show length or area while drawing; hidden on finish/cancel. |
+| Offline Help | Toolbar/Help-menu action opens the bundled `help/index-en.html`; GitHub fallback. |
+| Action tooltips | Start with the action name, e.g. `Add — …` or `Difference/cut — …`. |
+| Theme-aware icons | Light/dark SVG set for all actions; follows the active QGIS theme. |
 | Simplification tolerance | `QDoubleSpinBox` 0–5, 3 decimals, step 0.1; persisted between sessions. |
 | Geographic CRS | The tolerance is disabled and 0 is applied (degrees are not metres). |
 | `Ctrl` snapping | Snaps the first and last vertex to existing vertices (QGIS snapping engine). |
@@ -78,18 +81,17 @@ You can also copy this folder to
 
 1. Select a **line or polygon layer** and start editing. The actions are
    disabled until the layer is in edit mode.
-2. Click **Dibujo a mano alzada** in the digitize toolbar or
-   **Vector → Freehand Digitize**.
+2. Click **Add** in the digitize toolbar or **Vector → Freehand Digitize**.
 3. Drag with the left mouse button to draw.
 4. Release to create the feature. If the attribute form is enabled, it opens
    before the feature is added.
 5. Adjust the **tolerance** in the digitize toolbar spin box (0 = no
    simplification).
 
-### Sampling settings
+### Sampling
 
-Open **Configuración de muestreo** (English: **Sampling settings**) from the
-Digitize toolbar gear or **Vector → Freehand Digitize**. The dialog offers:
+Open **Sampling** from the Digitize toolbar or **Vector → Freehand Digitize**.
+The dialog offers:
 
 - **Pixels**: one vertex every N device pixels (the default, 1.5 px; independent
   of CRS and zoom).
@@ -101,15 +103,15 @@ The two units keep separate distances, so switching units does not reinterpret
 longitude is not a constant length (it depends on latitude); use pixels for a
 uniform on-screen density.
 
-### Feature difference (cut)
+### Difference/cut
 
 1. Select the line/polygon layer and start editing.
 2. Select exactly two features, **or** leave the selection as is and use the
    mouse pick flow.
-3. Click **Diferencia de entidades** (English: **Feature difference**).
+3. Click **Difference/cut**.
 4. If two features are selected, the dialog opens; otherwise click the **target**
    and then the **cutter** on the map.
-5. Choose/confirm target and cutter; press **Aplicar**.
+5. Choose/confirm target and cutter; press **Apply**.
 6. The target becomes `target − cutter`; the cutter is untouched. One `Ctrl+Z`
    restores the target.
 
@@ -121,8 +123,8 @@ version.
 
 1. Select a **line or polygon layer** and start editing if needed.
 2. Optional: select one or more features to restrict the reshape to them.
-3. Click **Reformar geometría** (English: **Reshape feature**) in the digitize
-   toolbar or choose **Vector → Freehand Digitize**.
+3. Click **Reshape** in the digitize toolbar or choose **Vector → Freehand
+   Digitize**.
 4. Draw a stroke that crosses the geometry; for lines and polygon boundaries the
    stroke must cross at least twice.
 5. Release to apply. All features under the stroke are reshaped in one undo
@@ -154,15 +156,32 @@ freehand_digitize/
 ├── core/                    # pure logic, no QGIS or Qt
 │   ├── constants.py
 │   ├── geometry_rules.py
+│   ├── measure.py
 │   ├── settings.py
 │   └── stroke.py
 ├── gui/                     # PyQGIS / Qt
+│   ├── clip_creator.py
 │   ├── cursor.py
+│   ├── difference_creator.py
+│   ├── difference_dialog.py
+│   ├── difference_pick_tool.py
 │   ├── feature_creator.py
 │   ├── freehand_tool.py
 │   ├── geometry_factory.py
-│   └── qt_compat.py
-└── tests/                   # unit (no QGIS) and integration (real QGIS)
+│   ├── help.py
+│   ├── i18n.py
+│   ├── icons.py
+│   ├── layer_utils.py
+│   ├── measure_overlay.py
+│   ├── qt_compat.py
+│   ├── reshape_creator.py
+│   ├── sampling_dialog.py
+│   ├── split_creator.py
+│   └── texts.py
+├── help/index-en.html        # generated offline guide
+├── icons/light, icons/dark   # theme-aware SVGs
+├── i18n/                     # six .ts/.qm catalogs
+└── tests/                    # unit (no QGIS) and integration (real QGIS)
 ```
 
 - `core/` does not import `qgis` or Qt; it receives plain values and is testable
@@ -186,7 +205,10 @@ make lint                   # ruff
 make flake8                 # flake8 (QGIS portal scope)
 make mypy                   # core/ types
 make docs-check             # relative documentation links
-make i18n-check              # translation catalogs
+make i18n-check             # translation catalogs
+make help-html-check        # offline guide is current
+make icons-check            # light/dark icon pairs
+make release-notes-check    # versioned release note
 make analyzer               # qgis-analyzer, CC <= 10
 make agent-validate         # validate the agentic system
 make qgis-validate          # metadata and structure
@@ -204,7 +226,9 @@ The `uv` modernization guide is in
   `qgis-manage validate`;
 - unit tests without QGIS;
 - Qt6/PyQt6 enum check (`pyqgis4-checker`);
-- integration tests in a QGIS container.
+- integration tests in a QGIS container;
+- a real QGIS 3.28 integration job;
+- release-note, help-HTML and icon-set checks.
 
 ---
 
@@ -214,15 +238,15 @@ The `uv` modernization guide is in
 - [Architecture](docs/ARCHITECTURE_EN.md)
 - [Change procedure (plan first)](docs/maintainer/CHANGE_PROCEDURE.md)
 - [Reshape implementation plan](docs/maintainer/PLAN_RESHAPE.md)
-- [Vertex sampling plan (proposed)](docs/maintainer/PLAN_VERTEX_SAMPLING.md)
-- [Edit-session gating plan (proposed)](docs/maintainer/PLAN_EDIT_SESSION.md)
+- [Vertex sampling plan](docs/maintainer/PLAN_VERTEX_SAMPLING.md)
+- [Edit-session gating plan](docs/maintainer/PLAN_EDIT_SESSION.md)
 - [Feature-difference plan](docs/maintainer/PLAN_FEATURE_DIFFERENCE.md)
 - [CI checkout fix plan](docs/maintainer/PLAN_CI_CHECKOUT.md)
 - [Staged feature roadmap](docs/maintainer/PLAN_FEATURE_ROADMAP.md)
 - [Deleted-layer lifecycle fix](docs/maintainer/PLAN_LAYER_LIFECYCLE.md)
 - [QGIS integration test gate](docs/maintainer/PLAN_QGIS_TEST_GATE.md)
 - [Deleted-layer guards P1](docs/maintainer/PLAN_LAYER_GUARDS.md)
-- [English i18n base (implemented, release gated)](docs/maintainer/PLAN_I18N_ENGLISH_BASE.md)
+- [English i18n base](docs/maintainer/PLAN_I18N_ENGLISH_BASE.md)
 - [Versioned release notes](docs/releases/README.md)
 - [Release notes plan](docs/maintainer/PLAN_RELEASE_NOTES.md)
 - [Snapping and difference pick fixes](docs/maintainer/PLAN_SNAPPING_PICK_FIXES.md)
