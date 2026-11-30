@@ -148,11 +148,11 @@ The UI is created programmatically (no `.ui` files, no `.qrc` resources).
 - `gui/freehand_tool.py` (9 commits)
 - `gui/feature_creator.py` (6 commits)
 ### Recent Churn (30 days):
-- Total lines changed: 15197 (analyzed code)
-- Total lines changed (all tracked): 44131
+- Total lines changed: 15510 (analyzed code)
+- Total lines changed (all tracked): 44668
 - Top churned files:
   - `freehand_plugin.py` (+1289 -369, 1658) 🔥
   - `gui/texts.py` (+794 -133, 927) 🔥
+  - `AI_CONTEXT.md` (+410 -252, 662)
   - `help/index-en.html` (+550 -85, 635)
   - `i18n/freehand_digitize_en.ts` (+297 -297, 594)
-  - `gui/freehand_tool.py` (+504 -76, 580) 🔥
