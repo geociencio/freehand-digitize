@@ -670,3 +670,10 @@ la guía de modernización con `uv`.
 - 0.18.0 añade `docs validate` y exige analyzer >=1.20.
 - `make docstring-check` usa ahora `qgis-manage docs validate --style google --strict`.
 - `make pre-release` y ZIP con 0.18.1 verdes.
+
+## [2026-11-30] - qgis-plugin-analyzer 1.21.0 (00:15)
+
+- 1.21 añade tipos, baseline, `# noqa` DOCSTRING_* y reglas de yields/asserts.
+- Gate por defecto sigue limpio (184 items, 0 findings).
+- `--check-types` opt-in: 15 errores / 191 warnings; no se activa aún.
+- Analyzer completo: 7 LOW, 0 errores.

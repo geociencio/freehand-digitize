@@ -37,7 +37,7 @@ dev = [
     "mike>=2.1",
     "ai-context-core>=5.1.1,<6",
     "qgis-manage>=0.18.1",
-    "qgis-plugin-analyzer>=1.20.0",
+    "qgis-plugin-analyzer>=1.21.0",
 ]
 
 [tool.qgis-analyzer.profiles.default]

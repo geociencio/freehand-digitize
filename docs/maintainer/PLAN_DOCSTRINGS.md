@@ -1,7 +1,7 @@
 # Implementation Plan — Google-Style Docstring Coverage
 
 > **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — Google-style docstrings
-> and the official qgis-analyzer 1.20 validator are in the working tree for 2.2.0.
+> and the official qgis-analyzer 1.21 validator are in the working tree for 2.2.0.
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -131,7 +131,7 @@ Run `make lint`/`make format` after each batch.
 
 ### Official validator
 
-qgis-analyzer 1.20.0 adds native `docs validate`:
+qgis-analyzer 1.21.0 adds native `docs validate`:
 
 ```bash
 qgis-analyzer docs validate . --style=google --strict
@@ -196,13 +196,15 @@ Estimated effort: **1–2 days** for 141 callables, including review.
 ## 10. Results
 
 - 184 public items validated; **0 docstring findings** with
-  `qgis-analyzer 1.20.0 docs validate --style=google --strict`.
+  `qgis-analyzer 1.21.0 docs validate --style=google --strict`.
 - `Args`/`Returns`/`Raises` sections added across core, GUI and plugin.
 - Ruff `D417` with Google convention enabled.
 - `make docstring-check` uses the official validator and runs in
   `pre-release`/CI.
 - `mkdocstrings` renders `Parameters` and `Returns` in the API.
-- Full analyzer: 7 LOW findings (4 GOD_OBJECT, 3 MAGIC_NUMBER), 0 errors.
+- Full analyzer 1.21: 7 LOW findings (4 GOD_OBJECT, 3 MAGIC_NUMBER), 0 errors.
+- `--check-types` is opt-in and not enabled: it currently reports 15 type-docstring
+  errors and 191 warnings, mostly in `gui/texts.py`; deferred.
 - Tests: **183** (70 unit + 113 integration); `make pre-release` green.
 - No behavior changes; version remains 2.1.0.
 - **Commit:** `17d20ca docs: add Google-style docstrings for the public API`.
