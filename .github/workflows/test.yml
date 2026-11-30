@@ -36,6 +36,7 @@ jobs:
       - run: uv run --frozen ruff format --check .
       - run: make flake8
       - run: make docs-check
+      - run: make docs-site-check
       - run: make release-notes-check
       - run: make help-html-check
       - run: make icons-check

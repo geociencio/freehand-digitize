@@ -1,0 +1,68 @@
+site_name: Freehand Digitize — Developer Docs
+site_url: https://geociencio.github.io/freehand-digitize/
+docs_dir: docsite
+site_dir: site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: es
+          name: Español
+          build: true
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [".."]
+          options:
+            allow_inspection: false
+            show_source: false
+            show_root_heading: true
+            show_symbol_type_heading: true
+
+extra:
+  version:
+    provider: mike
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Explanation:
+      - Architecture: explanation/architecture.md
+      - Drawing pipeline: explanation/drawing.md
+      - Editing operations: explanation/editing.md
+      - I18N, icons and help: explanation/i18n-icons-help.md
+      - QGIS/Qt traps: explanation/qgis-traps.md
+  - Walkthroughs: walkthroughs/modules.md
+  - Testing: testing.md
+  - Release: release.md
+  - Glossary: glossary.md
+  - API: reference/api.md

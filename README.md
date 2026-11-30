@@ -240,6 +240,7 @@ The `uv` modernization guide is in
 ## Documentation
 
 - [User guide](docs/user/USER_GUIDE.md)
+- [Developer docs (MkDocs source)](docsite/en/index.md)
 - [Architecture](docs/ARCHITECTURE_EN.md)
 - [Change procedure (plan first)](docs/maintainer/CHANGE_PROCEDURE.md)
 - [Reshape implementation plan](docs/maintainer/PLAN_RESHAPE.md)

@@ -41,6 +41,9 @@ htmlcov/
 # Development and QA
 tests/
 docs/
+docsite/
+site/
+mkdocs.yml
 scripts/
 freehandEditing/
 .github/

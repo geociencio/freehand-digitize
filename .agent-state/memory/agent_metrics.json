@@ -87,7 +87,7 @@
         "docs_check": {
             "date": "2026-11-19",
             "command": "make docs-check",
-            "result": "47 documentation files, relative links OK"
+            "result": "48 documentation files, relative links OK"
         },
         "i18n_check": {
             "date": "2026-11-19",
@@ -105,6 +105,10 @@
             "command": "QGIS 3.28 container integration",
             "result": "113 ran, OK (QGIS 3.28)",
             "date": "2026-11-25"
+        },
+        "docs_site": {
+            "command": "make docs-site-check",
+            "result": "MkDocs Material EN/ES build strict; 11 pages/locale"
         }
     },
     "retries": {

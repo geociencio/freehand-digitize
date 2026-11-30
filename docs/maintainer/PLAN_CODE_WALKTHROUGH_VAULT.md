@@ -1,6 +1,8 @@
 # Implementation Plan — MkDocs Material Code Walkthrough
 
-> **Status: PROPOSED** — no site files or dependencies until approval.
+> **Status: IMPLEMENTED (foundation, 2026-11-29), UNRELEASED** — the MkDocs
+> site builds and ships 11 bilingual pages; expansion to the full ~31-page
+> catalogue remains as follow-up content work.
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
 > Supersedes the two-vault approach in the previous revision of this file.
@@ -307,7 +309,23 @@ Estimated effort: **5–7 days** for both locales, including review.
 
 ---
 
-## 12. Approval
+## 12. Results (foundation)
+
+- `mkdocs.yml`, MkDocs Material, `mkdocs-static-i18n`, `mkdocstrings` and `mike`
+  configured.
+- `docsite/en` and `docsite/es` with 11 pages each: index, 5 explanation pages,
+  module walkthrough, testing, release, glossary and API.
+- API reference generated from the 25 module docstrings; Spanish links to the
+  canonical English API to avoid duplicate anchors.
+- `make docs-build`, `make docs-serve` and `make docs-site-check` added.
+- `mkdocs build --strict` passes; the site is excluded from the plugin ZIP.
+- **Remaining:** expand the explanation/walkthrough catalogue to the planned
+  ~31 pages per language.
+- **Commit:** to be filled after the docs-site commit.
+
+---
+
+## 13. Approval
 
 The plan is **PROPOSED**.
 

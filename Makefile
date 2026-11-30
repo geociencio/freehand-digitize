@@ -29,7 +29,7 @@ PORTAL_ZIP ?= $(shell ls -t dist/*.zip 2>/dev/null | head -1)
 .PHONY: help sync test test-qgis test-all lint format format-check flake8 mypy \
         analyzer agent-validate qgis-validate zip portal-check security-scan \
         qt6-check docker-build docker-test deploy docs-check transup transcompile \
-        transclean i18n-check release-notes-check help-html help-html-check icons-check pre-release clean
+        transclean i18n-check release-notes-check help-html help-html-check icons-check docs-serve docs-build docs-site-check pre-release clean
 
 help:
 	@echo "Freehand Digitize targets:"
@@ -50,6 +50,9 @@ help:
 	@echo "  make help-html       # rebuild the offline user guide"
 	@echo "  make help-html-check # fail if help/index-en.html is stale"
 	@echo "  make icons-check     # validate light/dark action icon pairs"
+	@echo "  make docs-serve      # serve the developer docs site"
+	@echo "  make docs-build      # build the developer docs site"
+	@echo "  make docs-site-check # validate the bilingual docs site"
 	@echo "  make transclean      # remove compiled .qm files"
 	@echo "  make agent-validate  # Agentic Forge validator"
 	@echo "  make qgis-validate   # qgis-manage validate --strict"
@@ -120,6 +123,16 @@ help-html-check:
 icons-check:
 	$(UV_RUN) python scripts/check_icons.py
 
+docs-serve:
+	$(UV_RUN) mkdocs serve
+
+docs-build:
+	$(UV_RUN) mkdocs build --strict
+
+docs-site-check:
+	$(UV_RUN) python scripts/check_docs_site.py
+	$(UV_RUN) mkdocs build --strict
+
 flake8:
 	$(UV_RUN) flake8 $(FLAKE8_TARGETS) --config .flake8
 
@@ -174,7 +187,7 @@ docker-test:
 deploy:
 	$(UV_RUN) qgis-manage deploy --no-compile --qgis-version $(QGIS_VERSION)
 
-pre-release: format-check lint docs-check i18n-check release-notes-check help-html-check icons-check flake8 mypy analyzer agent-validate test test-qgis qgis-validate
+pre-release: format-check lint docs-check docs-site-check i18n-check release-notes-check help-html-check icons-check flake8 mypy analyzer agent-validate test test-qgis qgis-validate
 	@echo "✅ Pre-release validation complete"
 
 clean:

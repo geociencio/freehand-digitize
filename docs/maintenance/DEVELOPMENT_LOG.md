@@ -5,6 +5,16 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - MkDocs bilingüe: base (21:10)
+
+### Resultado
+- `mkdocs.yml`, Material, `mkdocs-static-i18n`, `mkdocstrings` y `mike`.
+- 11 páginas por idioma; API generada desde 25 módulos.
+- `make docs-build`, `docs-serve`, `docs-site-check`; build estricto verde.
+- Sitio excluido del ZIP; ampliación a ~31 páginas pendiente.
+
+---
+
 ## [2026-11-29] - Iconos SVG en la guía (20:55)
 
 ### Resultado

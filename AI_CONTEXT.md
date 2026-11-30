@@ -108,6 +108,8 @@ make zip             # package + validate ZIP
 - 2.2.0 clip, split, live length/area, action-prefixed tooltips, theme-aware
   icons and the guide icon table are implemented unreleased; 2.3.0 contains the
   remaining roadmap features.
+- A bilingual MkDocs Material developer docs foundation (11 pages/locale) builds;
+  expand to the planned ~31 pages/locale.
 - Optional: real QGIS 3.28 smoke test (the ZIP declares 3.28).
 - Roadmap approved; no stage started. On request, Stage 1 is
   Backspace-to-remove-vertex for 2.1.0.

@@ -16,6 +16,8 @@ code working on Qt5 and Qt6.
 
 from __future__ import annotations
 
+from typing import Any
+
 from qgis.core import (
     QgsApplication,
     QgsMessageLog,
@@ -86,7 +88,7 @@ class FreehandDigitizePlugin:
         iface: QGIS interface passed to ``classFactory``.
     """
 
-    def __init__(self, iface) -> None:
+    def __init__(self, iface: Any) -> None:
         self.iface = iface
         self.canvas = iface.mapCanvas()
         self.action = None
