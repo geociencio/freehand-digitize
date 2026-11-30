@@ -641,3 +641,4 @@ la guía de modernización con `uv`.
 - Revalidado en worktree: tamper => exit 1.
 - `context_docs` sigue sin embederse con `--source external`.
 - Dependencia y artefactos regenerados.
+- CI: `fetch-depth: 0` para que la sección git no invalide el contexto.

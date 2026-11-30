@@ -122,7 +122,9 @@ be byte-identical across commits.
 - remove `git` from the committed context and normalize `_meta.git_sha`, or
 - compare only deterministic sections with a custom script.
 
-For CI history, use `fetch-depth: 0` when the `git` section is enabled.
+For CI history, use `fetch-depth: 0` when the `git` section is enabled; the
+quality job now does this because `--check` includes git evolution in its source
+hash.
 
 ### 2.6 Overlap with qgis-analyzer (P2)
 
