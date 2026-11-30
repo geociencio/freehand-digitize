@@ -11,6 +11,7 @@
   - Offline Help (`help/index-en.html`), prefixed tooltips, theme-aware icons,
     guide icon table.
 - **Tests**: 183 (70 unit + 113 integration); QGIS 3.28/4.2 and Docker/Qt5 green.
+- **Tooling**: qgis-manage 0.18.1; qgis-plugin-analyzer 1.21.1.
 - **Docs**: MkDocs Material 32 pages/locale + generated API; `make docs-site-check`.
 - **Quality**: qgis-analyzer 1.21.1 / qgis-manage 0.18.1; Google docstrings;
   0 docstring findings; 7 LOW (4 GOD_OBJECT, 3 MAGIC_NUMBER).

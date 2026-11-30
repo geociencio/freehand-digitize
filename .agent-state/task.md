@@ -115,3 +115,10 @@
 - [x] ai-context-core 5.1.1 local-only; generated artifacts ignored.
 - [ ] 2.1.0 portal approval, then 2.2.0 release.
 - [ ] Native translation review and GitHub Pages publication.
+
+## Tooling session (2026-11-30)
+
+- [x] qgis-manage 0.18.1.
+- [x] qgis-plugin-analyzer 1.21.1; default docs gate clean.
+- [x] `--check-types` deferred (15 errors / 191 warnings).
+- [x] Removed temporary package from Git; temp patterns ignored.

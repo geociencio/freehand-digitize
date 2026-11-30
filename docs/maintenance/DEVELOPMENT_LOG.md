@@ -683,3 +683,10 @@ la guía de modernización con `uv`.
 - Patch de normalización de baselines (`section`/`expected` nulos).
 - Gate por defecto sin cambios: 184 items, 0 findings.
 - Analyzer: 7 LOW, 0 errores.
+
+## [2026-11-30] - Cierre de sesión tooling_updates (00:40)
+
+- qgis-manage 0.18.1 y qgis-plugin-analyzer 1.21.1 verificados.
+- Gate de docstrings: 184 items, 0 findings; analyzer 7 LOW, 0 errores.
+- `make pre-release` y `.agent/tests` (37) verdes.
+- 2.1.0 portal pendiente; 2.2.0 sin release.
