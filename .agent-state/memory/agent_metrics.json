@@ -132,22 +132,33 @@
         "human_escalations": 1
     },
     "last_session": {
-        "date": "2026-11-23",
-        "topic": "repo_analysis_plans",
-        "tests_ok": 150,
+        "date": "2026-11-30",
+        "topic": "ai_context_local_only",
+        "tests_ok": 183,
         "quality_score": 56.2,
-        "task_completion_rate": 1.0,
+        "task_completion_rate": null,
         "retries": 0,
         "stop_conditions_triggered": 0,
-        "tasks": [
-            "Analyzed the SecInterp docs guide and the Freehand repository",
-            "Researched QGIS, GitHub Actions, changelog and Diátaxis guidance",
-            "Produced the snapping/FID fixes plan",
-            "Produced the docs/CI/packaging hardening plan"
-        ],
+        "tasks": [],
         "status": "SUCCESS"
     },
     "history": [
+        {
+            "date": "2026-11-23",
+            "tests_ok": 150,
+            "quality_score": 56.2,
+            "task_completion_rate": 1.0,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [
+                "Analyzed the SecInterp docs guide and the Freehand repository",
+                "Researched QGIS, GitHub Actions, changelog and Diátaxis guidance",
+                "Produced the snapping/FID fixes plan",
+                "Produced the docs/CI/packaging hardening plan"
+            ],
+            "status": "SUCCESS",
+            "session": "repo_analysis_plans"
+        },
         {
             "date": "2026-11-22",
             "tests_ok": 150,

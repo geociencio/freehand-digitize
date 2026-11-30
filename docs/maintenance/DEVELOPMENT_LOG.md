@@ -655,3 +655,11 @@ la guía de modernización con `uv`.
 - Decisión: `ai-context-core` solo para desarrollo local.
 - `AI_CONTEXT.md`, `context_manifest.json` y `project_context.json` fuera de Git.
 - `current_state.md` sigue versionado; sin gate en CI.
+
+## [2026-11-29] - Cierre de sesión ai_context_local_only (23:35)
+
+- 2.1.0 en GitHub; portal pendiente de aprobación.
+- 2.2.0 implementado y verificado: 183 tests, QGIS 3.28/4.2, Docker.
+- MkDocs 32 páginas/idioma + API; docstrings Google; analyzer 1.20.
+- ai-context-core 5.1.1 local-only; sin gate CI.
+- `make pre-release`, `forge lint/format/test-full` y `.agent/tests` verdes.

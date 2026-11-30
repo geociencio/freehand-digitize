@@ -103,3 +103,15 @@
 - [x] Metadata points to the dedicated repository (https://github.com/geociencio/freehand-digitize).
 - [x] Implement freehand reshape (features under the stroke, optional selection
       filter, multi-feature single undo) and deploy it to QGIS 4.
+
+## Current (2026-11-29) — 2.2.0 ready
+
+- [x] 2.1.0 GitHub release/tag; portal awaiting approval.
+- [x] 2.2.0 features implemented: clip, split, live measurements, offline help,
+      prefixed tooltips, theme-aware icons, guide icons.
+- [x] 183 tests; QGIS 3.28/4.2 and Docker green.
+- [x] MkDocs Material docs: 32 pages/locale + API; strict build.
+- [x] Google-style docstrings; qgis-analyzer 1.20 docs validate clean.
+- [x] ai-context-core 5.1.1 local-only; generated artifacts ignored.
+- [ ] 2.1.0 portal approval, then 2.2.0 release.
+- [ ] Native translation review and GitHub Pages publication.
