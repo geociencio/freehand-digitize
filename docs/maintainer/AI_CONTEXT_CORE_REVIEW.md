@@ -184,8 +184,9 @@ must not be vendored into the plugin or the ZIP.
 3. Generate with a deterministic analyzer wrapper that removes `analyzed_at` and
    absolute paths before `ai-ctx`.
 
-Current decision: keep `make context-check` for local use; CI gate disabled until
-one of the above is implemented.
+Current decision: `ai-context-core` is **local-only**. `make context` and
+`make context-check` are developer commands; generated artifacts are not
+committed and not gated in CI.
 
 ### P1 — preserve curated context
 
@@ -220,9 +221,9 @@ one of the above is implemented.
 | :--- | :--- |
 | Is ai-context-core a quality gate? | No; qgis-analyzer is |
 | External or builtin? | External only |
-| Commit generated context? | Under review; current artifacts are committed but the gate is not trustworthy |
+| Commit generated context? | **No** — generated locally and ignored; only `.ai-context/current_state.md` is tracked |
 | Curated state? | `.ai-context/current_state.md` |
-| CI? | 5.1.1 check works locally; CI uses artifact publication until analyzer JSON is deterministic |
+| CI? | Local-only; no context gate in CI |
 | License | Dev-only; not in the plugin ZIP |
 
 ---

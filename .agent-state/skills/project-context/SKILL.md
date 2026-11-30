@@ -58,5 +58,5 @@ docs/maintainer/     plan, parity report, uv guide
 - Root [`AGENTS.md`](../../../AGENTS.md) — agent rules and gates.
 - [`docs/maintainer/FEATURE_PARITY.md`](../../../docs/maintainer/FEATURE_PARITY.md)
   — upstream comparison.
-- [`AI_CONTEXT.md`](../../../AI_CONTEXT.md) — session state.
+- [`.ai-context/current_state.md`](../../../.ai-context/current_state.md) — curated session state; `AI_CONTEXT.md` is generated locally.
 - `.agent-state/task.md` / `.agent-state/next_steps.md` — live work.

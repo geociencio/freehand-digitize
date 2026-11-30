@@ -42,7 +42,7 @@ Update, in this order, and keep them consistent:
 | `pyproject.toml` | `version = "X.Y.Z"` |
 | `CHANGELOG.md` | new `## X.Y.Z — YYYY-MM-DD` section |
 | `docs/releases/notes/vX.Y.Z.md` | versioned release note (GitHub body) |
-| `AI_CONTEXT.md` | current release and date |
+| `.ai-context/current_state.md` | current release and date |
 | `.agent-state/task.md` | close the release tasks |
 | `.agent-state/next_steps.md` | handoff for the next session |
 | `README.md` | only if features or requirements changed |

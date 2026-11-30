@@ -649,3 +649,9 @@ la guía de modernización con `uv`.
 - CI no puede usarlo aún: `analysis_results/project_context.json` incluye
   `analyzed_at` y ruta absoluta; el check lo ve como fuente distinta.
 - Gate de CI retirado; `make context-check` queda para local.
+
+## [2026-11-29] - ai-context local-only (23:00)
+
+- Decisión: `ai-context-core` solo para desarrollo local.
+- `AI_CONTEXT.md`, `context_manifest.json` y `project_context.json` fuera de Git.
+- `current_state.md` sigue versionado; sin gate en CI.

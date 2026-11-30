@@ -1,7 +1,7 @@
 # Implementation Plan — ai-context-core 5.1.0 Integration
 
-> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — dev dependency, Make targets,
-> CI check and generated artifacts are in the working tree. Upgraded to 5.1.1
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED, LOCAL-ONLY** — dev dependency and
+> local Make targets. Generated artifacts are ignored; there is no CI gate.
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -124,8 +124,8 @@ Notes:
 
 Commit:
 
-- `AI_CONTEXT.md` (generated, reviewed).
-- `context_manifest.json` (token budget evidence).
+- `.ai-context/current_state.md` (curated, tracked).
+- `AI_CONTEXT.md` and `context_manifest.json` are generated locally and ignored.
 
 Ignore/generate:
 
@@ -137,22 +137,15 @@ Ignore/generate:
 
 ## 7. CI
 
-Add to the quality job after `make analyzer`:
-
-```bash
-make context-check
-```
-
-This ensures a code change updates `AI_CONTEXT.md`/manifest in the same PR.
-The check is deterministic after commit in a clean worktree (verified locally).
-If CI proves noisy because of git/hotspot content, fall back to:
+No CI step. This is a local developer aid:
 
 ```bash
 make context
-git diff --exit-code AI_CONTEXT.md context_manifest.json
+make context-check
 ```
 
-and document the limitation.
+The analyzer JSON contains `analyzed_at` and an absolute `project_path`, so a
+fresh CI generation is not a stable comparison source. Do not gate CI on it.
 
 ## 8. Phases
 
@@ -186,7 +179,7 @@ Estimated effort: **2–3 hours**.
 - [ ] `make context-check` passes; source edits make it fail.
 - [ ] CI runs context check after analyzer JSON.
 - [x] Curated 2.2.0 state lives in `.ai-context/current_state.md`; generated context is token-budgeted structure/metrics/dependencies/git.
-- [ ] `AI_CONTEXT.md` and manifest committed; analysis outputs ignored.
+- [x] Generated context is ignored; only curated state is committed.
 - [ ] No runtime dependency/ZIP change.
 - [ ] `make pre-release` passes.
 
@@ -209,7 +202,7 @@ Estimated effort: **2–3 hours**.
 - Added `make context`, `context-check`, `context-verify` and `symbols`.
 - Generated `AI_CONTEXT.md` and `context_manifest.json` (1,421 / 8,000 tokens).
 - `context-check` passes; `ai-ctx verify` detects source changes.
-- `context-check` works locally; the CI gate is disabled until analyzer JSON is deterministic (see review).
+- `context-check` works locally; no CI gate.
 - `analysis_results/`, root `project_context.json`, `symbols.json` and the cache
   are ignored; context artifacts are excluded from the ZIP.
 - `.ai-context/config.toml` documents that `--source external` does not embed
@@ -227,7 +220,7 @@ The plan is **PROPOSED**.
 1. Analyzer owns quality; ai-context-core compiles context.
 2. Manual state preserved as curated context.
 3. Generated AI_CONTEXT + manifest committed; analysis outputs ignored.
-4. `context-check` in CI.
+4. Local-only workflow; no CI gate.
 5. Dev-only, not in the plugin ZIP.
 
 Do you approve this plan?

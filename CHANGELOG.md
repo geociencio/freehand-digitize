@@ -9,7 +9,7 @@
 - User guide action table with the real SVG icons.
 - Bilingual MkDocs Material developer documentation (32 pages per language).
 - Google-style `Args`/`Returns` docstrings validated by qgis-analyzer 1.20.
-- `ai-context-core` 5.1.1 context compilation and CI freshness check (canonical root artifact committed).
+- `ai-context-core` 5.1.1 local-only context compilation (no CI gate).
 - Split a selected line/polygon with a stroke; attributes preserved, one undo.
 - Live length/area overlay while drawing.
 - Offline Help action opening the bundled `help/index-en.html`, with a GitHub

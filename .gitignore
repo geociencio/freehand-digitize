@@ -42,3 +42,10 @@ pyqt6_checker.log
 # ai-context generated artifacts
 /symbols.json
 /.ai_context_cache.json
+
+# AI context is generated locally; do not commit it
+/AI_CONTEXT.md
+/context_manifest.json
+/project_context.json
+/symbols.json
+/.ai_context_cache.json

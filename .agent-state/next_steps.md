@@ -61,8 +61,8 @@ make zip
    only after 2.1.0 portal approval.
 5. **MkDocs docs** built with 32 pages/locale; docstrings/API parameters complete;
    publish to GitHub Pages next.
-6. **AI context** generated and checked in CI; curated state at
-   `.ai-context/current_state.md`.
+6. **AI context** is local-only (`make context`); curated state at
+   `.ai-context/current_state.md`; no CI gate.
 6. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
    2.2.0 after 2.1.0 portal approval.
 7. **English i18n base + five catalogs implemented** (unreleased). Version stays
