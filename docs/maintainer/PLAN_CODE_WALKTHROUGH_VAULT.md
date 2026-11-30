@@ -321,7 +321,8 @@ Estimated effort: **5–7 days** for both locales, including review.
 - `mkdocs build --strict` passes; the site is excluded from the plugin ZIP.
 - **Remaining:** expand the explanation/walkthrough catalogue to the planned
   ~31 pages per language.
-- **Commit:** to be filled after the docs-site commit.
+- **Commit:** `a1aa9db docs: add the bilingual MkDocs developer docs`; package fix
+  `4a4bf61 fix: prepare the docs package for mkdocstrings`.
 
 ---
 
