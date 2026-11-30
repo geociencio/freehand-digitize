@@ -677,3 +677,9 @@ la guía de modernización con `uv`.
 - Gate por defecto sigue limpio (184 items, 0 findings).
 - `--check-types` opt-in: 15 errores / 191 warnings; no se activa aún.
 - Analyzer completo: 7 LOW, 0 errores.
+
+## [2026-11-30] - qgis-plugin-analyzer 1.21.1 (00:30)
+
+- Patch de normalización de baselines (`section`/`expected` nulos).
+- Gate por defecto sin cambios: 184 items, 0 findings.
+- Analyzer: 7 LOW, 0 errores.

@@ -115,7 +115,7 @@
             "result": "qgis-analyzer 1.20.0 docs validate: 184 items, 0 findings"
         },
         "analyzer": {
-            "version": "1.21.0",
+            "version": "1.21.1",
             "result": "7 LOW (4 GOD_OBJECT, 3 MAGIC_NUMBER), 0 errors"
         },
         "ai_context": {
