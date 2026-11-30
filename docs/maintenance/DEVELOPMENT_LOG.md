@@ -627,4 +627,4 @@ la guía de modernización con `uv`.
 - `AI_CONTEXT.md` generado (1.421/8.000 tokens) + `context_manifest.json`.
 - Estado manual preservado en `.ai-context/current_state.md`; `--source external`
   no embebe `context_docs`.
-- CI ejecuta `context-check`; artefactos de análisis fuera del ZIP.
+- CI ejecuta `context-check` (run `46343648315` verde); artefactos de análisis fuera del ZIP.

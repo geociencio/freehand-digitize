@@ -214,7 +214,7 @@ Estimated effort: **2–3 hours**.
   are ignored; context artifacts are excluded from the ZIP.
 - `.ai-context/config.toml` documents that `--source external` does not embed
   `context_docs`; curated state is a companion file.
-- **Commit:** to be filled after the integration commit.
+- **Commit:** `c2beaf0 chore: integrate ai-context-core 5.1`.
 
 ---
 
