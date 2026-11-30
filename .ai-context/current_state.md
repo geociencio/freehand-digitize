@@ -12,8 +12,8 @@
     guide icon table.
 - **Tests**: 183 (70 unit + 113 integration); QGIS 3.28/4.2 and Docker/Qt5 green.
 - **Docs**: MkDocs Material 32 pages/locale + generated API; `make docs-site-check`.
-- **Quality**: qgis-analyzer 1.20; Google docstrings; 0 docstring findings; 7 LOW
-  (4 GOD_OBJECT, 3 MAGIC_NUMBER).
+- **Quality**: qgis-analyzer 1.20 / qgis-manage 0.18.1; Google docstrings;
+  0 docstring findings; 7 LOW (4 GOD_OBJECT, 3 MAGIC_NUMBER).
 - **AI context**: local-only; `make context`/`context-check`; no CI gate.
 - **MkDocs/Zensical**: Material EOL May 2027; port deferred until i18n support.
 

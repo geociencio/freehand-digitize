@@ -663,3 +663,10 @@ la guía de modernización con `uv`.
 - MkDocs 32 páginas/idioma + API; docstrings Google; analyzer 1.20.
 - ai-context-core 5.1.1 local-only; sin gate CI.
 - `make pre-release`, `forge lint/format/test-full` y `.agent/tests` verdes.
+
+## [2026-11-30] - qgis-manage 0.18.1 (00:05)
+
+- 0.18.1 es un patch documental sobre 0.18.0.
+- 0.18.0 añade `docs validate` y exige analyzer >=1.20.
+- `make docstring-check` usa ahora `qgis-manage docs validate --style google --strict`.
+- `make pre-release` y ZIP con 0.18.1 verdes.
