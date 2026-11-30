@@ -108,7 +108,7 @@
         },
         "docs_site": {
             "command": "make docs-site-check",
-            "result": "MkDocs Material EN/ES build strict; 11 pages/locale"
+            "result": "MkDocs Material EN/ES build strict; 32 pages/locale + generated API"
         }
     },
     "retries": {

@@ -57,12 +57,36 @@ nav:
   - Home: index.md
   - Explanation:
       - Architecture: explanation/architecture.md
+      - Data flow: explanation/data-flow.md
       - Drawing pipeline: explanation/drawing.md
       - Editing operations: explanation/editing.md
+      - Geometry and CRS: explanation/geometry.md
+      - Lifecycle: explanation/lifecycle.md
       - I18N, icons and help: explanation/i18n-icons-help.md
       - QGIS/Qt traps: explanation/qgis-traps.md
-  - Walkthroughs: walkthroughs/modules.md
-  - Testing: testing.md
-  - Release: release.md
+  - Walkthroughs:
+      - Overview: walkthroughs/modules.md
+      - Core: walkthroughs/core.md
+      - Stroke: walkthroughs/core_stroke.md
+      - Geometry rules: walkthroughs/core_geometry_rules.md
+      - Settings: walkthroughs/core_settings.md
+      - Measure: walkthroughs/core_measure.md
+      - Freehand tool: walkthroughs/gui_freehand_tool.md
+      - Feature creator: walkthroughs/gui_feature_creator.md
+      - Editing: walkthroughs/gui_editing.md
+      - UI support: walkthroughs/gui_support.md
+      - I18N: walkthroughs/gui_i18n.md
+      - Qt compatibility: walkthroughs/gui_compat.md
+      - Help and icons: walkthroughs/help_icons.md
+      - Plugin: walkthroughs/plugin.md
+      - Tests: walkthroughs/tests.md
+  - Testing:
+      - Overview: testing.md
+      - Unit: testing/unit.md
+      - Integration: testing/integration.md
+      - Environments: testing/environments.md
+  - Release:
+      - Overview: release.md
+      - Portal: release/portal.md
   - Glossary: glossary.md
   - API: reference/api.md

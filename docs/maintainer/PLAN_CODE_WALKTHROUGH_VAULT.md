@@ -1,8 +1,7 @@
 # Implementation Plan — MkDocs Material Code Walkthrough
 
-> **Status: IMPLEMENTED (foundation, 2026-11-29), UNRELEASED** — the MkDocs
-> site builds and ships 11 bilingual pages; expansion to the full ~31-page
-> catalogue remains as follow-up content work.
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — the MkDocs site builds and
+> ships 32 bilingual pages plus the generated API.
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
 > Supersedes the two-vault approach in the previous revision of this file.
@@ -344,10 +343,10 @@ Sources:
   canonical English API to avoid duplicate anchors.
 - `make docs-build`, `make docs-serve` and `make docs-site-check` added.
 - `mkdocs build --strict` passes; the site is excluded from the plugin ZIP.
-- **Remaining:** expand the explanation/walkthrough catalogue to the planned
-  ~31 pages per language.
-- **Commit:** `a1aa9db docs: add the bilingual MkDocs developer docs`; package fix
-  `4a4bf61 fix: prepare the docs package for mkdocstrings`.
+- Expanded to 32 pages per language (explanation, walkthroughs, testing, release,
+  glossary and API).
+- **Commits:** `a1aa9db` initial site, `4a4bf61` package fix, and the expansion
+  commit recorded in the development log.
 
 ---
 

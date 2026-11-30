@@ -11,7 +11,8 @@
 - `mkdocs.yml`, Material, `mkdocs-static-i18n`, `mkdocstrings` y `mike`.
 - 11 páginas por idioma; API generada desde 25 módulos.
 - `make docs-build`, `docs-serve`, `docs-site-check`; build estricto verde.
-- Sitio excluido del ZIP; CI `46333069424` verde; ampliación a ~31 páginas pendiente.
+- Sitio excluido del ZIP; CI `46333069424` verde.
+- Ampliado a 32 páginas por idioma + API; build estricto verde.
 
 ---
 
