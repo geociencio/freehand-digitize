@@ -27,6 +27,11 @@ class DifferenceCreator:
     """
 
     def __init__(self, iface: Any) -> None:
+        """Create the DifferenceCreator collaborator.
+
+        Args:
+            iface: QGIS interface used for messages and canvas refresh.
+        """
         self.iface = iface
 
     def apply(self, layer: Any, target_id: int, cutter_id: int) -> bool:

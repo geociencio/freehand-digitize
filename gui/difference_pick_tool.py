@@ -31,6 +31,12 @@ class DifferencePickTool(QgsMapToolIdentifyFeature):
     pickCancelled = pyqtSignal()  # noqa: N815
 
     def __init__(self, canvas: Any, layer: Any) -> None:
+        """Create the two-click target/cutter pick tool.
+
+        Args:
+            canvas: Map canvas that receives the clicks.
+            layer: Active line or polygon layer.
+        """
         super().__init__(canvas, layer)
         self._target_id: int | None = None
         self._connect_identify_signal()

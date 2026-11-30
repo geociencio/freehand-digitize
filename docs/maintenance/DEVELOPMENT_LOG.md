@@ -9,7 +9,8 @@
 
 ### Resultado
 - Args/Returns en la API pública; D417 + Google convention.
-- `make docstring-check` integrado en pre-release/CI.
+- `make docstring-check` usa qgis-analyzer 1.20 `docs validate`; 0 findings.
+- Analyzer completo: 7 LOW (GOD_OBJECT/MAGIC_NUMBER), 0 errores.
 - API de MkDocs muestra Parameters/Returns.
 - 183 tests; pre-release verde; CI `46340774676` verde; sin cambios de comportamiento.
 

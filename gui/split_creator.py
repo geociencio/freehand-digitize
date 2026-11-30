@@ -31,6 +31,11 @@ class SplitCreator:
     """
 
     def __init__(self, iface: Any) -> None:
+        """Create the SplitCreator collaborator.
+
+        Args:
+            iface: QGIS interface used for messages and canvas refresh.
+        """
         self.iface = iface
 
     def split(self, layer: Any, stroke_geometry: Any) -> bool:

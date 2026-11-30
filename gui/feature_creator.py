@@ -40,6 +40,12 @@ class FeatureCreator:
     """
 
     def __init__(self, iface: Any, settings: Optional[SettingsBackend] = None) -> None:
+        """Create the feature creator.
+
+        Args:
+            iface: QGIS interface used by the form and messages.
+            settings: Optional settings backend for form behavior.
+        """
         self.iface = iface
         self._settings = settings
 

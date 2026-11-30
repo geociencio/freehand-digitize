@@ -125,7 +125,7 @@ icons-check:
 	$(UV_RUN) python scripts/check_icons.py
 
 docstring-check:
-	$(UV_RUN) python scripts/check_docstrings.py
+	$(UV_RUN) qgis-analyzer docs validate . --style=google --strict
 
 docs-serve:
 	$(UV_RUN) python scripts/prepare_docs_package.py

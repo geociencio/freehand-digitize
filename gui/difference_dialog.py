@@ -43,6 +43,14 @@ class DifferenceDialog(QDialog):
         parent: Any = None,
         operation: str = "difference",
     ) -> None:
+        """Create the target/cutter dialog.
+
+        Args:
+            layer: Layer that owns the candidate features.
+            feature_ids: Candidate feature IDs.
+            parent: Optional parent widget.
+            operation: ``difference`` or ``clip``; controls the title.
+        """
         super().__init__(parent)
         self._layer = layer
         self._ids = list(feature_ids)

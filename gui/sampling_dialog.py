@@ -59,6 +59,13 @@ class SamplingDialog(QDialog):
         store: SamplingStore,
         parent: Any = None,
     ) -> None:
+        """Create the sampling settings dialog.
+
+        Args:
+            layer: Layer whose CRS controls the unit defaults.
+            store: Sampling settings store.
+            parent: Optional parent widget.
+        """
         super().__init__(parent)
         self._layer = layer
         self._store = store

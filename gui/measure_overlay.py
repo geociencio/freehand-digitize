@@ -19,6 +19,11 @@ class MeasureOverlay(QgsMapCanvasItem):
     """
 
     def __init__(self, canvas: Any) -> None:
+        """Create the measurement overlay.
+
+        Args:
+            canvas: Map canvas that owns the canvas item.
+        """
         super().__init__(canvas)
         self._text = ""
         self._position = QPointF()

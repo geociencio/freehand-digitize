@@ -1,7 +1,7 @@
 # Implementation Plan — Google-Style Docstring Coverage
 
 > **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — Google-style docstrings
-> and the checker are in the working tree for 2.2.0.
+> and the official qgis-analyzer 1.20 validator are in the working tree for 2.2.0.
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -129,18 +129,17 @@ convention = "google"
 Select `D417` (missing argument descriptions) and keep the existing `D` rules.
 Run `make lint`/`make format` after each batch.
 
-### Custom checker
+### Official validator
 
-Add `scripts/check_docstrings.py`:
+qgis-analyzer 1.20.0 adds native `docs validate`:
 
-- parse public modules with `ast`;
-- require a docstring for public classes/functions/methods;
-- if a callable has parameters, require `Args:`;
-- if annotated with a non-`None` return, require `Returns:`;
-- skip properties, dunder methods and `__init__` only when trivial;
-- report file/line and a short reason.
+```bash
+qgis-analyzer docs validate . --style=google --strict
+```
 
-Add `make docstring-check`; include it in `make pre-release` and CI.
+It checks `Args`, `Returns`/`Yields` and `Raises` structurally. Use it instead of
+a custom AST checker. Add it as `make docstring-check` and include it in
+`make pre-release` and CI.
 
 ### MkDocs
 
@@ -196,12 +195,14 @@ Estimated effort: **1–2 days** for 141 callables, including review.
 
 ## 10. Results
 
-- All public callables have a docstring.
-- `Args`/`Returns` sections added across core, GUI and plugin.
+- 184 public items validated; **0 docstring findings** with
+  `qgis-analyzer 1.20.0 docs validate --style=google --strict`.
+- `Args`/`Returns`/`Raises` sections added across core, GUI and plugin.
 - Ruff `D417` with Google convention enabled.
-- `scripts/check_docstrings.py` and `make docstring-check` added to
+- `make docstring-check` uses the official validator and runs in
   `pre-release`/CI.
 - `mkdocstrings` renders `Parameters` and `Returns` in the API.
+- Full analyzer: 7 LOW findings (4 GOD_OBJECT, 3 MAGIC_NUMBER), 0 errors.
 - Tests: **183** (70 unit + 113 integration); `make pre-release` green.
 - No behavior changes; version remains 2.1.0.
 - **Commit:** `17d20ca docs: add Google-style docstrings for the public API`.

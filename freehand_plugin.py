@@ -89,6 +89,11 @@ class FreehandDigitizePlugin:
     """
 
     def __init__(self, iface: Any) -> None:
+        """Create the plugin and cache the QGIS interface.
+
+        Args:
+            iface: QGIS interface used by the actions and tools.
+        """
         self.iface = iface
         self.canvas = iface.mapCanvas()
         self.action = None
