@@ -209,7 +209,7 @@ Estimated effort: **2–3 hours**.
 - Added `make context`, `context-check`, `context-verify` and `symbols`.
 - Generated `AI_CONTEXT.md` and `context_manifest.json` (1,421 / 8,000 tokens).
 - `context-check` passes; `ai-ctx verify` detects source changes.
-- CI runs `context-check` after the analyzer/docstring gates.
+- `context-check` works locally; the CI gate is disabled until analyzer JSON is deterministic (see review).
 - `analysis_results/`, root `project_context.json`, `symbols.json` and the cache
   are ignored; context artifacts are excluded from the ZIP.
 - `.ai-context/config.toml` documents that `--source external` does not embed

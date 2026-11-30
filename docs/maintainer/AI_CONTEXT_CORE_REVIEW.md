@@ -60,10 +60,12 @@ exited `0`. It did not compare against the tracked artifact.
 
 **Status:** fixed in 5.1.1. The retained text documents the pre-5.1.1 behavior.
 
-5.1.1 `--check` is non-writing and detects artifact edits; use it as the CI gate.
-The provenance volatility in 2.5 still needs a decision: a committed artifact may
-carry the previous generation SHA, so regenerate after the final commit when
-provenance matters.
+5.1.1 `--check` is non-writing and detects artifact edits. It works locally.
+It is **not yet a portable CI gate**: the analyzer JSON contains `analyzed_at`
+and an absolute `project_path`, so a CI-generated JSON is a different tracked
+source and `--check` reports staleness even when the committed context is valid.
+The CI step is therefore disabled until the analyzer JSON is committed/normalized
+or context artifacts are published as a CI artifact instead of gated.
 
 ### 2.2 `context_docs` is ignored with `--source external` (P1, still open in 5.1.1)
 
@@ -175,21 +177,15 @@ must not be vendored into the plugin or the ZIP.
 
 ### P0 — make the CI gate honest
 
-Choose one:
+5.1.1 fixes the local false-green, but CI still has a source-determinism problem:
 
-1. **Preferred:** stop committing generated `AI_CONTEXT.md`/`context_manifest.json`;
-   generate them in CI as artifacts. Keep `.ai-context/current_state.md` tracked.
-2. Commit them but gate with a custom comparison that excludes `_meta.git_sha`
-   and the `git` section.
-3. If `context-check` remains in CI, add a separate check that detects writes:
+1. Commit a normalized analyzer JSON and point `sources.external_path` at it, or
+2. Publish generated context as a CI artifact instead of gating it, or
+3. Generate with a deterministic analyzer wrapper that removes `analyzed_at` and
+   absolute paths before `ai-ctx`.
 
-```bash
-make context
-git diff --exit-code -- AI_CONTEXT.md context_manifest.json
-```
-
-…but only after normalizing/removing volatile git fields; otherwise every commit
-changes the artifact.
+Current decision: keep `make context-check` for local use; CI gate disabled until
+one of the above is implemented.
 
 ### P1 — preserve curated context
 
@@ -226,7 +222,7 @@ changes the artifact.
 | External or builtin? | External only |
 | Commit generated context? | Under review; current artifacts are committed but the gate is not trustworthy |
 | Curated state? | `.ai-context/current_state.md` |
-| CI? | `context-check` alone is insufficient; needs a deterministic diff or artifact publication |
+| CI? | 5.1.1 check works locally; CI uses artifact publication until analyzer JSON is deterministic |
 | License | Dev-only; not in the plugin ZIP |
 
 ---

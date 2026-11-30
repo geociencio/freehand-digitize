@@ -42,7 +42,6 @@ jobs:
       - run: make help-html-check
       - run: make icons-check
       - run: make docstring-check
-      - run: make context-check
       - run: make i18n-check
       - run: make analyzer
       - run: make mypy

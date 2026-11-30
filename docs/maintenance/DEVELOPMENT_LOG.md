@@ -642,3 +642,10 @@ la guía de modernización con `uv`.
 - `context_docs` sigue sin embederse con `--source external`.
 - Dependencia y artefactos regenerados.
 - CI: `fetch-depth: 0` para que la sección git no invalide el contexto.
+
+## [2026-11-29] - 5.1.1 y límite de CI (22:45)
+
+- 5.1.1 `context --check` no escribe y detecta tamper.
+- CI no puede usarlo aún: `analysis_results/project_context.json` incluye
+  `analyzed_at` y ruta absoluta; el check lo ve como fuente distinta.
+- Gate de CI retirado; `make context-check` queda para local.
