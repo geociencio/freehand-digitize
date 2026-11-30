@@ -344,6 +344,7 @@ Load only the relevant `SKILL.md` on demand.
 - **Action icons in the user guide (implemented, unreleased)**: `docs/maintainer/PLAN_GUIDE_ACTION_ICONS.md`
 - **Bilingual MkDocs code walkthrough (implemented)**: `docs/maintainer/PLAN_CODE_WALKTHROUGH_VAULT.md`
 - **Google-style docstring coverage (implemented, unreleased)**: `docs/maintainer/PLAN_DOCSTRINGS.md`
+- **ai-context-core integration (proposed)**: `docs/maintainer/PLAN_AI_CONTEXT_INTEGRATION.md`
 - **User guide**: `docs/user/USER_GUIDE.md`
 - **i18n guide**: `scripts/i18n/README.md`
 - **Architecture**: `docs/ARCHITECTURE_EN.md`
