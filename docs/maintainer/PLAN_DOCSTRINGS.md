@@ -204,7 +204,7 @@ Estimated effort: **1–2 days** for 141 callables, including review.
 - `mkdocstrings` renders `Parameters` and `Returns` in the API.
 - Tests: **183** (70 unit + 113 integration); `make pre-release` green.
 - No behavior changes; version remains 2.1.0.
-- **Commit:** to be filled after the docstring commit.
+- **Commit:** `17d20ca docs: add Google-style docstrings for the public API`.
 
 ---
 

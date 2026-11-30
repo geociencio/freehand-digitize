@@ -11,7 +11,7 @@
 - Args/Returns en la API pública; D417 + Google convention.
 - `make docstring-check` integrado en pre-release/CI.
 - API de MkDocs muestra Parameters/Returns.
-- 183 tests; pre-release verde; sin cambios de comportamiento.
+- 183 tests; pre-release verde; CI `46340774676` verde; sin cambios de comportamiento.
 
 ---
 
