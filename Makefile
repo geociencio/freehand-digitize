@@ -124,13 +124,16 @@ icons-check:
 	$(UV_RUN) python scripts/check_icons.py
 
 docs-serve:
+	$(UV_RUN) python scripts/prepare_docs_package.py
 	$(UV_RUN) mkdocs serve
 
 docs-build:
+	$(UV_RUN) python scripts/prepare_docs_package.py
 	$(UV_RUN) mkdocs build --strict
 
 docs-site-check:
 	$(UV_RUN) python scripts/check_docs_site.py
+	$(UV_RUN) python scripts/prepare_docs_package.py
 	$(UV_RUN) mkdocs build --strict
 
 flake8:

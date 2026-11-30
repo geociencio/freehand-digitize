@@ -42,7 +42,9 @@ htmlcov/
 tests/
 docs/
 docsite/
+.docsite-pkg/
 site/
+.docsite-pkg/
 mkdocs.yml
 scripts/
 freehandEditing/

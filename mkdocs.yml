@@ -28,7 +28,7 @@ plugins:
   - mkdocstrings:
       handlers:
         python:
-          paths: [".."]
+          paths: [".docsite-pkg"]
           options:
             allow_inspection: false
             show_source: false

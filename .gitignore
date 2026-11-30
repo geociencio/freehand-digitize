@@ -21,6 +21,7 @@ htmlcov/
 dist/
 build/
 site/
+.docsite-pkg/
 *.egg-info/
 .qgis-manage/
 
