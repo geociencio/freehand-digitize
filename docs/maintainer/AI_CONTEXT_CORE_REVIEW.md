@@ -2,7 +2,7 @@
 
 > **Status:** review / decision record
 > **Date:** 2026-11-29
-> **Versions:** `ai-context-core` 5.1.0, `qgis-plugin-analyzer` 1.20.0
+> **Versions:** `ai-context-core` 5.1.1, `qgis-plugin-analyzer` 1.20.0
 > **Scope:** Freehand Digitize developer context pipeline
 > **Related:** [PLAN_AI_CONTEXT_INTEGRATION.md](PLAN_AI_CONTEXT_INTEGRATION.md)
 
@@ -14,13 +14,9 @@
 source structure and the qgis-analyzer JSON into a token-budgeted `AI_CONTEXT.md`
 with a manifest and provenance.
 
-It is safe as a developer aid, but the current integration has two important
-gaps:
-
-1. `context --check` **regenerates and overwrites**, so it can report “fresh” even
-   when the committed artifact was changed or stale.
-2. `--source external` does **not** embed `context_docs`, so curated prose must
-   live in a companion file.
+It is safe as a developer aid. 5.1.1 fixed the false-green `context --check`;
+the remaining important gap is that `--source external` still does not embed
+`context_docs`, so curated prose must live in a companion file.
 
 The quality source of truth remains `qgis-analyzer` plus the test suite.
 
@@ -28,7 +24,22 @@ The quality source of truth remains `qgis-analyzer` plus the test suite.
 
 ## 2. Verified findings
 
-### 2.1 `context --check` is not a real freshness gate (P0)
+### 2.0 5.1.1 update (2026-11-29)
+
+`ai-context-core` 5.1.1 changes the verification contract:
+
+- `context --check` is now **non-writing** and fails when the rendered artifact
+  was edited or is stale.
+- `verify` now includes artifact hashes, so a manually edited `AI_CONTEXT.md`
+  fails.
+- Both were re-tested in a clean worktree: tampering produced exit `1`, and
+  `--check` did not modify the file.
+
+The P0 false-green finding below is therefore **fixed in 5.1.1**. The remaining
+findings still apply, especially the `context_docs` limitation with
+`--source external`.
+
+### 2.1 `context --check` was not a real freshness gate (fixed in 5.1.1)
 
 Reproduction:
 
@@ -43,19 +54,14 @@ grep -c tampered AI_CONTEXT.md   # 0
 Result: the command regenerated the file, printed `Context check: fresh`, and
 exited `0`. It did not compare against the tracked artifact.
 
-**Impact:** CI can be green with a stale or manually edited `AI_CONTEXT.md`.
+**Status:** fixed in 5.1.1. The retained text documents the pre-5.1.1 behavior.
 
-**Fix options:**
+5.1.1 `--check` is non-writing and detects artifact edits; use it as the CI gate.
+The provenance volatility in 2.5 still needs a decision: a committed artifact may
+carry the previous generation SHA, so regenerate after the final commit when
+provenance matters.
 
-- Generate to a temporary path and compare against the tracked artifact; or
-- Do not commit generated context (recommended if provenance is volatile); or
-- Normalize volatile fields before diffing (see 2.5).
-
-A plain `git diff --exit-code` after `make context` is **not sufficient** while
-`_meta.git_sha` and the `git` section are part of the output: those values change
-after every commit.
-
-### 2.2 `context_docs` is ignored with `--source external` (P1)
+### 2.2 `context_docs` is ignored with `--source external` (P1, still open in 5.1.1)
 
 `.ai-context/config.toml` lists curated docs, but with `source = "external"` the
 generated `AI_CONTEXT.md` does not include `.ai-context/current_state.md` or

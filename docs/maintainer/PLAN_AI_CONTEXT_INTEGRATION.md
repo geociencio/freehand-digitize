@@ -1,7 +1,7 @@
 # Implementation Plan — ai-context-core 5.1.0 Integration
 
 > **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — dev dependency, Make targets,
-> CI check and generated artifacts are in the working tree.
+> CI check and generated artifacts are in the working tree. Upgraded to 5.1.1
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -88,7 +88,7 @@ rather than dropping curated notes.
 Add as a **development** dependency:
 
 ```toml
-"ai-context-core>=5.1.0,<6",
+"ai-context-core>=5.1.1,<6",
 ```
 
 Add Make targets:

@@ -131,4 +131,4 @@ make zip             # package + validate ZIP
 - P1 docs/CI/packaging hardening is implemented; QGIS 3.28 passes 93/93 and
   `.ts` catalogs are in the ZIP.
 
-- AI context caveats and fixes: [AI_CONTEXT_CORE_REVIEW.md](../docs/maintainer/AI_CONTEXT_CORE_REVIEW.md).
+- AI context: 5.1.1 makes `context --check` non-writing and tamper-aware. Caveats/fixes: [AI_CONTEXT_CORE_REVIEW.md](../docs/maintainer/AI_CONTEXT_CORE_REVIEW.md).

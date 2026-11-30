@@ -634,3 +634,10 @@ la guía de modernización con `uv`.
 - Guardado `docs/maintainer/AI_CONTEXT_CORE_REVIEW.md`.
 - `context --check` puede dar falso verde; `context_docs` se ignora con external.
 - Fixes P0/P1 propuestos; no aplicados todavía.
+
+## [2026-11-29] - ai-context-core 5.1.1 (22:30)
+
+- `context --check` ahora no escribe y detecta artefactos editados.
+- Revalidado en worktree: tamper => exit 1.
+- `context_docs` sigue sin embederse con `--source external`.
+- Dependencia y artefactos regenerados.
