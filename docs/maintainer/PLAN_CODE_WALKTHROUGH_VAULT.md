@@ -1,326 +1,320 @@
-# Implementation Plan — Bilingual Code Walkthrough Vault
+# Implementation Plan — MkDocs Material Code Walkthrough
 
-> **Status: PROPOSED** — no vault content or scripts until approval.
+> **Status: PROPOSED** — no site files or dependencies until approval.
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
-> Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
+> Supersedes the two-vault approach in the previous revision of this file.
 
 ---
 
 ## 1. Goal
 
-Create two parallel Obsidian-style code walkthrough vaults for Freehand Digitize:
+Publish one bilingual developer documentation site with MkDocs Material, while
+keeping the Markdown portable and editable in Obsidian.
 
 ```text
-docs/code_walkthrough_en/
-docs/code_walkthrough_es/
+mkdocs.yml
+docsite/
+├── en/
+│   ├── index.md
+│   ├── explanation/
+│   ├── walkthroughs/
+│   ├── reference/
+│   └── ...
+└── es/
+    └── ... same paths ...
 ```
 
-Each vault documents the implementation file-by-file, with method-level
-walkthroughs, data flow, QGIS traps, tests and cross-cutting notes.
-
-The vaults are **proportional to this plugin**: approximately **46 notes per
-language**, not the 151+23 hubs used by SecInterp.
-
-No `v1`/`v2` suffix: this is the first vault. A future full rewrite can introduce
-`_v2`.
+The site is the deliverable; Obsidian is an authoring option, not a separate
+duplicated vault.
 
 ---
 
-## 2. Scope and non-goals
+## 2. Stack
 
-### In scope
-
-- Module notes for every substantive Python file.
-- Layer hubs, cross-cutting notes, test maps and a project structure map.
-- Index/MOC with reading paths.
-- One canonical template.
-- English and Spanish vaults with the same filenames and code blocks.
-- Validation scripts and `make vault-check`.
-
-### Out of scope
-
-- Replacing the user guide, architecture doc or API docs.
-- Copying entire source files.
-- Auto-generated API reference.
-- Publishing the vault in the plugin ZIP.
-- Changing runtime code.
-
-The vault is developer documentation; the QGIS plugin artifact is unchanged.
-
----
-
-## 3. Inventory
-
-### Module notes (25)
-
-| Layer | Notes |
+| Layer | Choice |
 | :--- | :--- |
-| Core (5) | `core_constants`, `core_geometry_rules`, `core_measure`, `core_settings`, `core_stroke` |
-| GUI (18) | `gui_clip_creator`, `gui_cursor`, `gui_difference_creator`, `gui_difference_dialog`, `gui_difference_pick_tool`, `gui_feature_creator`, `gui_freehand_tool`, `gui_geometry_factory`, `gui_help`, `gui_i18n`, `gui_icons`, `gui_layer_utils`, `gui_measure_overlay`, `gui_qt_compat`, `gui_reshape_creator`, `gui_sampling_dialog`, `gui_split_creator`, `gui_texts` |
-| Plugin (2) | `plugin_entrypoint` (`__init__.py`), `plugin_freehand_plugin` (`freehand_plugin.py`) |
+| Generator | **MkDocs Material** |
+| i18n | **mkdocs-static-i18n** (folder structure) |
+| API reference | **mkdocstrings** in static/Griffe mode |
+| Versioning | **mike** |
+| Diagrams | Mermaid via `pymdownx.superfences` |
+| Hosting | GitHub Pages |
+| Checks | `mkdocs build --strict`, link check, i18n parity, source freshness |
 
-### Hubs (4)
+### Important lifecycle note
 
-- `layer_core`
-- `layer_gui`
-- `layer_plugin`
-- `layer_tests`
+- Material for MkDocs entered maintenance mode and has an **EOL extension until
+  May 5, 2027**; Zensical is the successor.
+- `mkdocs-static-i18n` is frozen because MkDocs upstream is uncertain.
+- Both are usable for this release, but the plan treats them as **transitional**:
+  content stays plain Markdown, and a Zensical migration is a follow-up.
+- Do not use deep MkDocs-specific syntax; keep frontmatter, tables, admonitions
+  and Mermaid portable.
 
-### Cross-cutting notes (7)
-
-- `ARCHITECTURE`
-- `DATA_FLOW`
-- `LIFECYCLE`
-- `I18N`
-- `ICONS_AND_HELP`
-- `TESTING`
-- `RELEASE`
-
-### Test notes (5)
-
-- `tests_core`
-- `tests_geometry`
-- `tests_ui`
-- `tests_lifecycle`
-- `tests_help_release`
-
-### Navigation and structure (5)
-
-- `Index`
-- `_template`
-- `glossary`
-- `project_structure`
-- `project_structure_links`
-
-**Total: 46 notes per language.**
+Sources:
+- <https://zensical.org/upcoming-changes/>
+- <https://github.com/ultrabug/mkdocs-static-i18n>
+- <https://squidfunk.github.io/mkdocs-material/setup/>
 
 ---
 
-## 4. Vault structure
+## 3. Information architecture
+
+Use Diátaxis:
+
+- **Explanation**: architecture, data flow, lifecycle, QGIS traps.
+- **Walkthroughs**: file/module narrative.
+- **Reference**: generated API.
+- **How-to**: contributing, regenerating docs, release.
+- **Testing**: test map and QGIS environments.
+
+Proposed nav:
 
 ```text
-docs/code_walkthrough_en/
-├── Index.md
-├── _template.md
-├── glossary.md
-├── ARCHITECTURE.md
-├── DATA_FLOW.md
-├── LIFECYCLE.md
-├── I18N.md
-├── ICONS_AND_HELP.md
-├── TESTING.md
-├── RELEASE.md
-├── project_structure.md
-├── project_structure_links.md
-├── layer_core.md
-├── layer_gui.md
-├── layer_plugin.md
-├── layer_tests.md
-├── core_*.md
-├── gui_*.md
-├── plugin_*.md
-└── tests_*.md
+Home
+Explanation
+  Architecture
+  Data flow
+  Drawing pipeline
+  Editing operations
+  Lifecycle
+  I18N, icons and help
+  QGIS/Qt traps
+Walkthroughs
+  Core
+  GUI
+  Plugin
+Reference
+  API
+Testing
+Release
+Glossary
 ```
-
-The Spanish vault mirrors the filenames exactly.
 
 ---
 
-## 5. Note template
+## 4. Content scope
 
-Frontmatter:
+### Manual pages (~30 per language)
+
+| Area | Pages |
+| :--- | ---: |
+| Index | 1 |
+| Explanation | 8 |
+| Walkthroughs | 15 |
+| Testing | 4 |
+| Release/how-to | 2 |
+| Glossary | 1 |
+| **Total manual** | **~31** |
+
+### Generated reference
+
+`mkdocstrings` generates the API reference for the 25 substantive modules from
+docstrings, so signatures are not duplicated by hand.
+
+If QGIS imports block static inspection, add `allow_inspection: false` and use
+Griffe static analysis; if that still fails, generate the reference with a small
+AST script (`scripts/gen_api_reference.py`) and commit the generated Markdown.
+
+This replaces the previous 46-note-per-language hand-written vault.
+
+---
+
+## 5. Bilingual strategy
+
+```text
+docsite/en/...   # canonical
+docsite/es/...   # reviewed translation
+```
+
+- Same paths and filenames in both locales.
+- English is canonical; Spanish is translated prose.
+- Code identifiers, QGIS classes, commands and paths stay English.
+- Code blocks must be identical in both locales.
+- `translation_status: source|complete|pending` in frontmatter.
+- No separate EN/ES vaults; one site, two locales.
+
+Glossary:
+
+| English | Español |
+| :--- | :--- |
+| feature | entidad |
+| layer | capa |
+| stroke | trazo |
+| tolerance | tolerancia |
+| reshape | reformar |
+| clip | recortar |
+| split | dividir |
+| sampling | muestreo |
+| edit buffer | búfer de edición |
+| snap | ajuste |
+
+---
+
+## 6. MkDocs configuration
+
+`mkdocs.yml` at the repository root:
 
 ```yaml
----
-tags:
-  - freehand-digitize
-  - code-walkthrough
-  - gui
-  - creators
-aliases:
-  - gui/freehand_tool.py
-  - FreehandTool
-cssclass: freehand-note
-lang: en
-documented_version: 2.2.0
-documented_commit: <sha>
-source_sha256: <sha256>
-translation_status: source
-last_reviewed: 2026-11-29
----
+site_name: Freehand Digitize — Developer Docs
+site_url: https://geociencio.github.io/freehand-digitize/
+docs_dir: docsite
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - content.code.copy
+    - search.suggest
+
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: es
+          name: Español
+          build: true
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [".."]
+          options:
+            allow_inspection: false
+            show_source: false
+
+extra:
+  version:
+    provider: mike
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
 ```
 
-Sections:
-
-1. **Summary** — one-line purpose.
-2. **Why it exists** — problem → solution table.
-3. **Relationship diagram** — Mermaid.
-4. **Imports** — architectural reading.
-5. **Inventory** — classes, functions, constants.
-6. **Method-by-method walkthrough** — short snippets, behavior, edge cases.
-7. **Data flow** — input → transformation → output.
-8. **Contracts and invariants**.
-9. **QGIS/Qt traps** — CRS, edit buffer, deleted layers, enum compatibility.
-10. **Error handling**.
-11. **Tests associated** — file/method map.
-12. **Patterns and observations** — strengths, risks, open questions.
-13. **Related notes** — validated wikilinks.
-
-### Snippet policy
-
-- Maximum ~20 lines per snippet.
-- Link to the source with `path#Lx` instead of pasting whole functions.
-- Code blocks are identical in both languages.
-- Each note records the module SHA so stale notes are detectable.
+Exact plugin versions are pinned in `pyproject.toml` / `uv.lock`.
 
 ---
 
-## 6. Index and reading paths
+## 7. Validation and CI
 
-`Index.md`:
-- `> [!abstract]` purpose and documented version.
-- Layer table with note counts.
-- Mermaid layer diagram.
-- Reading paths:
+Add:
 
-| Profile | Path |
-| :--- | :--- |
-| Newcomer | `layer_core` → `layer_gui` → `gui_freehand_tool` → `gui_feature_creator` → `plugin_freehand_plugin` |
-| Drawing flow | `gui_freehand_tool` → `core_stroke` → `gui_geometry_factory` → `gui_feature_creator` → `plugin_freehand_plugin` |
-| Editing | `gui_difference_pick_tool` → `gui_difference_dialog` → `gui_difference_creator` / `gui_clip_creator` / `gui_split_creator` |
-| i18n/help/icons | `gui_texts` → `gui_i18n` → `gui_icons` → `gui_help` → `scripts/build_help.py` |
-| Release | `metadata` → `Makefile` → `docs/releases` |
+```bash
+make docs-serve         # local preview
+make docs-build         # mkdocs build --strict
+make docs-site-check    # links, i18n parity, source freshness
+```
 
-- Language switch link to the counterpart vault.
-- Tags used and note-status legend.
+`scripts/check_docs_site.py`:
 
----
+- every nav entry exists;
+- every local link and image resolves;
+- both locales have the same page paths;
+- code blocks match between EN/ES;
+- frontmatter has `lang` and `translation_status`;
+- `source_sha256` matches the documented module.
 
-## 7. English/Spanish strategy
+`scripts/check_i18n_parity.py`:
 
-- English is canonical; Spanish is a reviewed translation.
-- Same filenames, heading order, code blocks and wikilink targets.
-- Spanish prose; code, symbols, QGIS classes, commands and paths remain English.
-- Glossary per vault with agreed terms:
-  - feature → entidad
-  - layer → capa
-  - stroke → trazo
-  - tolerance → tolerancia
-  - reshape → reformar
-  - clip → recortar
-  - split → dividir
-  - sampling → muestreo
-  - undo → deshacer
-  - rubber band → banda elástica
-  - edit buffer → búfer de edición
-  - snap → ajuste
-- `translation_status`: `source`, `complete`, `pending`.
-- Do not mark Spanish `complete` until reviewed.
-- Do not leave English titles or `ARCHITECTURE_EN` filenames in the Spanish vault.
+- same filenames and headings;
+- same code blocks;
+- translated prose not empty;
+- no English-only pages in `es/`.
+
+CI:
+
+- build the site with `--strict`;
+- run link/parity checks;
+- upload the built site as an artifact;
+- deploy with `mike` only on version tags.
+
+`docsite/` remains excluded from the plugin ZIP.
 
 ---
 
-## 8. Validation
-
-### `scripts/check_vault.py`
-
-- required frontmatter keys;
-- wikilinks resolve to existing notes;
-- Mermaid fences balanced;
-- code fences balanced;
-- `source_sha256` matches the current module;
-- no empty sections/placeholders.
-
-### `scripts/check_vault_parity.py`
-
-- identical note filename sets;
-- same heading structure;
-- identical code blocks;
-- same frontmatter keys;
-- both indexes link to each other;
-- no missing Spanish translation.
-
-### Make/CI
-
-- `make vault-check` runs both scripts.
-- Add `make vault-check` to `make pre-release` and the CI quality job.
-- The vault is excluded from the plugin ZIP (docs are already excluded).
-
----
-
-## 9. Phases
+## 8. Phases
 
 | Phase | Deliverable | Acceptance |
 | :--- | :--- | :--- |
-| 0 | Template, Index, glossary, structure notes | `Index` renders; template covers all sections |
-| 1 | Four layer hubs | Members, roles and reading paths |
-| 2 | Core notes (5) | Method-level; tests mapped |
-| 3 | GUI geometry notes (9) | Drawing/editing flow explained; QGIS traps |
-| 4 | GUI support + plugin (11) | i18n/help/icons/lifecycle covered |
-| 5 | Test notes (5) + cross-cutting (7) | Test map complete; release path |
-| 6 | Spanish translation | Parity script passes; status complete |
-| 7 | QA | All links resolve; no placeholders; hashes current |
+| 0 | `mkdocs.yml`, deps, `docsite/en`, `docsite/es` skeleton | `mkdocs build --strict` passes |
+| 1 | Index, glossary, architecture, data flow | Nav works in both locales |
+| 2 | 15 walkthroughs (core/gui/plugin) | File coverage table complete |
+| 3 | API reference + test/release/how-to | Generated API builds |
+| 4 | Spanish translation | Parity check passes |
+| 5 | CI, mike, link/freshness checks | Artifact deployed |
+| 6 | QA | Search, mobile, Mermaid, links |
 
-Estimated effort: **8–11 days** for both languages and QA.
+Estimated effort: **5–7 days** for both locales, including review.
 
 ---
 
-## 10. Risks
+## 9. Risks
 
 | Risk | Mitigation |
 | :--- | :--- |
-| Vault larger than the code | Cap at 46 notes; no note-per-test |
-| Notes drift from code | `source_sha256` + CI check |
-| Translation drift | Parity script + code block equality |
-| Duplicate wikilinks | Separate vaults; unique filenames |
-| Mermaid syntax errors | Fence check; manual render |
-| Overlong notes | Template length guidance: 120–250 lines |
-| Publishing docs in ZIP | Keep `docs/` excluded; inspect ZIP |
-| Scope creep into user guide | Vault is developer-only; link to user guide |
+| Material EOL May 2027 | Content portable; plan Zensical migration |
+| `mkdocs-static-i18n` frozen | Pin version; keep locale folders; fallback to two builds |
+| mkdocstrings imports QGIS | Static/Griffe mode or AST generator |
+| Doc drift | `source_sha256` + CI freshness check |
+| Translation drift | Parity script; code blocks compared |
+| Mermaid not rendered in CI | Build check + manual preview |
+| Scope creep | ~31 manual pages; no vault duplication |
+| Site excluded from ZIP | Verify package |
 
 ---
 
-## 11. Acceptance criteria
+## 10. Acceptance criteria
 
-- [ ] 46 notes in each vault, no placeholders.
-- [ ] All wikilinks resolve.
-- [ ] EN/ES filenames, headings and code blocks match.
-- [ ] Spanish prose fully translated; code/symbols untouched.
-- [ ] `source_sha256` current.
-- [ ] `make vault-check` passes.
-- [ ] `make pre-release` passes.
-- [ ] ZIP does not include the vault.
-- [ ] No runtime code changes.
-- [ ] README links to both vault indexes.
+- [ ] `mkdocs build --strict` passes.
+- [ ] EN/ES pages have identical paths and nav.
+- [ ] ~31 manual pages per locale, no placeholders.
+- [ ] API reference generated for the 25 modules.
+- [ ] All local links and images resolve.
+- [ ] Code blocks identical EN/ES.
+- [ ] `make docs-site-check` passes.
+- [ ] GitHub Pages artifact builds.
+- [ ] Vault not included in the plugin ZIP.
+- [ ] No runtime changes.
 
 ---
 
-## 12. Procedure
+## 11. Procedure
 
 1. Approve this plan.
-2. Create the template, indexes, glossary and structure notes.
-3. Write the four layer hubs.
-4. Write the core notes and review.
-5. Write the GUI geometry notes.
-6. Write the GUI support/plugin notes.
-7. Add test and cross-cutting notes.
-8. Add validation scripts and `make vault-check`.
-9. Translate to Spanish in the same order.
-10. Run parity, links, Mermaid, hashes and pre-release.
-11. Commit as `docs: add the bilingual code walkthrough vaults`.
-12. No release.
+2. Add MkDocs dependencies and `mkdocs.yml`.
+3. Create the EN/ES skeleton, index and glossary.
+4. Write explanation and walkthrough pages.
+5. Add the generated API reference.
+6. Add checks and CI.
+7. Translate to Spanish and run parity.
+8. Build, review, commit as `docs: add the bilingual MkDocs walkthrough`.
+9. No release.
 
 ---
 
-## 13. Approval
+## 12. Approval
 
 The plan is **PROPOSED**.
 
-1. Two vaults, 46 notes each.
-2. English canonical; Spanish reviewed translation.
-3. Same filenames/headings/code blocks; translated prose.
-4. Validation scripts and CI gate.
-5. No runtime changes; not in the ZIP.
+1. MkDocs Material + mkdocs-static-i18n.
+2. One bilingual site, not two vaults.
+3. ~31 manual pages + generated API.
+4. Portable Markdown with a Zensical migration note.
+5. CI build, parity and freshness checks.
 
 Do you approve this plan?
