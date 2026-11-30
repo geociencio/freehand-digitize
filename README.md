@@ -1,5 +1,10 @@
 # Freehand Digitize
 
+[![CI](https://github.com/geociencio/freehand-digitize/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/geociencio/freehand-digitize/actions/workflows/test.yml)
+[![Release](https://img.shields.io/github/v/release/geociencio/freehand-digitize?display_name=tag)](https://github.com/geociencio/freehand-digitize/releases)
+[![QGIS](https://img.shields.io/badge/QGIS-3.28%E2%80%934.x-2f6f44)](https://plugins.qgis.org/plugins/freehand_digitize/)
+[![License](https://img.shields.io/github/license/geociencio/freehand-digitize)](LICENSE)
+
 Freehand digitizing of **lines and polygons** in QGIS, restoring the features of
 the classic [`freehandEditing`](https://github.com/vinayan/freehandEditing)
 plugin and adapting them to **QGIS 3.28–4.x** (Qt5 and Qt6).
