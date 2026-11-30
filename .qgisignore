@@ -80,3 +80,7 @@ pyqt6_checker.log
 
 # GitHub CLI cache created during release checks
 .gh-cache/
+
+# Temporary package output
+.tmp-package/
+.tmp-qm018/

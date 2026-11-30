@@ -49,3 +49,7 @@ pyqt6_checker.log
 /project_context.json
 /symbols.json
 /.ai_context_cache.json
+
+# Temporary package output
+.tmp-package/
+.tmp-qm018/
