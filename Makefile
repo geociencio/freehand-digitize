@@ -50,6 +50,7 @@ help:
 	@echo "  make help-html       # rebuild the offline user guide"
 	@echo "  make help-html-check # fail if help/index-en.html is stale"
 	@echo "  make icons-check     # validate light/dark action icon pairs"
+	@echo "  make docstring-check # require Args/Returns on public APIs"
 	@echo "  make docs-serve      # serve the developer docs site"
 	@echo "  make docs-build      # build the developer docs site"
 	@echo "  make docs-site-check # validate the bilingual docs site"
@@ -123,6 +124,9 @@ help-html-check:
 icons-check:
 	$(UV_RUN) python scripts/check_icons.py
 
+docstring-check:
+	$(UV_RUN) python scripts/check_docstrings.py
+
 docs-serve:
 	$(UV_RUN) python scripts/prepare_docs_package.py
 	$(UV_RUN) mkdocs serve
@@ -190,7 +194,7 @@ docker-test:
 deploy:
 	$(UV_RUN) qgis-manage deploy --no-compile --qgis-version $(QGIS_VERSION)
 
-pre-release: format-check lint docs-check docs-site-check i18n-check release-notes-check help-html-check icons-check flake8 mypy analyzer agent-validate test test-qgis qgis-validate
+pre-release: format-check lint docs-check docs-site-check i18n-check release-notes-check help-html-check icons-check docstring-check flake8 mypy analyzer agent-validate test test-qgis qgis-validate
 	@echo "✅ Pre-release validation complete"
 
 clean:

@@ -1,6 +1,7 @@
 # Implementation Plan — Google-Style Docstring Coverage
 
-> **Status: PROPOSED** — no code changes until approval.
+> **Status: IMPLEMENTED (2026-11-29), UNRELEASED** — Google-style docstrings
+> and the checker are in the working tree for 2.2.0.
 >
 > Target: Freehand Digitize **2.2.0** | Date: 2026-11-29
 > Procedure: [CHANGE_PROCEDURE.md](CHANGE_PROCEDURE.md)
@@ -193,7 +194,21 @@ Estimated effort: **1–2 days** for 141 callables, including review.
 8. Commit as `docs: add Google-style docstrings for the public API`.
 9. Record the commit; no release.
 
-## 10. Approval
+## 10. Results
+
+- All public callables have a docstring.
+- `Args`/`Returns` sections added across core, GUI and plugin.
+- Ruff `D417` with Google convention enabled.
+- `scripts/check_docstrings.py` and `make docstring-check` added to
+  `pre-release`/CI.
+- `mkdocstrings` renders `Parameters` and `Returns` in the API.
+- Tests: **183** (70 unit + 113 integration); `make pre-release` green.
+- No behavior changes; version remains 2.1.0.
+- **Commit:** to be filled after the docstring commit.
+
+---
+
+## 11. Approval
 
 The plan is **PROPOSED**.
 

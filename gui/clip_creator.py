@@ -23,13 +23,27 @@ from .texts import (
 
 
 class ClipCreator:
-    """Replace the target geometry with ``target ∩ cutter``."""
+    """Replace the target geometry with ``target ∩ cutter``.
+
+    Args:
+        iface: QGIS interface used for messages and canvas refresh.
+    """
 
     def __init__(self, iface: Any) -> None:
         self.iface = iface
 
     def apply(self, layer: Any, target_id: int, cutter_id: int) -> bool:
-        """Update *target_id* with its intersection with *cutter_id*."""
+        """Update *target_id* with its intersection with *cutter_id*.
+
+        Args:
+            layer: Editable line or polygon layer that owns both features.
+            target_id: Feature whose geometry is replaced.
+            cutter_id: Feature used as the clipping mask; it is not modified.
+
+        Returns:
+            ``True`` when the target geometry was updated, ``False`` when
+            validation rejected the operation.
+        """
         if not is_layer_alive(layer):
             self._warn(layer_gone_text())
             return False

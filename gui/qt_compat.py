@@ -54,6 +54,13 @@ def exec_dialog(dialog: Any) -> bool:
     """Execute a QGIS dialog and return whether it was accepted.
 
     PyQt6 uses ``exec()``; PyQt5 also provides ``exec_()``.
+
+    Args:
+        dialog: Modal dialog exposing ``exec`` or ``exec_``.
+
+    Returns:
+        The dialog result, or ``True`` when neither method exists (the dialog
+        is treated as accepted).
     """
     execute = getattr(dialog, "exec", None) or getattr(dialog, "exec_", None)
     if execute is None:

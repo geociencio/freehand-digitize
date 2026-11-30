@@ -37,15 +37,37 @@ class SettingsBackend(Protocol):
     """Minimal settings interface shared by ``QgsSettings`` and test fakes."""
 
     def contains(self, key: str) -> bool:
-        """Return whether *key* exists."""
+        """Return whether *key* exists.
+
+        Args:
+            key: Settings key to look up.
+
+        Returns:
+            ``True`` when the backend holds a value for *key*.
+        """
         ...
 
     def value(self, key: str, default: Any = None, type: Any = None) -> Any:
-        """Return the value stored at *key*."""
+        """Return the value stored at *key*.
+
+        Args:
+            key: Settings key to read.
+            default: Value returned when *key* is missing.
+            type: Optional expected type (for example ``float`` or ``bool``)
+                used by the backend to convert the stored value.
+
+        Returns:
+            The stored value, or *default* when the key does not exist.
+        """
         ...
 
     def setValue(self, key: str, value: Any) -> None:
-        """Store *value* at *key*."""
+        """Store *value* at *key*.
+
+        Args:
+            key: Settings key to write.
+            value: Value to persist; the backend converts it as needed.
+        """
         ...
 
 
@@ -57,6 +79,11 @@ class ToleranceStore:
     """
 
     def __init__(self, backend: SettingsBackend) -> None:
+        """Create a store bound to *backend*.
+
+        Args:
+            backend: Settings backend (``QgsSettings`` in production).
+        """
         self._backend = backend
 
     def load(self) -> float:
@@ -131,10 +158,20 @@ class SamplingStore:
     """
 
     def __init__(self, backend: SettingsBackend) -> None:
+        """Create a store bound to *backend*.
+
+        Args:
+            backend: Settings backend (``QgsSettings`` in production).
+        """
         self._backend = backend
 
     def load(self) -> SamplingOptions:
-        """Return the persisted sampling options with safe defaults."""
+        """Return the persisted sampling options with safe defaults.
+
+        Returns:
+            The stored unit and both distances, clamped to their supported
+            ranges.
+        """
         unit = self._unit()
         distance_px = _clamp(
             self._read_float(SAMPLING_PX_KEY, DEFAULT_SAMPLE_PX),
@@ -211,7 +248,15 @@ class SamplingStore:
 
     @staticmethod
     def layer_default(is_geographic: bool) -> float:
-        """Return the first-use layer distance for the CRS type."""
+        """Return the first-use layer distance for the CRS type.
+
+        Args:
+            is_geographic: Whether the layer CRS is geographic.
+
+        Returns:
+            ``GEOGRAPHIC_SAMPLE_LAYER`` (degrees) for geographic CRS, otherwise
+            ``DEFAULT_SAMPLE_LAYER``.
+        """
         return GEOGRAPHIC_SAMPLE_LAYER if is_geographic else DEFAULT_SAMPLE_LAYER
 
     def _unit(self) -> str:

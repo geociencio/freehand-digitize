@@ -13,7 +13,12 @@ HELP_FALLBACK_URL = (
 
 
 def help_html_path() -> Path:
-    """Return the packaged offline guide path."""
+    """Return the packaged offline guide path.
+
+    Returns:
+        Path of ``help/index-en.html`` inside the plugin root, whether or not
+        the file exists.
+    """
     return Path(__file__).resolve().parent.parent / "help" / "index-en.html"
 
 

@@ -107,7 +107,6 @@ class FreehandDigitizePlugin:
         self.tool = None
         self.reshape_tool = None
         self.split_tool = None
-        self.split_tool = None
         self._creator = None
         self._reshape_creator = None
         self._split_creator = None

@@ -109,7 +109,8 @@ make zip             # package + validate ZIP
   icons and the guide icon table are implemented unreleased; 2.3.0 contains the
   remaining roadmap features.
 - A bilingual MkDocs Material developer docs site (32 pages/locale + API)
-  builds; publishing to GitHub Pages remains.
+  builds; public APIs now use Google-style Args/Returns docstrings. Publishing to
+  GitHub Pages remains.
 - Optional: real QGIS 3.28 smoke test (the ZIP declares 3.28).
 - Roadmap approved; no stage started. On request, Stage 1 is
   Backspace-to-remove-vertex for 2.1.0.

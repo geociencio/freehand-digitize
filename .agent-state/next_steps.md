@@ -59,7 +59,8 @@ make zip
 4. **v2.2.0 implemented** (unreleased): clip, split, live length/area,
    action-prefixed tooltips, theme-aware icons and the guide icon table; release
    only after 2.1.0 portal approval.
-5. **MkDocs docs** built with 32 pages/locale; publish to GitHub Pages next.
+5. **MkDocs docs** built with 32 pages/locale; docstrings/API parameters complete;
+   publish to GitHub Pages next.
 6. **Feature roadmap approved**; no stage started. Stage 1 (Backspace) moves to
    2.2.0 after 2.1.0 portal approval.
 7. **English i18n base + five catalogs implemented** (unreleased). Version stays

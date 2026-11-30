@@ -5,6 +5,16 @@
 > [`docs/maintainer/LOGGING_GUIDELINES.md`](../maintainer/LOGGING_GUIDELINES.md)
 > para el formato.
 
+## [2026-11-29] - Docstrings Google-style (22:30)
+
+### Resultado
+- Args/Returns en la API pública; D417 + Google convention.
+- `make docstring-check` integrado en pre-release/CI.
+- API de MkDocs muestra Parameters/Returns.
+- 183 tests; pre-release verde; sin cambios de comportamiento.
+
+---
+
 ## [2026-11-29] - MkDocs bilingüe: base (21:10)
 
 ### Resultado

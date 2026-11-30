@@ -40,6 +40,7 @@ jobs:
       - run: make release-notes-check
       - run: make help-html-check
       - run: make icons-check
+      - run: make docstring-check
       - run: make i18n-check
       - run: make analyzer
       - run: make mypy

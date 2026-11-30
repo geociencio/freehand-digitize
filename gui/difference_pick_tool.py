@@ -14,6 +14,10 @@ from .qt_compat import KEY_ESCAPE
 class DifferencePickTool(QgsMapToolIdentifyFeature):
     """Pick a target and a cutter on one layer.
 
+    Args:
+        canvas: Map canvas that receives the clicks.
+        layer: Layer whose features are identified on click.
+
     Signals:
         targetPicked: ``(fid)`` after the first click.
         featuresPicked: ``(target_fid, cutter_fid)`` after the second click.
@@ -64,7 +68,12 @@ class DifferencePickTool(QgsMapToolIdentifyFeature):
         self.featuresPicked.emit(target, feature_id)
 
     def keyPressEvent(self, event: Any) -> None:  # noqa: N802 - Qt API name
-        """Cancel the pick on Esc."""
+        """Cancel the pick on Esc.
+
+        Args:
+            event: Key event delivered by Qt; ``Esc`` resets the tool and emits
+                ``pickCancelled``. Other keys are forwarded to the base class.
+        """
         if event.key() == KEY_ESCAPE:
             self.reset()
             self.pickCancelled.emit()

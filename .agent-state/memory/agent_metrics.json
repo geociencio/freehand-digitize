@@ -109,6 +109,10 @@
         "docs_site": {
             "command": "make docs-site-check",
             "result": "MkDocs Material EN/ES build strict; 32 pages/locale + generated API"
+        },
+        "docstrings": {
+            "command": "make docstring-check",
+            "result": "public Args/Returns coverage OK; D417 Google"
         }
     },
     "retries": {

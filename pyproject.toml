@@ -83,6 +83,7 @@ select = [
     "I",   # isort
     "N",   # pep8-naming
     "D",   # pydocstyle
+    "D417", # missing argument descriptions
     "UP",  # pyupgrade
     "B",   # flake8-bugbear
     "C4",  # flake8-comprehensions
@@ -166,3 +167,6 @@ exclude_lines = [
     "raise NotImplementedError",
     "if TYPE_CHECKING:",
 ]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"

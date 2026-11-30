@@ -63,7 +63,15 @@ def is_supported_geometry(geometry_type: Any) -> bool:
 
 
 def is_supported_kind(kind: str) -> bool:
-    """Return whether a kind produced by :func:`geometry_kind` is drawable."""
+    """Return whether a kind produced by :func:`geometry_kind` is drawable.
+
+    Args:
+        kind: One of the ``KIND_*`` constants.
+
+    Returns:
+        ``True`` for line and polygon kinds, ``False`` for points or unknown
+        values.
+    """
     return kind in _SUPPORTED_KINDS
 
 
@@ -72,6 +80,13 @@ def min_vertex_count(kind: str) -> int:
 
     A line needs two points; a polygon needs three distinct points before the
     ring is closed.
+
+    Args:
+        kind: One of the ``KIND_*`` constants.
+
+    Returns:
+        ``MIN_LINE_POINTS`` for lines and ``MIN_POLYGON_POINTS`` for every other
+        kind, including unsupported ones.
     """
     return MIN_LINE_POINTS if kind == KIND_LINE else MIN_POLYGON_POINTS
 
@@ -151,5 +166,13 @@ def close_ring(points: Sequence[Any]) -> list[tuple[float, float]]:
 
 
 def to_xy(points: Sequence[Any]) -> list[tuple[float, float]]:
-    """Return every point as an ``(x, y)`` tuple without closing the ring."""
+    """Return every point as an ``(x, y)`` tuple without closing the ring.
+
+    Args:
+        points: Stroke vertices as tuples, lists or objects exposing ``x()`` and
+            ``y()``.
+
+    Returns:
+        One ``(x, y)`` float tuple per input point, preserving input order.
+    """
     return [_as_xy(point) for point in points]

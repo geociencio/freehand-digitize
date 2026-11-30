@@ -24,13 +24,28 @@ from .texts import (
 
 
 class SplitCreator:
-    """Split exactly one selected feature at a stroke."""
+    """Split exactly one selected feature at a stroke.
+
+    Args:
+        iface: QGIS interface used for messages and canvas refresh.
+    """
 
     def __init__(self, iface: Any) -> None:
         self.iface = iface
 
     def split(self, layer: Any, stroke_geometry: Any) -> bool:
-        """Split the selected feature and return whether it changed."""
+        """Split the selected feature and return whether it changed.
+
+        Args:
+            layer: Editable line or polygon layer with exactly one selected
+                feature.
+            stroke_geometry: Line geometry in layer coordinates used as the
+                cutting line.
+
+        Returns:
+            ``True`` when the original geometry was updated and the new parts
+            were added; ``False`` otherwise.
+        """
         if not is_layer_alive(layer):
             self._warn(layer_gone_text())
             return False

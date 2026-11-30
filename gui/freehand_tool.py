@@ -98,7 +98,12 @@ class FreehandTool(QgsMapTool):
 
     @property
     def is_drawing(self) -> bool:
-        """Return whether a stroke is currently in progress."""
+        """Return whether a stroke is currently in progress.
+
+        Returns:
+            ``True`` between a press that started a stroke and its release or
+            cancellation.
+        """
         return self._drawing
 
     def cancel_stroke(self) -> None:
@@ -123,7 +128,12 @@ class FreehandTool(QgsMapTool):
 
     # -- canvas events ----------------------------------------------------
     def canvasPressEvent(self, event: Any) -> None:  # noqa: N802 - Qt API name
-        """Start a stroke, or ignore repeat/secondary presses."""
+        """Start a stroke, or ignore repeat/secondary presses.
+
+        Args:
+            event: Qt mouse event providing the button, device position and map
+                position.
+        """
         if self._ignore_clicks:
             return
         if self._drawing:
@@ -163,7 +173,11 @@ class FreehandTool(QgsMapTool):
             self._rubber.addPoint(map_point)
 
     def canvasMoveEvent(self, event: Any) -> None:  # noqa: N802 - Qt API name
-        """Record a vertex when the pointer moved far enough."""
+        """Record a vertex when the pointer moved far enough.
+
+        Args:
+            event: Qt mouse event with the current device and map position.
+        """
         if not self._drawing or self._ignore_clicks or self._rubber is None:
             return
         layer = self._layer
@@ -183,7 +197,12 @@ class FreehandTool(QgsMapTool):
             self._update_measure(layer, event.pos())
 
     def canvasReleaseEvent(self, event: Any) -> None:  # noqa: N802 - Qt API name
-        """Finish the stroke on any button release (upstream behaviour)."""
+        """Finish the stroke on any button release (upstream behaviour).
+
+        Args:
+            event: Qt mouse event ending the stroke. The button is ignored so a
+                release of any button closes the stroke.
+        """
         if self._ignore_clicks or not self._drawing:
             return
 
@@ -199,7 +218,11 @@ class FreehandTool(QgsMapTool):
         self._finish_stroke(layer, kind)
 
     def keyPressEvent(self, event: Any) -> None:  # noqa: N802 - Qt API name
-        """Track CTRL for snapping and handle Escape."""
+        """Track CTRL for snapping and handle Escape.
+
+        Args:
+            event: Qt key event whose ``key()`` selects the action.
+        """
         if event.key() == KEY_CONTROL:
             self._ctrl_pressed = True
             return
@@ -213,7 +236,11 @@ class FreehandTool(QgsMapTool):
         super().keyPressEvent(event)
 
     def keyReleaseEvent(self, event: Any) -> None:  # noqa: N802 - Qt API name
-        """Stop snapping when CTRL is released."""
+        """Stop snapping when CTRL is released.
+
+        Args:
+            event: Qt key event whose ``key()`` is inspected for CTRL.
+        """
         if event.key() == KEY_CONTROL:
             self._ctrl_pressed = False
             return

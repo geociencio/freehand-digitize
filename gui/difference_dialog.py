@@ -32,6 +32,8 @@ class DifferenceDialog(QDialog):
         layer: Vector layer that owns the features.
         feature_ids: Exactly two feature ids (selected or picked).
         parent: Optional dialog parent.
+        operation: ``"difference"`` (the default) or ``"clip"``; selects the
+            dialog title and the help text.
     """
 
     def __init__(
@@ -100,7 +102,11 @@ class DifferenceDialog(QDialog):
         self.reject()
 
     def accept(self) -> None:
-        """Validate the pair and close the dialog."""
+        """Validate the pair and close the dialog.
+
+        The dialog stays open when the target and cutter are missing or when
+        both combos point to the same feature.
+        """
         target = self.target_combo.currentData()
         cutter = self.cutter_combo.currentData()
         if target is None or cutter is None or target == cutter:

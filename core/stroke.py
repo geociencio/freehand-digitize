@@ -138,7 +138,12 @@ class StrokeRecorder:
 
     @property
     def points(self) -> list[tuple[float, float]]:
-        """Return a copy of the recorded layer-space vertices."""
+        """Return a copy of the recorded layer-space vertices.
+
+        Returns:
+            The recorded ``(x, y)`` tuples; mutating the list does not modify the
+            recorder.
+        """
         return list(self._points)
 
     def __len__(self) -> int:
@@ -147,5 +152,9 @@ class StrokeRecorder:
 
     @property
     def is_empty(self) -> bool:
-        """Return whether no vertex has been recorded."""
+        """Return whether no vertex has been recorded.
+
+        Returns:
+            ``True`` when the recorder holds no vertices.
+        """
         return not self._points
