@@ -265,6 +265,31 @@ Estimated effort: **5–7 days** for both locales, including review.
 
 ---
 
+## 8.1 Zensical migration gate (2026-11-29)
+
+A Zensical port is **not safe yet**:
+
+- Zensical does not run arbitrary MkDocs plugins; unsupported plugins are
+  silently ignored.
+- `mkdocs-static-i18n` is not in Zensical's supported plugin list, so the EN/ES
+  site would lose its language selector and locale builds.
+- `zensical-i18n` is an alpha wrapper for Zensical, but its 0.3.0 metadata
+  requires `zensical>=0.0.70,<0.1`; the current Zensical 0.1.0 is outside that
+  range.
+- Zensical supports `mkdocstrings` and the mike fork, so the API/versioning parts
+  are portable; i18n is the blocker.
+- Material remains supported until May 5, 2027, which leaves time.
+
+Decision: finish the content on Material, keep Markdown portable, run a
+**Zensical spike** (English-only or two separate locale builds) when
+`zensical-i18n` supports 0.1, and port when the bilingual build is verified.
+Do not migrate production now.
+
+Sources:
+- <https://zensical.org/docs/compatibility/mkdocs/plugins/>
+- <https://zensical.org/docs/compatibility/mkdocs/mike/>
+- <https://pypi.org/project/zensical-i18n/>
+
 ## 9. Risks
 
 | Risk | Mitigation |
