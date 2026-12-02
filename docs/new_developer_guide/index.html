@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freehand Digitize — New Developer Guide</title>
+  <meta name="description" content="Entry point, runtime flow and module-by-module guide for Freehand Digitize, a QGIS plugin.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="../../icons/light/add.svg" alt="">
+        <strong>Freehand Digitize</strong>
+      </div>
+      <p class="version">New developer guide · v2.2.0 (unreleased)</p>
+      <nav aria-label="Guide sections">
+        <div class="group">Start</div>
+        <a href="#overview">Overview</a>
+        <a href="#quickstart">Quick start</a>
+        <a href="#entry">Entry point</a>
+        <div class="group">Runtime</div>
+        <a href="#flow">Drawing flow</a>
+        <a href="#editing">Editing flows</a>
+        <a href="#toolbar">Toolbar</a>
+        <div class="group">Modules</div>
+        <a href="#core">Core</a>
+        <a href="#gui">GUI</a>
+        <a href="#plugin">Plugin</a>
+        <a href="#tests">Tests</a>
+        <div class="group">Reference</div>
+        <a href="#invariants">Invariants</a>
+        <a href="#traps">QGIS traps</a>
+        <a href="#extend">Extend the plugin</a>
+      </nav>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="hero" id="overview">
+        <p class="eyebrow">Developer documentation</p>
+        <h1>Freehand Digitize<br>from entry point to modules</h1>
+        <p class="lede">A practical map for a new programmer: where QGIS starts the plugin,
+          how a pointer becomes a feature, how editing operations stay atomic, and what
+          each module owns.</p>
+        <div class="badges">
+          <span class="badge">QGIS 3.28–4.x</span>
+          <span class="badge">Qt5 / Qt6</span>
+          <span class="badge">27 modules</span>
+          <span class="badge">183 tests</span>
+          <span class="badge">Core/GUI boundary</span>
+        </div>
+      </header>
+
+      <section>
+        <h2>What this plugin does</h2>
+        <div class="grid three">
+          <article class="card">
+            <h3>Draw</h3>
+            <p>Drag to create lines and polygons in the active editable layer. The stroke is
+              captured in layer coordinates, sampled, simplified and inserted with one undo.</p>
+          </article>
+          <article class="card">
+            <h3>Edit</h3>
+            <p>Reshape, subtract (difference/cut), clip by intersection, or split one selected
+              feature with a stroke. Target attributes are preserved.</p>
+          </article>
+          <article class="card">
+            <h3>Assist</h3>
+            <p>Live length/area, Ctrl snapping, offline help, translated UI, theme-aware icons
+              and action-prefixed tooltips.</p>
+          </article>
+        </div>
+        <div class="callout"><strong>Read this first</strong>
+          The plugin is deliberately split: <code>core/</code> has no QGIS or Qt imports;
+          <code>gui/</code> owns PyQGIS and Qt; <code>freehand_plugin.py</code> is the coordinator.
+        </div>
+      </section>
+
+      <section id="quickstart">
+        <h2>Quick start for a new developer</h2>
+        <pre><code># From the repository root
+UV_CACHE_DIR=$PWD/.uvcache uv sync --frozen
+
+# Unit tests (no QGIS required)
+make test
+
+# Integration tests against the host QGIS
+make test-qgis
+
+# Deploy the plugin into the QGIS 4 profile
+UV_CACHE_DIR=$PWD/.uvcache uv run --frozen qgis-manage deploy --no-compile --qgis-version 4
+
+# Full blocking gate before a commit
+make pre-release</code></pre>
+        <p class="muted">Unit tests are mock-free: if a test imports <code>qgis</code>, it
+          belongs in <code>tests/integration/</code>, not <code>tests/core/</code>.</p>
+      </section>
+
+      <section id="entry">
+        <h2>Entry point: how QGIS starts the plugin</h2>
+        <div class="flow" aria-label="Entry sequence">
+          <span class="step">QGIS loads package</span><span class="arrow">→</span>
+          <span class="step"><code>__init__.py: classFactory(iface)</code></span><span class="arrow">→</span>
+          <span class="step"><code>FreehandDigitizePlugin(iface)</code></span><span class="arrow">→</span>
+          <span class="step"><code>initGui()</code></span><span class="arrow">→</span>
+          <span class="step">actions + tools + signals</span>
+        </div>
+        <p><code>__init__.py</code> is intentionally tiny: it only exposes
+          <code>classFactory</code> and returns the plugin instance. Everything that touches
+          QGIS lives in <code>freehand_plugin.py</code> or <code>gui/</code>.</p>
+
+        <h3>What <code>initGui()</code> builds</h3>
+        <ol>
+          <li>Installs the translation catalog and creates the settings stores.</li>
+          <li>Creates <code>FeatureCreator</code>, <code>ReshapeCreator</code>,
+            <code>DifferenceCreator</code>, <code>ClipCreator</code> and <code>SplitCreator</code>.</li>
+          <li>Creates the create, reshape and split map tools.</li>
+          <li>Creates all actions, applies the themed icon set and wires signals.</li>
+          <li>Adds actions to the digitize toolbar in the approved order, then the tolerance
+            spin box, then Help.</li>
+          <li>Connects <code>currentLayerChanged</code>, <code>mapToolSet</code> and
+            <code>QgsApplication.themeChanged</code>.</li>
+        </ol>
+
+        <h3>What <code>unload()</code> must undo</h3>
+        <p>Disconnect signals, cancel active strokes, deactivate pick tools, remove actions
+          from the toolbar/Vector menu/Help menu, remove the translator, disconnect the theme
+          signal and release references. A clean unload is part of the test suite.</p>
+
+        <h3>Layer enablement</h3>
+        <p>Actions are enabled only for editable line/polygon layers. Stopping editing
+          cancels the stroke. Deleted layers are rejected with
+          <code>is_layer_alive()</code>/<code>sip.isdeleted</code> before any QGIS call.</p>
+      </section>
+
+      <section id="flow">
+        <h2>Drawing flow: pointer → feature</h2>
+        <div class="flow" aria-label="Drawing pipeline">
+          <span class="step">Pointer</span><span class="arrow">→</span>
+          <span class="step">FreehandTool</span><span class="arrow">→</span>
+          <span class="step">StrokeRecorder</span><span class="arrow">→</span>
+          <span class="step">Geometry</span><span class="arrow">→</span>
+          <span class="step">FeatureCreator</span><span class="arrow">→</span>
+          <span class="step">Undo command</span>
+        </div>
+        <div class="grid two">
+          <article class="card">
+            <h3>1. Press</h3>
+            <p><code>FreehandTool.canvasPressEvent</code> validates the layer and edit session,
+              starts the recorder and creates the rubber band. The first point is converted with
+              <code>toLayerCoordinates(layer, event.pos())</code>.</p>
+          </article>
+          <article class="card">
+            <h3>2. Move</h3>
+            <p><code>StrokeRecorder.add</code> samples every N device pixels or layer units.
+              The live <code>MeasureOverlay</code> updates length or area.</p>
+          </article>
+          <article class="card">
+            <h3>3. Release</h3>
+            <p><code>add_final</code> bypasses the threshold so the last Ctrl-snapped vertex is
+              kept. The tool emits <code>geometryFinished(geometry, layer)</code>.</p>
+          </article>
+          <article class="card">
+            <h3>4. Create</h3>
+            <p><code>FeatureCreator</code> simplifies, validates, opens the attribute form,
+              applies provider defaults and inserts the feature inside
+              <code>beginEditCommand</code>/<code>endEditCommand</code>.</p>
+          </article>
+        </div>
+        <div class="callout warn"><strong>Coordinate rule</strong>
+          The canvas uses project CRS for display, but geometry must be stored in the layer CRS.
+          Never replace <code>toLayerCoordinates</code> with <code>event.mapPoint()</code>.
+        </div>
+      </section>
+
+      <section id="editing">
+        <h2>Editing flows</h2>
+        <table>
+          <thead><tr><th>Operation</th><th>Selection</th><th>Core rule</th><th>Creator</th></tr></thead>
+          <tbody>
+            <tr><td>Reshape</td><td>Optional selection filters targets</td>
+              <td>Stroke crosses a line/boundary at least twice</td><td><code>ReshapeCreator</code></td></tr>
+            <tr><td>Difference/cut</td><td>Two selected, or pick target then cutter</td>
+              <td><code>target − cutter</code>; cutter untouched</td><td><code>DifferenceCreator</code></td></tr>
+            <tr><td>Clip</td><td>Two selected, or pick target then cutter</td>
+              <td><code>target ∩ cutter</code>; result type must match layer</td><td><code>ClipCreator</code></td></tr>
+            <tr><td>Split</td><td>Exactly one selected feature</td>
+              <td>Stroke creates parts; attributes copied</td><td><code>SplitCreator</code></td></tr>
+          </tbody>
+        </table>
+        <div class="grid two">
+          <article class="card">
+            <h3>Pick and dialog</h3>
+            <p><code>DifferencePickTool</code> emits target/cutter clicks, including negative
+              edit-buffer FIDs. <code>DifferenceDialog</code> resolves display labels and returns
+              the chosen IDs. The dialog never mutates a layer.</p>
+          </article>
+          <article class="card">
+            <h3>Atomic writes</h3>
+            <p>Each creator validates first, then writes inside a single edit command. Empty,
+              invalid or incompatible results leave the layer unchanged; a no-overlap result is
+              informational, not an empty undo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="toolbar">
+        <h2>Toolbar and actions</h2>
+        <p>The order is fixed by the plugin tests:</p>
+        <div class="actions">
+          <span class="action"><img src="../../icons/light/add.svg" alt="">Add</span>
+          <span class="action"><img src="../../icons/light/reshape.svg" alt="">Reshape</span>
+          <span class="action"><img src="../../icons/light/difference.svg" alt="">Difference/cut</span>
+          <span class="action"><img src="../../icons/light/clip.svg" alt="">Clip</span>
+          <span class="action"><img src="../../icons/light/split.svg" alt="">Split</span>
+          <span class="action"><img src="../../icons/light/sampling.svg" alt="">Sampling</span>
+          <span class="action">Tolerance spin box</span>
+          <span class="action"><img src="../../icons/light/help.svg" alt="">Help</span>
+        </div>
+        <p>Every tooltip starts with the action name. Icons come from
+          <code>icons/light</code> or <code>icons/dark</code> depending on the palette; the
+          loader falls back to native QGIS icons.</p>
+      </section>
+
+      <section id="core">
+        <h2>Core modules <span class="pill core">no QGIS / no Qt</span></h2>
+        <div class="grid two">
+          <article class="card module core">
+            <h4><code>core/constants.py</code></h4>
+            <p class="path">Plugin identity, log tag, tolerance bounds</p>
+            <p>Defines <code>PLUGIN_NAME</code>, <code>LOG_TAG</code>, tolerance min/max/step/decimals.
+              Keep it dependency-free.</p>
+          </article>
+          <article class="card module core">
+            <h4><code>core/geometry_rules.py</code></h4>
+            <p class="path">Pure geometry policy</p>
+            <p><code>is_supported_geometry</code>, <code>geometry_kind</code>,
+              <code>min_vertex_count</code>, <code>has_enough_points</code>,
+              <code>effective_tolerance</code>, <code>close_ring</code>, <code>to_xy</code>.
+              Geographic CRS forces tolerance 0.</p>
+          </article>
+          <article class="card module core">
+            <h4><code>core/measure.py</code></h4>
+            <p class="path">Length/area formatting</p>
+            <p><code>format_length</code> switches to km at 1000 m; <code>format_area</code>
+              switches to ha at 10,000 m². The tool computes; this module formats.</p>
+          </article>
+          <article class="card module core">
+            <h4><code>core/settings.py</code></h4>
+            <p class="path">QgsSettings persistence</p>
+            <p><code>ToleranceStore</code> and <code>SamplingStore</code> wrap stable keys,
+              defaults, clamping and legacy <code>freehandEdit/tolerance</code> migration.
+              <code>SettingsBackend</code> allows test fakes.</p>
+          </article>
+          <article class="card module core">
+            <h4><code>core/stroke.py</code></h4>
+            <p class="path">Vertex sampling</p>
+            <p><code>SamplingOptions</code> and <code>StrokeRecorder</code>. <code>add</code>
+              applies the threshold; <code>add_final</code> keeps the snapped last vertex.
+              Duplicate points and the point cap are enforced.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gui">
+        <h2>GUI modules <span class="pill gui">PyQGIS / Qt</span></h2>
+        <div class="grid two">
+          <article class="card module gui">
+            <h4><code>gui/freehand_tool.py</code></h4>
+            <p class="path">Map tool · modes create, reshape, split</p>
+            <p>Press/move/release, Ctrl snapping, rubber band, live measurement, Esc cancel and
+              click suppression during modal dialogs. Emits geometry in layer CRS.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/feature_creator.py</code></h4>
+            <p class="path">New feature pipeline</p>
+            <p>Simplify → validate → provider defaults → attribute form → one edit command.
+              Handles deleted layers and clean form cancellation.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/geometry_factory.py</code></h4>
+            <p class="path">Points → QgsGeometry</p>
+            <p><code>build_geometry</code> creates a line or closed polygon from recorded points.
+              No layer mutation.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/reshape_creator.py</code></h4>
+            <p class="path">Reshape existing geometries</p>
+            <p>Finds candidates under the stroke (selection filters), calls
+              <code>reshapeGeometry</code>, skips no-op WKT changes, writes all candidates in one
+              undo.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/difference_creator.py</code></h4>
+            <p class="path">target − cutter</p>
+            <p>Validates target/cutter, rejects empty/invalid/no-overlap results, updates only
+              the target with <code>changeGeometry</code>.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/clip_creator.py</code></h4>
+            <p class="path">target ∩ cutter</p>
+            <p>Intersection plus geometry-type compatibility check. A polygon clipped by a line
+              is rejected for a polygon layer.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/split_creator.py</code></h4>
+            <p class="path">One feature + stroke</p>
+            <p>Exactly one selection; <code>splitGeometry</code>; original updated and new parts
+              added with copied attributes inside one undo.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/difference_pick_tool.py</code></h4>
+            <p class="path">Two-click target/cutter selection</p>
+            <p>Emits signals for target, cutter, duplicate and cancel. Accepts negative/zero
+              edit-buffer FIDs; does not own creators.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/difference_dialog.py</code></h4>
+            <p class="path">Target/cutter dialog</p>
+            <p>Combo boxes plus labels resolved from display expression, display field or first
+              text field. <code>operation="clip"</code> changes the title; the flow is shared.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/sampling_dialog.py</code></h4>
+            <p class="path">Pixel/layer-unit settings</p>
+            <p>Reads/writes <code>SamplingStore</code>, validates distance, warns for geographic
+              CRS, and preserves separate distances per unit.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/texts.py</code></h4>
+            <p class="path">All translatable UI strings</p>
+            <p>English source, <code>FreehandDigitize</code> context, action-prefixed tooltips,
+              dialog labels and warnings. Extracted to six catalogs.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/i18n.py</code></h4>
+            <p class="path">Catalog discovery</p>
+            <p><code>locale_candidates</code> tries full locale then language;
+              <code>install_translations</code>/<code>remove_translations</code> keep the
+              translator alive for the plugin lifecycle.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/icons.py</code></h4>
+            <p class="path">Theme-aware icons</p>
+            <p>Selects light/dark by palette lightness, refreshes on
+              <code>QgsApplication.themeChanged</code>, falls back to native icons.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/help.py</code></h4>
+            <p class="path">Offline user guide</p>
+            <p>Resolves <code>help/index-en.html</code> and opens it locally; falls back to the
+              GitHub guide if the file is missing.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/measure_overlay.py</code></h4>
+            <p class="path">Canvas label</p>
+            <p><code>MeasureOverlay</code> draws the live length/area near the cursor. It is
+              display-only; it never changes stored geometry.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/layer_utils.py</code></h4>
+            <p class="path">Deleted-layer guard</p>
+            <p><code>is_layer_alive</code> checks <code>sip.isdeleted</code>. Call it before any
+              QGIS operation in tools, creators and callbacks.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/qt_compat.py</code></h4>
+            <p class="path">Qt5/Qt6 shims</p>
+            <p><code>QAction</code> location, mouse buttons, keys, cursor shape, rubber-band
+              enums, <code>QPalette.ColorRole.Window</code> and <code>exec_dialog</code>.</p>
+          </article>
+          <article class="card module gui">
+            <h4><code>gui/cursor.py</code></h4>
+            <p class="path">Pencil cursor</p>
+            <p><code>build_pencil_cursor</code> builds the XPM cursor with a cross-cursor
+              fallback.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="plugin">
+        <h2>Plugin modules <span class="pill plugin">wiring</span></h2>
+        <div class="grid two">
+          <article class="card module plugin">
+            <h4><code>__init__.py</code></h4>
+            <p class="path">QGIS package entry</p>
+            <p><code>classFactory(iface)</code> returns <code>FreehandDigitizePlugin</code>.
+              Keep it free of logic so QGIS can import the plugin safely.</p>
+          </article>
+          <article class="card module plugin">
+            <h4><code>freehand_plugin.py</code></h4>
+            <p class="path">Coordinator and lifecycle</p>
+            <p>Owns actions, toolbar order, enablement, pick-tool flow, dialog opening and
+              unload. It delegates geometry to creators; it should not implement geometry
+              rules.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="tests">
+        <h2>Tests and quality gates</h2>
+        <table>
+          <thead><tr><th>Layer</th><th>Location</th><th>Requires QGIS</th><th>What it protects</th></tr></thead>
+          <tbody>
+            <tr><td>Unit</td><td><code>tests/core</code>, <code>tests/test_*</code></td><td>No</td>
+              <td>Rules, sampling, settings, formatting, help HTML, metadata</td></tr>
+            <tr><td>Integration</td><td><code>tests/integration</code></td><td>Yes</td>
+              <td>Tool, creators, dialogs, plugin lifecycle, icons, i18n</td></tr>
+          </tbody>
+        </table>
+        <pre><code>make test          # unit only
+make test-qgis     # host QGIS
+make docker-test   # QGIS container
+make pre-release   # all blocking gates</code></pre>
+        <p>Integration tests use memory layers and a fake <code>QgisInterface</code>. They do not
+          touch the user profile. QGIS 3.28 and 4.2 are both part of CI.</p>
+      </section>
+
+      <section id="invariants">
+        <h2>Non-negotiable invariants</h2>
+        <ul class="checklist">
+          <li>Store geometry in <strong>layer CRS</strong>, never project CRS.</li>
+          <li>One user action equals one undo command.</li>
+          <li>Preserve target attributes; never modify the cutter.</li>
+          <li>Reject deleted layers before any QGIS call.</li>
+          <li>Create/reshape/clip/split require an editable line or polygon layer.</li>
+          <li>Split requires exactly one selected feature.</li>
+          <li>Clip/split results must keep the layer geometry type.</li>
+          <li>Keep <code>core/</code> importable without QGIS or Qt.</li>
+        </ul>
+      </section>
+
+      <section id="traps">
+        <h2>QGIS / Qt traps</h2>
+        <div class="grid two">
+          <article class="card">
+            <h3>Edit-buffer IDs</h3>
+            <p>New features can have negative or zero FIDs. <code>layer.getFeature(id)</code>
+              is valid; do not reject an ID just because it is negative.</p>
+          </article>
+          <article class="card">
+            <h3>Reshape no-op</h3>
+            <p><code>reshapeGeometry</code> can return <code>Success</code> without changing the
+              WKT. Compare WKT before reporting a successful reshape.</p>
+          </article>
+          <article class="card">
+            <h3>Deleted layers</h3>
+            <p>Checking <code>layer is None</code> is not enough. Use
+              <code>is_layer_alive</code>; clear references before disconnecting signals.</p>
+          </article>
+          <article class="card">
+            <h3>Qt enums</h3>
+            <p>Use <code>gui/qt_compat.py</code> and scoped enums. The repository runs a Qt6
+              checker and a QGIS 3.28 suite to catch regressions.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="extend">
+        <h2>How to add a feature safely</h2>
+        <ol>
+          <li>Write a plan in <code>docs/maintainer/PLAN_&lt;TOPIC&gt;.md</code> and get approval.</li>
+          <li>Put pure rules in <code>core/</code>; put QGIS/Qt in <code>gui/</code>.</li>
+          <li>Add one creator or one tool mode; do not put geometry rules in the plugin class.</li>
+          <li>Use one edit command per user action and validate before writing.</li>
+          <li>Add unit tests for pure rules and integration tests for QGIS behavior.</li>
+          <li>Add translatable strings to <code>gui/texts.py</code>, then run <code>make transup</code> and <code>make transcompile</code>.</li>
+          <li>Add an action only if needed; keep the toolbar order and action check-state sync.</li>
+          <li>Run <code>make pre-release</code>; update the user guide and release note.</li>
+        </ol>
+        <div class="callout"><strong>Good first reads</strong>
+          <code>core/stroke.py</code> → <code>gui/freehand_tool.py</code> →
+          <code>gui/feature_creator.py</code> → <code>freehand_plugin.py</code>.
+          Then read one editor: <code>gui/clip_creator.py</code> is the smallest binary operation.
+        </div>
+      </section>
+
+      <footer>
+        <p>Freehand Digitize · New developer guide · 2026-12-01 · Source version 2.2.0
+          (unreleased). QGIS is a trademark of the QGIS project. Plugin license: GPL-2.0.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

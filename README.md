@@ -240,6 +240,7 @@ The `uv` modernization guide is in
 ## Documentation
 
 - [User guide](docs/user/USER_GUIDE.md)
+- [New developer guide (HTML/CSS)](docs/new_developer_guide/index.html)
 - [Developer docs (MkDocs source)](docsite/en/index.md)
 - [Curated AI working state](.ai-context/current_state.md)
 - [Architecture](docs/ARCHITECTURE_EN.md)

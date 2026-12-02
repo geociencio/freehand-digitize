@@ -347,6 +347,7 @@ Load only the relevant `SKILL.md` on demand.
 - **ai-context-core integration (implemented)**: `docs/maintainer/PLAN_AI_CONTEXT_INTEGRATION.md`
 - **ai-context-core review/fixes (decision record)**: `docs/maintainer/AI_CONTEXT_CORE_REVIEW.md`
 - **User guide**: `docs/user/USER_GUIDE.md`
+- **New developer guide (HTML/CSS)**: `docs/new_developer_guide/index.html`
 - **i18n guide**: `scripts/i18n/README.md`
 - **Architecture**: `docs/ARCHITECTURE_EN.md`
 - **Plan**: `docs/maintainer/PLAN_FREEHAND_PARITY.md`
