@@ -130,4 +130,5 @@
 - [x] CHANGELOG and v2.2.0 release note prepared.
 - [x] 183 tests; pre-release, security, Qt6 and ZIP gates green.
 - [x] GitHub tag/release published.
-- [ ] Portal upload and validation.
+- [x] Portal submission uploaded.
+- [ ] Portal approval and final validation.

@@ -6,7 +6,7 @@
 ## Current state (2026-12-02)
 
 - **2.1.0**: approved and public in the QGIS plugin repository.
-- **2.2.0**: GitHub Release/tag published; portal upload pending. https://github.com/geociencio/freehand-digitize/releases/tag/v2.2.0
+- **2.2.0**: GitHub Release/tag published; **portal submission uploaded 2026-12-02, awaiting approval**. https://github.com/geociencio/freehand-digitize/releases/tag/v2.2.0
   - Clip (`target ∩ cutter`), Split, live length/area.
   - Offline Help (`help/index-en.html`), prefixed tooltips, theme-aware icons,
     guide icon table.
@@ -43,8 +43,8 @@
 
 ## Pending
 
-1. Upload `dist/freehand_digitize.2.2.0.zip` to the QGIS portal and wait for validation.
-   The portal still reports 2.1.0 as latest stable; 2.2.0 is GitHub-only so far.
+1. Wait for QGIS portal approval of 2.2.0; do not re-upload it while it is pending.
+   The portal still reports 2.1.0 as latest stable until approval.
 2. Native review of `pt_BR`, `fr`, `de`, `it`, `id`.
 3. Publish MkDocs to GitHub Pages.
 4. Start 2.3.0 (remaining roadmap).

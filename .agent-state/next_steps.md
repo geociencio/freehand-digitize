@@ -6,7 +6,7 @@
 ## ✅ Current state
 
 - **2.1.0**: approved and public in the QGIS plugin repository.
-- **2.2.0**: GitHub Release/tag published (https://github.com/geociencio/freehand-digitize/releases/tag/v2.2.0); portal upload pending.
+- **2.2.0**: GitHub Release/tag published; **portal submission uploaded 2026-12-02, awaiting approval**.
 - **Tests**: 183 total (70 unit + 113 integration), green on QGIS 4.2/Qt6,
   QGIS 3.28/Qt5 and Docker/Qt5.
 - **Docs**: MkDocs Material, 32 pages per locale + generated API; build strict green.
@@ -20,12 +20,12 @@
 
 ## 🚧 Remaining
 
-**Portal upload of 2.2.0 and validation.** The release gate from 2.1.0 is closed.
+**Portal approval of 2.2.0.** The ZIP is uploaded and waiting for the QGIS maintainers.
 
 ## 📌 Next actions
 
-1. Upload the 2.2.0 ZIP to <https://plugins.qgis.org/plugins/freehand_digitize/>.
-2. Wait for portal validation; if `Blocked`, fix and use 2.2.1.
+1. Wait for QGIS portal approval of 2.2.0; do not re-upload while pending.
+2. If the portal returns `Blocked`, fix and use 2.2.1; never reuse 2.2.0.
 3. Native translation review; keep the initial-catalogs disclaimer.
 4. Publish MkDocs to GitHub Pages.
 5. Optional: adopt `docs validate --check-types` with a baseline after a

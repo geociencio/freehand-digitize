@@ -697,3 +697,8 @@ la guía de modernización con `uv`.
 - 183 tests; pre-release, seguridad, Qt6, ZIP y portal-check verdes.
 - ZIP solo con `.qm`; SHA256 `730e1240...`; portal pendiente.
 - Lecciones: auditar `.ts` en el ZIP y separar GitHub de portal.
+
+## [2026-12-02] - Envío de 2.2.0 al portal (05:35)
+
+- ZIP 2.2.0 subido a plugins.qgis.org; pendiente de aprobación.
+- No re-subir mientras esté en cola; si Blocked, usar 2.2.1.
