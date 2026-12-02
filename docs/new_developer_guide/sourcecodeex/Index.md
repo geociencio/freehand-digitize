@@ -34,6 +34,7 @@ documented_version: 2.2.0
 | [[core_measure]] | `core/measure.py` | Core | Formats length and area values for the live overlay. |
 | [[core_settings]] | `core/settings.py` | Core | `ToleranceStore`, `SamplingStore` and `SettingsBackend` isolate QgsSettings keys, defaults and legacy migration. |
 | [[core_stroke]] | `core/stroke.py` | Core | `SamplingOptions` and `StrokeRecorder` decide which pointer positions become vertices. |
+| [[gui_package]] | `gui/__init__.py` | GUI | Marks the QGIS/Qt layer; no re-exports. |
 | [[gui_freehand_tool]] | `gui/freehand_tool.py` | GUI | The QgsMapTool that records strokes, draws the rubber band, snaps vertices, measures and emits layer-CRS geometry. |
 | [[gui_feature_creator]] | `gui/feature_creator.py` | GUI | Simplifies, validates, applies provider defaults and inserts a created feature inside one undo command. |
 | [[gui_geometry_factory]] | `gui/geometry_factory.py` | GUI | Converts recorded points into a QgsGeometry line or closed polygon. |
