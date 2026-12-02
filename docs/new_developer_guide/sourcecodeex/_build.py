@@ -68,8 +68,8 @@ groups = [
 def sidebar(current: str) -> str:
     out = [
         '<aside class="sidebar">',
-        '<a class="brand" href="../index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>',
-        '<a class="back" href="index.html">Source index</a>',
+        '<a class="brand" href="index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>',
+        '<a class="back" href="../index.html">Developer guide</a>',
         '<nav aria-label="Module notes">',
     ]
     for layer, ids in groups:
@@ -78,7 +78,7 @@ def sidebar(current: str) -> str:
             current_class = ' class="current"' if note_id == current else ""
             out.append(f'<a{current_class} href="{note_id}.html">{html.escape(notes[note_id]["path"])}</a>')
     out.append("</nav>")
-    out.append('<div class="sidebar-foot"><a href="../index.html">Developer guide</a><a href="index.html">All modules</a></div>')
+    out.append('<div class="sidebar-foot"><a href="index.html">All source notes</a><a href="../../README.md">Repository docs</a></div>')
     out.append("</aside>")
     return "\n".join(out)
 
