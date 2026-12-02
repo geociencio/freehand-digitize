@@ -107,6 +107,9 @@ h1 { font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.12; letter-spacing:
   font: .86em var(--mono); background: #edf4f5; color: #13424a;
   padding: .08em .3em; border-radius: 4px;
 }
+.content a.module-link { text-decoration: none; border-bottom: 1px dashed #7fbcb7; }
+.content a.module-link:hover { border-bottom-style: solid; }
+.content a.module-link code { background: #e1f2ef; color: var(--accent-2); }
 .content pre {
   background: var(--code-bg); color: var(--code-ink); padding: .9rem 1rem;
   border-radius: 10px; overflow-x: auto; font: .8rem/1.55 var(--mono);

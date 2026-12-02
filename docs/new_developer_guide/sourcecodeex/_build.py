@@ -83,6 +83,21 @@ def sidebar(current: str) -> str:
     return "\n".join(out)
 
 
+PATH_TO_NOTE = {note["path"]: note_id for note_id, note in notes.items()}
+
+
+def link_module_paths(rendered: str) -> str:
+    """Wrap exact production module paths in inline code with HTML links."""
+    def replace(match: re.Match[str]) -> str:
+        raw = match.group(1)
+        path = html.unescape(raw)
+        target = PATH_TO_NOTE.get(path)
+        if not target:
+            return match.group(0)
+        return f'<a class="module-link" href="{target}.html"><code>{raw}</code></a>'
+    return re.sub(r'<code>([^<]+)</code>', replace, rendered)
+
+
 def relation_map(source: str) -> str:
     """Render the small Mermaid graph as an offline CSS relationship map."""
     this = "this module"
@@ -127,6 +142,7 @@ def render_markdown(note: dict[str, str]) -> tuple[str, list[tuple[str, str, str
         rendered,
         flags=re.S,
     )
+    rendered = link_module_paths(rendered)
     rendered = rendered.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     def callout_repl(match: re.Match[str]) -> str:
         kind = match.group(1).lower()
