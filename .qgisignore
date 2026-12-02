@@ -72,8 +72,8 @@ logs/
 *.log
 pyqt6_checker.log
 
-# Translations: ship Qt sources and compiled catalogs for contributors
-# (the QGIS Cookbook recommends distributing .ts files)
+# Translations: ship compiled catalogs only; .ts sources stay in the repository.
+i18n/*.ts
 
 # Sample data is for the repository only
 /examples/

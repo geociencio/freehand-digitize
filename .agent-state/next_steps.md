@@ -5,9 +5,8 @@
 
 ## ✅ Current state
 
-- **2.1.0**: GitHub Release/tag published; **portal submission awaiting approval**.
-- **2.2.0**: implemented, unreleased. Includes Clip, Split, live measurements,
-  offline Help, prefixed tooltips, theme-aware icons and guide icons.
+- **2.1.0**: approved and public in the QGIS plugin repository.
+- **2.2.0**: prepared for release; version bumped to 2.2.0, ZIP built.
 - **Tests**: 183 total (70 unit + 113 integration), green on QGIS 4.2/Qt6,
   QGIS 3.28/Qt5 and Docker/Qt5.
 - **Docs**: MkDocs Material, 32 pages per locale + generated API; build strict green.
@@ -17,19 +16,20 @@
 - **AI context**: local-only; generated artifacts ignored; no CI gate.
 - **Current version**: `metadata.txt`/`pyproject.toml` still 2.1.0.
 
-## 🚧 Blocker
+## 🚧 Remaining
 
-**2.1.0 portal approval.** Do not tag/release 2.2.0 before it.
+**Portal upload of 2.2.0 and validation.** The release gate from 2.1.0 is closed.
 
 ## 📌 Next actions
 
-1. Verify 2.1.0 approval on <https://plugins.qgis.org/plugins/freehand_digitize/>.
-2. Prepare 2.2.0:
+1. Verify 2.1.0 is still latest stable on <https://plugins.qgis.org/plugins/freehand_digitize/>.
+2. 2.2.0 preparation:
    - bump `metadata.txt`, `pyproject.toml`, metadata tests;
    - move `[Unreleased]` to `[2.2.0] - 2026-11-29`;
    - create `docs/releases/notes/v2.2.0.md`.
 3. Run `make pre-release`, `make zip`, `make security-scan`, `make qt6-check`.
 4. Tag `v2.2.0`; publish GitHub Release with `--notes-file`; upload ZIP to portal.
+5. Wait for portal validation and record the result.
 5. Native translation review; keep the initial-catalogs disclaimer.
 6. Publish MkDocs to GitHub Pages.
 7. Optional: adopt `docs validate --check-types` with a baseline after a

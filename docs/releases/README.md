@@ -47,6 +47,7 @@ docs/releases/notes/vX.Y.Z.md
 - [`notes/v2.0.1.md`](notes/v2.0.1.md)
 - [`notes/v2.0.2.md`](notes/v2.0.2.md)
 - [`notes/v2.1.0.md`](notes/v2.1.0.md)
+- [`notes/v2.2.0.md`](notes/v2.2.0.md)
 
-`v2.1.0.md` is created only when the 2.1.0 release gate opens (2.0.2 public in
-the QGIS portal).
+`v2.2.0.md` is the current release note. v2.1.0 is public in the QGIS portal;
+2.2.0 was prepared after that approval.

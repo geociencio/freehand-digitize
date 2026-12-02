@@ -2,18 +2,25 @@
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-02
+
 ### Added
 
 - Clip feature: intersect the target with a selected or mouse-picked cutter.
-- Theme-aware icon set for all actions, with light/dark SVGs and native fallback.
-- User guide action table with the real SVG icons.
-- Bilingual MkDocs Material developer documentation (32 pages per language).
-- Google-style `Args`/`Returns` docstrings validated by qgis-analyzer 1.20.
-- `ai-context-core` 5.1.1 local-only context compilation (no CI gate).
 - Split a selected line/polygon with a stroke; attributes preserved, one undo.
 - Live length/area overlay while drawing.
 - Offline Help action opening the bundled `help/index-en.html`, with a GitHub
   fallback and toolbar/Help/Vector menu entries.
+- Theme-aware icon set for all actions, with light/dark SVGs and native fallback.
+- User guide action table with the real SVG icons.
+- Bilingual MkDocs Material developer documentation (32 pages per language).
+- Google-style `Args`/`Returns` docstrings validated by qgis-analyzer 1.21.
+- `ai-context-core` 5.1.1 local-only context compilation (no CI gate).
+
+### Changed
+
+- Action tooltips now start with the action name (`Add — …`).
+- Documentation now includes a source-code reading view in HTML and Obsidian.
 
 ## [2.1.0] - 2026-11-29
 
@@ -134,7 +141,8 @@ QGIS 3.28–4.x (Qt5/Qt6).
 - `supportsQt6` in `metadata.txt` (deprecated with qgis-manage 0.17; QGIS 4
   Ready is marked with `qgisMaximumVersion >= 4.0`).
 
-[Unreleased]: https://github.com/geociencio/freehand-digitize/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/geociencio/freehand-digitize/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/geociencio/freehand-digitize/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/geociencio/freehand-digitize/compare/v2.0.2...v2.1.0
 [2.0.2]: https://github.com/geociencio/freehand-digitize/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/geociencio/freehand-digitize/compare/v2.0.0...v2.0.1

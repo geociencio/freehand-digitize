@@ -5,8 +5,8 @@
 
 ## Current state (2026-11-29)
 
-- **2.1.0**: GitHub Release/tag published; portal submission awaiting approval.
-- **2.2.0**: implemented, unreleased. Version remains 2.1.0.
+- **2.1.0**: approved and public in the QGIS plugin repository.
+- **2.2.0**: release prepared; version bumped to 2.2.0.
   - Clip (`target ∩ cutter`), Split, live length/area.
   - Offline Help (`help/index-en.html`), prefixed tooltips, theme-aware icons,
     guide icon table.
@@ -43,7 +43,7 @@
 
 ## Pending
 
-1. 2.1.0 portal approval; only then release 2.2.0.
+1. Publish 2.2.0 ZIP and wait for portal validation.
 2. Native review of `pt_BR`, `fr`, `de`, `it`, `id`.
 3. Publish MkDocs to GitHub Pages.
 4. Start 2.3.0 (remaining roadmap).

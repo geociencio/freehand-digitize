@@ -4,7 +4,7 @@ qgisMinimumVersion=3.28
 qgisMaximumVersion=4.99
 description=Freehand digitizing and reshaping of lines and polygons on the active layer.
 general_description=Supported languages: English, Spanish, Portuguese (Brazil), French, German, Italian, Indonesian
-version=2.1.0
+version=2.2.0
 author=Juan M. Bernales
 email=juanbernales@gmail.com
 about=Freehand Digitize lets you draw lines and polygons freehand by dragging over the map. It restores the features of the classic freehandEditing plugin: adjustable and persistent simplification tolerance, Ctrl snapping of the first and last vertex, pencil cursor, attribute form, provider default values, undo commands, freehand reshape of existing geometries, sampling in pixels or layer units, feature difference and a prompt for invalid geometries. Strokes are stored in the layer CRS (on-the-fly reprojection safe) and the plugin supports QGIS 3.28–4.x on Qt5/Qt6. It has no external Python dependencies and is released under GPL-2.0. The UI is available in English (source language), Spanish, Portuguese (Brazil), French, German, Italian and Indonesian. The Portuguese, French, German, Italian and Indonesian catalogs are initial community drafts; native review is pending and feedback is welcome. Derived from the original freehandEditing plugin by Pavol Kapusta.
@@ -13,6 +13,11 @@ tracker=https://github.com/geociencio/freehand-digitize/issues
 repository=https://github.com/geociencio/freehand-digitize
 hasProcessingProvider=False
 changelog=
+    2.2.0 (2026-12-02)
+    * Added Clip, Split, live length/area and offline Help.
+    * Added action-prefixed tooltips, theme-aware light/dark icons and the user-guide icon table.
+    * Added bilingual MkDocs developer documentation and Google-style docstrings.
+    * Kept QGIS 3.28-4.x / Qt5-Qt6 compatibility with 183 tests.
     2.1.0 (2026-11-29)
     * English is now the source UI language; Spanish, Portuguese (Brazil), French, German, Italian and Indonesian catalogs are included.
     * Fixed terminal Ctrl snapping, edit-buffer FID selection, non-overlapping differences and difference labels.

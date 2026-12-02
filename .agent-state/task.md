@@ -122,3 +122,11 @@
 - [x] qgis-plugin-analyzer 1.21.1; default docs gate clean.
 - [x] `--check-types` deferred (15 errors / 191 warnings).
 - [x] Removed temporary package from Git; temp patterns ignored.
+
+## Release 2.2.0 (2026-12-02)
+
+- [x] 2.1.0 approved in the QGIS portal.
+- [x] Version bumped in metadata/pyproject/tests.
+- [x] CHANGELOG and v2.2.0 release note prepared.
+- [x] 183 tests; pre-release, security, Qt6 and ZIP gates green.
+- [ ] GitHub tag/release and portal upload.
