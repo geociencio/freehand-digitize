@@ -113,7 +113,7 @@
 - [x] MkDocs Material docs: 32 pages/locale + API; strict build.
 - [x] Google-style docstrings; qgis-analyzer 1.20 docs validate clean.
 - [x] ai-context-core 5.1.1 local-only; generated artifacts ignored.
-- [ ] 2.1.0 portal approval, then 2.2.0 release.
+- [x] 2.1.0 portal approval, then 2.2.0 release.
 - [ ] Native translation review and GitHub Pages publication.
 
 ## Tooling session (2026-11-30)

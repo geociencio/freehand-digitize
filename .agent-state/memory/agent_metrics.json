@@ -132,8 +132,8 @@
         "human_escalations": 1
     },
     "last_session": {
-        "date": "2026-11-30",
-        "topic": "tooling_updates",
+        "date": "2026-12-02",
+        "topic": "release_2_2_0",
         "tests_ok": 183,
         "quality_score": 56.2,
         "task_completion_rate": null,
@@ -143,6 +143,17 @@
         "status": "SUCCESS"
     },
     "history": [
+        {
+            "date": "2026-11-30",
+            "tests_ok": 183,
+            "quality_score": 56.2,
+            "task_completion_rate": null,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [],
+            "status": "SUCCESS",
+            "session": "tooling_updates"
+        },
         {
             "date": "2026-11-30",
             "tests_ok": 183,

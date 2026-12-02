@@ -690,3 +690,10 @@ la guía de modernización con `uv`.
 - Gate de docstrings: 184 items, 0 findings; analyzer 7 LOW, 0 errores.
 - `make pre-release` y `.agent/tests` (37) verdes.
 - 2.1.0 portal pendiente; 2.2.0 sin release.
+
+## [2026-12-02] - Release 2.2.0 y cierre (06:00)
+
+- 2.1.0 aprobado en el portal; 2.2.0 preparado y publicado en GitHub.
+- 183 tests; pre-release, seguridad, Qt6, ZIP y portal-check verdes.
+- ZIP solo con `.qm`; SHA256 `730e1240...`; portal pendiente.
+- Lecciones: auditar `.ts` en el ZIP y separar GitHub de portal.

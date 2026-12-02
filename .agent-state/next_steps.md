@@ -1,7 +1,7 @@
 # Next Steps — 2.2.0 release
 
-**Updated:** 2026-11-29
-**Session:** tooling_updates
+**Updated:** 2026-12-02
+**Session:** release_2_2_0
 
 ## ✅ Current state
 
@@ -14,7 +14,9 @@
   0 docstring findings; 7 LOW (4 GOD_OBJECT, 3 MAGIC_NUMBER).
 - **Types**: `--check-types` is opt-in and deferred (15 errors / 191 warnings).
 - **AI context**: local-only; generated artifacts ignored; no CI gate.
-- **Current version**: `metadata.txt`/`pyproject.toml` still 2.1.0.
+- **Current version**: `metadata.txt`/`pyproject.toml` 2.2.0.
+- **Release artifact**: `dist/freehand_digitize.2.2.0.zip`; SHA256
+  `730e1240eb2701aa309f9168393bd0a3ea685246f85d8d020fe868d267880173`.
 
 ## 🚧 Remaining
 
@@ -23,18 +25,12 @@
 ## 📌 Next actions
 
 1. Upload the 2.2.0 ZIP to <https://plugins.qgis.org/plugins/freehand_digitize/>.
-2. 2.2.0 preparation (done):
-   - bump `metadata.txt`, `pyproject.toml`, metadata tests;
-   - move `[Unreleased]` to `[2.2.0] - 2026-11-29`;
-   - create `docs/releases/notes/v2.2.0.md`.
-3. Run `make pre-release`, `make zip`, `make security-scan`, `make qt6-check`.
-4. Tag `v2.2.0` and GitHub Release: done.
-5. Upload the ZIP to the portal; wait for validation and record the result.
-5. Native translation review; keep the initial-catalogs disclaimer.
-6. Publish MkDocs to GitHub Pages.
-7. Optional: adopt `docs validate --check-types` with a baseline after a
+2. Wait for portal validation; if `Blocked`, fix and use 2.2.1.
+3. Native translation review; keep the initial-catalogs disclaimer.
+4. Publish MkDocs to GitHub Pages.
+5. Optional: adopt `docs validate --check-types` with a baseline after a
    dedicated docstring-type pass.
-8. Start 2.3.0: Backspace, vertex counter, smoothing, pause/resume, shortcuts,
+6. Start 2.3.0: Backspace, vertex counter, smoothing, pause/resume, shortcuts,
    ring, part and overlap guard.
 
 ## 🧪 Resume commands
