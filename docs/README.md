@@ -7,6 +7,7 @@ Entry point for users and maintainers.
 - [README](../README.md) — quick start, features, installation.
 - [User guide](user/USER_GUIDE.md) — how to draw, reshape, sample and difference.
 - [New developer guide (HTML/CSS)](new_developer_guide/index.html) — entry point, flows and every module.
+- [Source-code walkthrough (Obsidian)](new_developer_guide/sourcecodeex/Index.md) — one note per module.
 
 ## How-to guides
 
