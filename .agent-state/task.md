@@ -129,4 +129,5 @@
 - [x] Version bumped in metadata/pyproject/tests.
 - [x] CHANGELOG and v2.2.0 release note prepared.
 - [x] 183 tests; pre-release, security, Qt6 and ZIP gates green.
-- [ ] GitHub tag/release and portal upload.
+- [x] GitHub tag/release published.
+- [ ] Portal upload and validation.

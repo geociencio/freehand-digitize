@@ -1,6 +1,6 @@
 # Plan — Release v2.2.0
 
-> **Status: PROPOSED — waiting for explicit approval.**
+> **Status: IMPLEMENTED (GitHub Release); portal upload pending.**
 > **Date:** 2026-12-02
 > **Base:** `main` after `9089272`
 > **Portal precondition:** v2.1.0 is approved and is the current *latest stable*

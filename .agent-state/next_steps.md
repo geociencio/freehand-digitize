@@ -6,7 +6,7 @@
 ## ✅ Current state
 
 - **2.1.0**: approved and public in the QGIS plugin repository.
-- **2.2.0**: prepared for release; version bumped to 2.2.0, ZIP built.
+- **2.2.0**: GitHub Release/tag published (https://github.com/geociencio/freehand-digitize/releases/tag/v2.2.0); portal upload pending.
 - **Tests**: 183 total (70 unit + 113 integration), green on QGIS 4.2/Qt6,
   QGIS 3.28/Qt5 and Docker/Qt5.
 - **Docs**: MkDocs Material, 32 pages per locale + generated API; build strict green.
@@ -22,14 +22,14 @@
 
 ## 📌 Next actions
 
-1. Verify 2.1.0 is still latest stable on <https://plugins.qgis.org/plugins/freehand_digitize/>.
-2. 2.2.0 preparation:
+1. Upload the 2.2.0 ZIP to <https://plugins.qgis.org/plugins/freehand_digitize/>.
+2. 2.2.0 preparation (done):
    - bump `metadata.txt`, `pyproject.toml`, metadata tests;
    - move `[Unreleased]` to `[2.2.0] - 2026-11-29`;
    - create `docs/releases/notes/v2.2.0.md`.
 3. Run `make pre-release`, `make zip`, `make security-scan`, `make qt6-check`.
-4. Tag `v2.2.0`; publish GitHub Release with `--notes-file`; upload ZIP to portal.
-5. Wait for portal validation and record the result.
+4. Tag `v2.2.0` and GitHub Release: done.
+5. Upload the ZIP to the portal; wait for validation and record the result.
 5. Native translation review; keep the initial-catalogs disclaimer.
 6. Publish MkDocs to GitHub Pages.
 7. Optional: adopt `docs validate --check-types` with a baseline after a
