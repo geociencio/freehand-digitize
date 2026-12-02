@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>core/settings.py — Freehand Digitize source notes</title>
+<meta name="description" content="Source walkthrough for core/settings.py in Freehand Digitize.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="site">
+<aside class="sidebar">
+<a class="brand" href="../index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>
+<a class="back" href="index.html">Source index</a>
+<nav aria-label="Module notes">
+<p class="nav-label">Plugin</p>
+<a href="root.html">__init__.py</a>
+<a href="freehand_plugin.html">freehand_plugin.py</a>
+<p class="nav-label">Core</p>
+<a href="core_package.html">core/__init__.py</a>
+<a href="core_constants.html">core/constants.py</a>
+<a href="core_geometry_rules.html">core/geometry_rules.py</a>
+<a href="core_measure.html">core/measure.py</a>
+<a class="current" href="core_settings.html">core/settings.py</a>
+<a href="core_stroke.html">core/stroke.py</a>
+<p class="nav-label">GUI</p>
+<a href="gui_package.html">gui/__init__.py</a>
+<a href="gui_freehand_tool.html">gui/freehand_tool.py</a>
+<a href="gui_feature_creator.html">gui/feature_creator.py</a>
+<a href="gui_geometry_factory.html">gui/geometry_factory.py</a>
+<a href="gui_reshape_creator.html">gui/reshape_creator.py</a>
+<a href="gui_difference_creator.html">gui/difference_creator.py</a>
+<a href="gui_clip_creator.html">gui/clip_creator.py</a>
+<a href="gui_split_creator.html">gui/split_creator.py</a>
+<a href="gui_difference_pick_tool.html">gui/difference_pick_tool.py</a>
+<a href="gui_difference_dialog.html">gui/difference_dialog.py</a>
+<a href="gui_sampling_dialog.html">gui/sampling_dialog.py</a>
+<a href="gui_texts.html">gui/texts.py</a>
+<a href="gui_i18n.html">gui/i18n.py</a>
+<a href="gui_icons.html">gui/icons.py</a>
+<a href="gui_help.html">gui/help.py</a>
+<a href="gui_measure_overlay.html">gui/measure_overlay.py</a>
+<a href="gui_layer_utils.html">gui/layer_utils.py</a>
+<a href="gui_qt_compat.html">gui/qt_compat.py</a>
+<a href="gui_cursor.html">gui/cursor.py</a>
+</nav>
+<div class="sidebar-foot"><a href="../index.html">Developer guide</a><a href="index.html">All modules</a></div>
+</aside>
+<main class="main" id="content">
+<header class="page-head">
+<div class="crumbs"><a href="index.html">Source notes</a><span>/</span><span>core/settings.py</span></div>
+<p class="eyebrow">Core (QGIS-agnostic)</p>
+<h1>core/settings.py</h1>
+<p class="lede"><code>ToleranceStore</code>, <code>SamplingStore</code> and <code>SettingsBackend</code> isolate QgsSettings keys, defaults and legacy migration.</p>
+<div class="badges"><span class="badge">Core (QGIS-agnostic)</span><span class="badge">v2.2.0</span><span class="badge">source d1b7b89b27</span></div>
+</header><div class="page-grid"><article class="content"><blockquote class="callout abstract"><p class="callout-title">One-line summary</p><code>ToleranceStore</code>, <code>SamplingStore</code> and <code>SettingsBackend</code> isolate QgsSettings keys, defaults and legacy migration.</blockquote>
+<p><strong>Path</strong>: <code>core/settings.py</code> (276 lines)
+<strong>Layer</strong>: Core (QGIS-agnostic)
+<strong>Public surface</strong>: 3 classes / 1 public function</p>
+<hr />
+<h2 id="why-does-this-file-exist">🎯 Why does this file exist?</h2>
+<p>QGIS settings access is adapter code; stores give the GUI a small, testable API.</p>
+<hr />
+<h2 id="relationship-diagram">🧬 Relationship diagram</h2>
+<div class="relation-map"><div class="rel-node"><small>THIS MODULE</small><strong>core/settings.py</strong></div><div class="rel-arrow" aria-hidden="true">→</div><div class="rel-targets"><a class="rel-card" href="core_geometry_rules.html"><small>core_geometry_rules</small><span>core_geometry_rules</span></a></div></div><details class="raw-mermaid"><summary>Mermaid source</summary><pre><code>graph TD
+    THIS[&quot;core/settings.py&quot;]
+    THIS --&gt; N0[&quot;core_geometry_rules&quot;]
+</code></pre></details>
+<blockquote class="callout tip"><p class="callout-title">How to read</p>Solid arrows show the main collaborators. See the related notes for the full neighbourhood.</blockquote>
+<hr />
+<h2 id="imports-architectural-reading">📦 Imports — architectural reading</h2>
+<pre><code class="language-python">from __future__ import annotations
+from typing import Any, Protocol, runtime_checkable
+from .constants import DEFAULT_SAMPLE_LAYER, DEFAULT_SAMPLE_PX, DEFAULT_SAMPLING_UNIT, DEFAULT_TOLERANCE, DISABLE_FORM_KEY, GEOGRAPHIC_SAMPLE_LAYER, LEGACY_TOLERANCE_KEY, SAMPLE_LAYER_MAX, SAMPLE_LAYER_MIN, SAMPLE_PX_MAX, SAMPLE_PX_MIN, SAMPLE_UNIT_LAYER, SAMPLE_UNIT_PX, SAMPLING_LAYER_KEY, SAMPLING_PX_KEY, SAMPLING_UNIT_KEY, TOLERANCE_KEY
+from .geometry_rules import clamp_tolerance
+from .stroke import SamplingOptions
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>Imports are kept at the layer boundary; <code>core/</code> must not import QGIS or Qt.</td>
+</tr>
+<tr>
+<td>②</td>
+<td>GUI modules may import <code>qgis.core</code>, <code>qgis.gui</code> and <code>qgis.PyQt</code> only.</td>
+</tr>
+<tr>
+<td>③</td>
+<td>Module functions receive collaborators; they do not construct hidden global state.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="structure-inventory">🏗️ Structure inventory</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Symbol</th>
+<th>Signature / bases</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class</code></td>
+<td><code>SettingsBackend</code></td>
+<td><code>SettingsBackend(Protocol)</code></td>
+<td>Minimal settings interface shared by <code>QgsSettings</code> and test fakes.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>SettingsBackend.contains</code></td>
+<td><code>contains(self, key: str)</code></td>
+<td>Return whether <em>key</em> exists.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>SettingsBackend.value</code></td>
+<td><code>value(self, key: str, default: Any=None, type: Any=None)</code></td>
+<td>Return the value stored at <em>key</em>.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>SettingsBackend.setValue</code></td>
+<td><code>setValue(self, key: str, value: Any)</code></td>
+<td>Store <em>value</em> at <em>key</em>.</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td><code>ToleranceStore</code></td>
+<td><code>ToleranceStore</code></td>
+<td>Read and write the simplification tolerance.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>ToleranceStore.load</code></td>
+<td><code>load(self)</code></td>
+<td>Return the stored tolerance, migrating the legacy key if needed.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>ToleranceStore.save</code></td>
+<td><code>save(self, value: Any)</code></td>
+<td>Clamp and persist <em>value</em>.</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td><code>SamplingStore</code></td>
+<td><code>SamplingStore</code></td>
+<td>Read and write the vertex-sampling options.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>SamplingStore.load</code></td>
+<td><code>load(self)</code></td>
+<td>Return the persisted sampling options with safe defaults.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>SamplingStore.save</code></td>
+<td><code>save(self, unit: str, distance: Any)</code></td>
+<td>Persist the selected unit and its distance, keeping the other one.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>SamplingStore.save_options</code></td>
+<td><code>save_options(self, options: SamplingOptions)</code></td>
+<td>Persist both distances and the selected unit.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>SamplingStore.layer_default</code></td>
+<td><code>layer_default(is_geographic: bool)</code></td>
+<td>Return the first-use layer distance for the CRS type.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>show_attribute_form</code></td>
+<td><code>show_attribute_form(backend: SettingsBackend)</code></td>
+<td>Return whether QGIS is configured to show the feature form.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="walkthrough">📖 Walkthrough</h2>
+<h3 id="settingsbackendcontains"><code>SettingsBackend.contains</code></h3>
+<pre><code class="language-python">contains(self, key: str)
+</code></pre>
+<p>Return whether <em>key</em> exists.</p>
+<h3 id="settingsbackendvalue"><code>SettingsBackend.value</code></h3>
+<pre><code class="language-python">value(self, key: str, default: Any=None, type: Any=None)
+</code></pre>
+<p>Return the value stored at <em>key</em>.</p>
+<h3 id="settingsbackendsetvalue"><code>SettingsBackend.setValue</code></h3>
+<pre><code class="language-python">setValue(self, key: str, value: Any)
+</code></pre>
+<p>Store <em>value</em> at <em>key</em>.</p>
+<h3 id="tolerancestoreload"><code>ToleranceStore.load</code></h3>
+<pre><code class="language-python">load(self)
+</code></pre>
+<p>Return the stored tolerance, migrating the legacy key if needed.</p>
+<h3 id="tolerancestoresave"><code>ToleranceStore.save</code></h3>
+<pre><code class="language-python">save(self, value: Any)
+</code></pre>
+<p>Clamp and persist <em>value</em>.</p>
+<h3 id="samplingstoreload"><code>SamplingStore.load</code></h3>
+<pre><code class="language-python">load(self)
+</code></pre>
+<p>Return the persisted sampling options with safe defaults.</p>
+<h3 id="samplingstoresave"><code>SamplingStore.save</code></h3>
+<pre><code class="language-python">save(self, unit: str, distance: Any)
+</code></pre>
+<p>Persist the selected unit and its distance, keeping the other one.</p>
+<h3 id="samplingstoresave_options"><code>SamplingStore.save_options</code></h3>
+<pre><code class="language-python">save_options(self, options: SamplingOptions)
+</code></pre>
+<p>Persist both distances and the selected unit.</p>
+<h3 id="samplingstorelayer_default"><code>SamplingStore.layer_default</code></h3>
+<pre><code class="language-python">layer_default(is_geographic: bool)
+</code></pre>
+<p>Return the first-use layer distance for the CRS type.</p>
+<h3 id="show_attribute_form"><code>show_attribute_form</code></h3>
+<pre><code class="language-python">show_attribute_form(backend: SettingsBackend)
+</code></pre>
+<p>Return whether QGIS is configured to show the feature form.</p>
+<hr />
+<h2 id="data-flow">🔄 Data flow</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>load</td>
+<td>read/clamp/default</td>
+</tr>
+<tr>
+<td>use</td>
+<td>tolerance or sampling</td>
+</tr>
+<tr>
+<td>save</td>
+<td>write stable keys</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="contracts-and-edge-cases">🧠 Contracts and edge cases</h2>
+<ul>
+<li>Legacy key: <code>freehandEdit/tolerance</code>.</li>
+<li>Sampling keeps separate pixel and layer-unit distances.</li>
+</ul>
+<hr />
+<h2 id="associated-tests">🧪 Associated tests</h2>
+<ul>
+<li><code>tests/core/test_settings.py</code></li>
+</ul>
+<hr />
+<h2 id="observations">👀 Observations</h2>
+<blockquote class="callout success"><p class="callout-title">Strengths</p>- Clear responsibility inside the Core/GUI split.
+- Public behavior is covered by the referenced tests.
+- Docstrings describe parameters and return values.</p>
+<p>[!warning] Points of attention
+- Keep the module free of unrelated responsibilities; the plugin coordinator should stay thin.
+- QGIS/Qt changes belong in <code>gui/qt_compat.py</code>, not in this module.</blockquote>
+<hr />
+<h2 id="related-notes">🔗 Related notes</h2>
+<ul>
+<li><a href="index.html">Index</a> — source-code index</li>
+<li><a href="core_constants.html">core_constants</a></li>
+<li><a href="gui_sampling_dialog.html">gui_sampling_dialog</a></li>
+</ul></article><aside class="toc"><p class="toc-label">On this page</p><nav aria-label="Table of contents"><a class="toc-h2" href="#why-does-this-file-exist">🎯 Why does this file exist?</a><a class="toc-h2" href="#relationship-diagram">🧬 Relationship diagram</a><a class="toc-h2" href="#imports-architectural-reading">📦 Imports — architectural reading</a><a class="toc-h2" href="#structure-inventory">🏗️ Structure inventory</a><a class="toc-h2" href="#walkthrough">📖 Walkthrough</a><a class="toc-h3" href="#settingsbackendcontains">SettingsBackend.contains</a><a class="toc-h3" href="#settingsbackendvalue">SettingsBackend.value</a><a class="toc-h3" href="#settingsbackendsetvalue">SettingsBackend.setValue</a><a class="toc-h3" href="#tolerancestoreload">ToleranceStore.load</a><a class="toc-h3" href="#tolerancestoresave">ToleranceStore.save</a><a class="toc-h3" href="#samplingstoreload">SamplingStore.load</a><a class="toc-h3" href="#samplingstoresave">SamplingStore.save</a><a class="toc-h3" href="#samplingstoresave_options">SamplingStore.save_options</a><a class="toc-h3" href="#samplingstorelayer_default">SamplingStore.layer_default</a><a class="toc-h3" href="#show_attribute_form">show_attribute_form</a><a class="toc-h2" href="#data-flow">🔄 Data flow</a><a class="toc-h2" href="#contracts-and-edge-cases">🧠 Contracts and edge cases</a><a class="toc-h2" href="#associated-tests">🧪 Associated tests</a><a class="toc-h2" href="#observations">👀 Observations</a><a class="toc-h2" href="#related-notes">🔗 Related notes</a></nav></aside></div><nav class="prevnext" aria-label="Module navigation"><a href="core_measure.html"><small>Previous</small><span>← core/measure.py</span></a><a class="next" href="core_stroke.html"><small>Next</small><span>core/stroke.py →</span></a></nav>
+<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 (unreleased) · Generated from the Markdown notes on 2026-12-01.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
+</main>
+</div>
+</body>
+</html>

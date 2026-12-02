@@ -64,6 +64,9 @@ documented_version: 2.2.0
 | UI strings and icons | [[gui_texts]] → [[gui_i18n]] → [[gui_icons]] |
 | Safety and compatibility | [[gui_layer_utils]] → [[gui_qt_compat]] → [[freehand_plugin]] |
 
+> [!tip] HTML reading view
+> Open [index.html](index.html) for the offline, styled version of these notes.
+
 ## Conventions
 
 - `Core` notes are QGIS/Qt-free.

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gui/i18n.py — Freehand Digitize source notes</title>
+<meta name="description" content="Source walkthrough for gui/i18n.py in Freehand Digitize.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="site">
+<aside class="sidebar">
+<a class="brand" href="../index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>
+<a class="back" href="index.html">Source index</a>
+<nav aria-label="Module notes">
+<p class="nav-label">Plugin</p>
+<a href="root.html">__init__.py</a>
+<a href="freehand_plugin.html">freehand_plugin.py</a>
+<p class="nav-label">Core</p>
+<a href="core_package.html">core/__init__.py</a>
+<a href="core_constants.html">core/constants.py</a>
+<a href="core_geometry_rules.html">core/geometry_rules.py</a>
+<a href="core_measure.html">core/measure.py</a>
+<a href="core_settings.html">core/settings.py</a>
+<a href="core_stroke.html">core/stroke.py</a>
+<p class="nav-label">GUI</p>
+<a href="gui_package.html">gui/__init__.py</a>
+<a href="gui_freehand_tool.html">gui/freehand_tool.py</a>
+<a href="gui_feature_creator.html">gui/feature_creator.py</a>
+<a href="gui_geometry_factory.html">gui/geometry_factory.py</a>
+<a href="gui_reshape_creator.html">gui/reshape_creator.py</a>
+<a href="gui_difference_creator.html">gui/difference_creator.py</a>
+<a href="gui_clip_creator.html">gui/clip_creator.py</a>
+<a href="gui_split_creator.html">gui/split_creator.py</a>
+<a href="gui_difference_pick_tool.html">gui/difference_pick_tool.py</a>
+<a href="gui_difference_dialog.html">gui/difference_dialog.py</a>
+<a href="gui_sampling_dialog.html">gui/sampling_dialog.py</a>
+<a href="gui_texts.html">gui/texts.py</a>
+<a class="current" href="gui_i18n.html">gui/i18n.py</a>
+<a href="gui_icons.html">gui/icons.py</a>
+<a href="gui_help.html">gui/help.py</a>
+<a href="gui_measure_overlay.html">gui/measure_overlay.py</a>
+<a href="gui_layer_utils.html">gui/layer_utils.py</a>
+<a href="gui_qt_compat.html">gui/qt_compat.py</a>
+<a href="gui_cursor.html">gui/cursor.py</a>
+</nav>
+<div class="sidebar-foot"><a href="../index.html">Developer guide</a><a href="index.html">All modules</a></div>
+</aside>
+<main class="main" id="content">
+<header class="page-head">
+<div class="crumbs"><a href="index.html">Source notes</a><span>/</span><span>gui/i18n.py</span></div>
+<p class="eyebrow">GUI (QGIS/Qt boundary)</p>
+<h1>gui/i18n.py</h1>
+<p class="lede">Finds and installs the best <code>.qm</code> for the current locale, with full-locale then language fallback.</p>
+<div class="badges"><span class="badge">GUI (QGIS/Qt boundary)</span><span class="badge">v2.2.0</span><span class="badge">source 99f07dc9db</span></div>
+</header><div class="page-grid"><article class="content"><blockquote class="callout abstract"><p class="callout-title">One-line summary</p>Finds and installs the best <code>.qm</code> for the current locale, with full-locale then language fallback.</blockquote>
+<p><strong>Path</strong>: <code>gui/i18n.py</code> (90 lines)
+<strong>Layer</strong>: GUI (QGIS/Qt boundary)
+<strong>Public surface</strong>: 0 classes / 3 public functions</p>
+<hr />
+<h2 id="why-does-this-file-exist">🎯 Why does this file exist?</h2>
+<p>QGIS stores locales like <code>pt_BR</code>; a naive two-letter slice loses regional catalogs.</p>
+<hr />
+<h2 id="relationship-diagram">🧬 Relationship diagram</h2>
+<div class="relation-map"><div class="rel-node"><small>THIS MODULE</small><strong>gui/i18n.py</strong></div><div class="rel-arrow" aria-hidden="true">→</div><div class="rel-targets"><a class="rel-card" href="gui_texts.html"><small>gui_texts</small><span>gui_texts</span></a></div></div><details class="raw-mermaid"><summary>Mermaid source</summary><pre><code>graph TD
+    THIS[&quot;gui/i18n.py&quot;]
+    THIS --&gt; N0[&quot;gui_texts&quot;]
+</code></pre></details>
+<blockquote class="callout tip"><p class="callout-title">How to read</p>Solid arrows show the main collaborators. See the related notes for the full neighbourhood.</blockquote>
+<hr />
+<h2 id="imports-architectural-reading">📦 Imports — architectural reading</h2>
+<pre><code class="language-python">from __future__ import annotations
+from pathlib import Path
+from typing import Any
+from qgis.PyQt.QtCore import QCoreApplication, QLocale, QTranslator
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>Imports are kept at the layer boundary; <code>core/</code> must not import QGIS or Qt.</td>
+</tr>
+<tr>
+<td>②</td>
+<td>GUI modules may import <code>qgis.core</code>, <code>qgis.gui</code> and <code>qgis.PyQt</code> only.</td>
+</tr>
+<tr>
+<td>③</td>
+<td>Module functions receive collaborators; they do not construct hidden global state.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="structure-inventory">🏗️ Structure inventory</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Symbol</th>
+<th>Signature / bases</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>function</code></td>
+<td><code>locale_candidates</code></td>
+<td><code>locale_candidates(locale: str)</code></td>
+<td>Return the catalog codes to try for <em>locale</em>, most specific first.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>install_translations</code></td>
+<td><code>install_translations(settings: Any=None, plugin_dir: Path | None=None)</code></td>
+<td>Install the catalog matching the QGIS user locale.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>remove_translations</code></td>
+<td><code>remove_translations(translator: QTranslator | None)</code></td>
+<td>Remove <em>translator</em> from the application, if it is installed.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="walkthrough">📖 Walkthrough</h2>
+<h3 id="locale_candidates"><code>locale_candidates</code></h3>
+<pre><code class="language-python">locale_candidates(locale: str)
+</code></pre>
+<p>Return the catalog codes to try for <em>locale</em>, most specific first.</p>
+<h3 id="install_translations"><code>install_translations</code></h3>
+<pre><code class="language-python">install_translations(settings: Any=None, plugin_dir: Path | None=None)
+</code></pre>
+<p>Install the catalog matching the QGIS user locale.</p>
+<h3 id="remove_translations"><code>remove_translations</code></h3>
+<pre><code class="language-python">remove_translations(translator: QTranslator | None)
+</code></pre>
+<p>Remove <em>translator</em> from the application, if it is installed.</p>
+<hr />
+<h2 id="data-flow">🔄 Data flow</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>locale</td>
+<td>candidate list</td>
+</tr>
+<tr>
+<td>catalog</td>
+<td>load .qm</td>
+</tr>
+<tr>
+<td>install</td>
+<td>QTranslator</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="contracts-and-edge-cases">🧠 Contracts and edge cases</h2>
+<ul>
+<li>Try full locale first, then language.</li>
+<li>Remove the translator on unload.</li>
+</ul>
+<hr />
+<h2 id="associated-tests">🧪 Associated tests</h2>
+<ul>
+<li><code>tests/integration/test_i18n.py</code></li>
+</ul>
+<hr />
+<h2 id="observations">👀 Observations</h2>
+<blockquote class="callout success"><p class="callout-title">Strengths</p>- Clear responsibility inside the Core/GUI split.
+- Public behavior is covered by the referenced tests.
+- Docstrings describe parameters and return values.</p>
+<p>[!warning] Points of attention
+- Keep the module free of unrelated responsibilities; the plugin coordinator should stay thin.
+- QGIS/Qt changes belong in <code>gui/qt_compat.py</code>, not in this module.</blockquote>
+<hr />
+<h2 id="related-notes">🔗 Related notes</h2>
+<ul>
+<li><a href="index.html">Index</a> — source-code index</li>
+<li><a href="gui_texts.html">gui_texts</a></li>
+</ul></article><aside class="toc"><p class="toc-label">On this page</p><nav aria-label="Table of contents"><a class="toc-h2" href="#why-does-this-file-exist">🎯 Why does this file exist?</a><a class="toc-h2" href="#relationship-diagram">🧬 Relationship diagram</a><a class="toc-h2" href="#imports-architectural-reading">📦 Imports — architectural reading</a><a class="toc-h2" href="#structure-inventory">🏗️ Structure inventory</a><a class="toc-h2" href="#walkthrough">📖 Walkthrough</a><a class="toc-h3" href="#locale_candidates">locale_candidates</a><a class="toc-h3" href="#install_translations">install_translations</a><a class="toc-h3" href="#remove_translations">remove_translations</a><a class="toc-h2" href="#data-flow">🔄 Data flow</a><a class="toc-h2" href="#contracts-and-edge-cases">🧠 Contracts and edge cases</a><a class="toc-h2" href="#associated-tests">🧪 Associated tests</a><a class="toc-h2" href="#observations">👀 Observations</a><a class="toc-h2" href="#related-notes">🔗 Related notes</a></nav></aside></div><nav class="prevnext" aria-label="Module navigation"><a href="gui_texts.html"><small>Previous</small><span>← gui/texts.py</span></a><a class="next" href="gui_icons.html"><small>Next</small><span>gui/icons.py →</span></a></nav>
+<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 (unreleased) · Generated from the Markdown notes on 2026-12-01.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
+</main>
+</div>
+</body>
+</html>

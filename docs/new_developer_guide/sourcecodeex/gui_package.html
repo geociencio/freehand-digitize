@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gui/__init__.py — Freehand Digitize source notes</title>
+<meta name="description" content="Source walkthrough for gui/__init__.py in Freehand Digitize.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="site">
+<aside class="sidebar">
+<a class="brand" href="../index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>
+<a class="back" href="index.html">Source index</a>
+<nav aria-label="Module notes">
+<p class="nav-label">Plugin</p>
+<a href="root.html">__init__.py</a>
+<a href="freehand_plugin.html">freehand_plugin.py</a>
+<p class="nav-label">Core</p>
+<a href="core_package.html">core/__init__.py</a>
+<a href="core_constants.html">core/constants.py</a>
+<a href="core_geometry_rules.html">core/geometry_rules.py</a>
+<a href="core_measure.html">core/measure.py</a>
+<a href="core_settings.html">core/settings.py</a>
+<a href="core_stroke.html">core/stroke.py</a>
+<p class="nav-label">GUI</p>
+<a class="current" href="gui_package.html">gui/__init__.py</a>
+<a href="gui_freehand_tool.html">gui/freehand_tool.py</a>
+<a href="gui_feature_creator.html">gui/feature_creator.py</a>
+<a href="gui_geometry_factory.html">gui/geometry_factory.py</a>
+<a href="gui_reshape_creator.html">gui/reshape_creator.py</a>
+<a href="gui_difference_creator.html">gui/difference_creator.py</a>
+<a href="gui_clip_creator.html">gui/clip_creator.py</a>
+<a href="gui_split_creator.html">gui/split_creator.py</a>
+<a href="gui_difference_pick_tool.html">gui/difference_pick_tool.py</a>
+<a href="gui_difference_dialog.html">gui/difference_dialog.py</a>
+<a href="gui_sampling_dialog.html">gui/sampling_dialog.py</a>
+<a href="gui_texts.html">gui/texts.py</a>
+<a href="gui_i18n.html">gui/i18n.py</a>
+<a href="gui_icons.html">gui/icons.py</a>
+<a href="gui_help.html">gui/help.py</a>
+<a href="gui_measure_overlay.html">gui/measure_overlay.py</a>
+<a href="gui_layer_utils.html">gui/layer_utils.py</a>
+<a href="gui_qt_compat.html">gui/qt_compat.py</a>
+<a href="gui_cursor.html">gui/cursor.py</a>
+</nav>
+<div class="sidebar-foot"><a href="../index.html">Developer guide</a><a href="index.html">All modules</a></div>
+</aside>
+<main class="main" id="content">
+<header class="page-head">
+<div class="crumbs"><a href="index.html">Source notes</a><span>/</span><span>gui/__init__.py</span></div>
+<p class="eyebrow">GUI (QGIS/Qt boundary)</p>
+<h1>gui/__init__.py</h1>
+<p class="lede">Marks the PyQGIS/Qt layer; it deliberately has no re-exports.</p>
+<div class="badges"><span class="badge">GUI (QGIS/Qt boundary)</span><span class="badge">v2.2.0</span><span class="badge">source 17a2f680d7</span></div>
+</header><div class="page-grid"><article class="content"><blockquote class="callout abstract"><p class="callout-title">One-line summary</p>Marks the PyQGIS/Qt layer; it deliberately has no re-exports.</blockquote>
+<p><strong>Path</strong>: <code>gui/__init__.py</code> (3 lines)
+<strong>Layer</strong>: GUI (QGIS/Qt boundary)
+<strong>Public surface</strong>: 0 classes / 0 public functions</p>
+<hr />
+<h2 id="why-does-this-file-exist">🎯 Why does this file exist?</h2>
+<p>It separates the QGIS/Qt package from <code>core/</code>. Importing <code>gui</code> signals that the
+caller is entering the boundary where <code>qgis.core</code>, <code>qgis.gui</code> and <code>qgis.PyQt</code>
+are allowed; <code>core/</code> must never import it.</p>
+<hr />
+<h2 id="relationship-diagram">🧬 Relationship diagram</h2>
+<div class="relation-map"><div class="rel-node"><small>THIS MODULE</small><strong>gui/__init__.py</strong></div><div class="rel-arrow" aria-hidden="true">→</div><div class="rel-targets"><a class="rel-card" href="gui_freehand_tool.html"><small>gui_freehand_tool</small><span>gui_freehand_tool</span></a><a class="rel-card" href="gui_feature_creator.html"><small>gui_feature_creator</small><span>gui_feature_creator</span></a><a class="rel-card" href="gui_qt_compat.html"><small>gui_qt_compat</small><span>gui_qt_compat</span></a></div></div><details class="raw-mermaid"><summary>Mermaid source</summary><pre><code>graph TD
+    THIS[&quot;gui/__init__.py&quot;]
+    THIS --&gt; N0[&quot;gui_freehand_tool&quot;]
+    THIS --&gt; N1[&quot;gui_feature_creator&quot;]
+    THIS --&gt; N2[&quot;gui_qt_compat&quot;]
+</code></pre></details>
+<blockquote class="callout tip"><p class="callout-title">How to read</p>The package is a boundary marker; concrete collaborators live in the modules.</blockquote>
+<hr />
+<h2 id="imports-architectural-reading">📦 Imports — architectural reading</h2>
+<pre><code class="language-python"># (no imports)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>No QGIS imports at package import time.</td>
+</tr>
+<tr>
+<td>②</td>
+<td>No side effects or hidden singletons.</td>
+</tr>
+<tr>
+<td>③</td>
+<td>Concrete GUI modules import their own dependencies explicitly.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="structure-inventory">🏗️ Structure inventory</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Symbol</th>
+<th>Signature / bases</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Package marker; no public symbols.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="walkthrough">📖 Walkthrough</h2>
+<p>The module is declarative. Its job is to make the layer boundary obvious in
+imports and in the test layout (<code>tests/integration</code> requires QGIS; <code>tests/core</code>
+does not).</p>
+<hr />
+<h2 id="data-flow">🔄 Data flow</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Import</td>
+<td>caller enters the QGIS/Qt layer</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>concrete <code>gui/*</code> modules do the work</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="contracts-and-edge-cases">🧠 Contracts and edge cases</h2>
+<ul>
+<li>Never put QGIS/Qt imports in <code>core/</code>.</li>
+<li>Keep package <code>__init__</code> files free of side effects.</li>
+<li>Import concrete GUI modules explicitly so dependencies stay visible.</li>
+</ul>
+<hr />
+<h2 id="associated-tests">🧪 Associated tests</h2>
+<ul>
+<li><code>tests/integration/</code> — all QGIS-dependent behavior</li>
+<li><code>tests/core/</code> — the mock-free counterpart</li>
+</ul>
+<hr />
+<h2 id="observations">👀 Observations</h2>
+<blockquote class="callout success"><p class="callout-title">Strengths</p>- Makes the architectural boundary visible by path.
+- No import-time QGIS work.</p>
+<p>[!warning] Points of attention
+- Do not add convenience re-exports that hide heavy Qt imports.</blockquote>
+<hr />
+<h2 id="related-notes">🔗 Related notes</h2>
+<ul>
+<li><a href="index.html">Index</a> — source-code index</li>
+<li><a href="core_package.html">core_package</a></li>
+<li><a href="gui_freehand_tool.html">gui_freehand_tool</a></li>
+<li><a href="gui_feature_creator.html">gui_feature_creator</a></li>
+<li><a href="gui_qt_compat.html">gui_qt_compat</a></li>
+</ul></article><aside class="toc"><p class="toc-label">On this page</p><nav aria-label="Table of contents"><a class="toc-h2" href="#why-does-this-file-exist">🎯 Why does this file exist?</a><a class="toc-h2" href="#relationship-diagram">🧬 Relationship diagram</a><a class="toc-h2" href="#imports-architectural-reading">📦 Imports — architectural reading</a><a class="toc-h2" href="#structure-inventory">🏗️ Structure inventory</a><a class="toc-h2" href="#walkthrough">📖 Walkthrough</a><a class="toc-h2" href="#data-flow">🔄 Data flow</a><a class="toc-h2" href="#contracts-and-edge-cases">🧠 Contracts and edge cases</a><a class="toc-h2" href="#associated-tests">🧪 Associated tests</a><a class="toc-h2" href="#observations">👀 Observations</a><a class="toc-h2" href="#related-notes">🔗 Related notes</a></nav></aside></div><nav class="prevnext" aria-label="Module navigation"><a href="core_stroke.html"><small>Previous</small><span>← core/stroke.py</span></a><a class="next" href="gui_freehand_tool.html"><small>Next</small><span>gui/freehand_tool.py →</span></a></nav>
+<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 (unreleased) · Generated from the Markdown notes on 2026-12-01.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
+</main>
+</div>
+</body>
+</html>

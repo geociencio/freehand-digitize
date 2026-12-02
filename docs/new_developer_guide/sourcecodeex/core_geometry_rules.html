@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>core/geometry_rules.py — Freehand Digitize source notes</title>
+<meta name="description" content="Source walkthrough for core/geometry_rules.py in Freehand Digitize.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="site">
+<aside class="sidebar">
+<a class="brand" href="../index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>
+<a class="back" href="index.html">Source index</a>
+<nav aria-label="Module notes">
+<p class="nav-label">Plugin</p>
+<a href="root.html">__init__.py</a>
+<a href="freehand_plugin.html">freehand_plugin.py</a>
+<p class="nav-label">Core</p>
+<a href="core_package.html">core/__init__.py</a>
+<a href="core_constants.html">core/constants.py</a>
+<a class="current" href="core_geometry_rules.html">core/geometry_rules.py</a>
+<a href="core_measure.html">core/measure.py</a>
+<a href="core_settings.html">core/settings.py</a>
+<a href="core_stroke.html">core/stroke.py</a>
+<p class="nav-label">GUI</p>
+<a href="gui_package.html">gui/__init__.py</a>
+<a href="gui_freehand_tool.html">gui/freehand_tool.py</a>
+<a href="gui_feature_creator.html">gui/feature_creator.py</a>
+<a href="gui_geometry_factory.html">gui/geometry_factory.py</a>
+<a href="gui_reshape_creator.html">gui/reshape_creator.py</a>
+<a href="gui_difference_creator.html">gui/difference_creator.py</a>
+<a href="gui_clip_creator.html">gui/clip_creator.py</a>
+<a href="gui_split_creator.html">gui/split_creator.py</a>
+<a href="gui_difference_pick_tool.html">gui/difference_pick_tool.py</a>
+<a href="gui_difference_dialog.html">gui/difference_dialog.py</a>
+<a href="gui_sampling_dialog.html">gui/sampling_dialog.py</a>
+<a href="gui_texts.html">gui/texts.py</a>
+<a href="gui_i18n.html">gui/i18n.py</a>
+<a href="gui_icons.html">gui/icons.py</a>
+<a href="gui_help.html">gui/help.py</a>
+<a href="gui_measure_overlay.html">gui/measure_overlay.py</a>
+<a href="gui_layer_utils.html">gui/layer_utils.py</a>
+<a href="gui_qt_compat.html">gui/qt_compat.py</a>
+<a href="gui_cursor.html">gui/cursor.py</a>
+</nav>
+<div class="sidebar-foot"><a href="../index.html">Developer guide</a><a href="index.html">All modules</a></div>
+</aside>
+<main class="main" id="content">
+<header class="page-head">
+<div class="crumbs"><a href="index.html">Source notes</a><span>/</span><span>core/geometry_rules.py</span></div>
+<p class="eyebrow">Core (QGIS-agnostic)</p>
+<h1>core/geometry_rules.py</h1>
+<p class="lede">Pure predicates for supported layers, geometry kind, vertex minimums, tolerance and point conversion.</p>
+<div class="badges"><span class="badge">Core (QGIS-agnostic)</span><span class="badge">v2.2.0</span><span class="badge">source 3027858c65</span></div>
+</header><div class="page-grid"><article class="content"><blockquote class="callout abstract"><p class="callout-title">One-line summary</p>Pure predicates for supported layers, geometry kind, vertex minimums, tolerance and point conversion.</blockquote>
+<p><strong>Path</strong>: <code>core/geometry_rules.py</code> (178 lines)
+<strong>Layer</strong>: Core (QGIS-agnostic)
+<strong>Public surface</strong>: 0 classes / 9 public functions</p>
+<hr />
+<h2 id="why-does-this-file-exist">🎯 Why does this file exist?</h2>
+<p>Keeps geometry policy testable without QGIS and prevents scattered magic checks in the GUI.</p>
+<hr />
+<h2 id="relationship-diagram">🧬 Relationship diagram</h2>
+<div class="relation-map"><div class="rel-node"><small>THIS MODULE</small><strong>core/geometry_rules.py</strong></div><div class="rel-arrow" aria-hidden="true">→</div><div class="rel-targets"><a class="rel-card" href="core_constants.html"><small>core_constants</small><span>core_constants</span></a><a class="rel-card" href="core_measure.html"><small>core_measure</small><span>core_measure</span></a></div></div><details class="raw-mermaid"><summary>Mermaid source</summary><pre><code>graph TD
+    THIS[&quot;core/geometry_rules.py&quot;]
+    THIS --&gt; N0[&quot;core_constants&quot;]
+    THIS --&gt; N1[&quot;core_measure&quot;]
+</code></pre></details>
+<blockquote class="callout tip"><p class="callout-title">How to read</p>Solid arrows show the main collaborators. See the related notes for the full neighbourhood.</blockquote>
+<hr />
+<h2 id="imports-architectural-reading">📦 Imports — architectural reading</h2>
+<pre><code class="language-python">from __future__ import annotations
+import math
+from collections.abc import Sequence
+from typing import Any
+from .constants import MIN_LINE_POINTS, MIN_POLYGON_POINTS, TOLERANCE_MAX, TOLERANCE_MIN
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>Imports are kept at the layer boundary; <code>core/</code> must not import QGIS or Qt.</td>
+</tr>
+<tr>
+<td>②</td>
+<td>GUI modules may import <code>qgis.core</code>, <code>qgis.gui</code> and <code>qgis.PyQt</code> only.</td>
+</tr>
+<tr>
+<td>③</td>
+<td>Module functions receive collaborators; they do not construct hidden global state.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="structure-inventory">🏗️ Structure inventory</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Symbol</th>
+<th>Signature / bases</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>function</code></td>
+<td><code>geometry_kind</code></td>
+<td><code>geometry_kind(geometry_type: Any)</code></td>
+<td>Return <code>"point"</code>, <code>"line"</code>, <code>"polygon"</code> or <code>"unknown"</code>.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>is_supported_geometry</code></td>
+<td><code>is_supported_geometry(geometry_type: Any)</code></td>
+<td>Return whether freehand drawing supports <em>geometry_type</em>.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>is_supported_kind</code></td>
+<td><code>is_supported_kind(kind: str)</code></td>
+<td>Return whether a kind produced by :func:<code>geometry_kind</code> is drawable.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>min_vertex_count</code></td>
+<td><code>min_vertex_count(kind: str)</code></td>
+<td>Return the minimum number of stroke points required for <em>kind</em>.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>has_enough_points</code></td>
+<td><code>has_enough_points(points: Sequence[Any], kind: str)</code></td>
+<td>Return whether <em>points</em> can produce a valid geometry of <em>kind</em>.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>clamp_tolerance</code></td>
+<td><code>clamp_tolerance(value: Any)</code></td>
+<td>Clamp a tolerance to the supported range.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>effective_tolerance</code></td>
+<td><code>effective_tolerance(tolerance: Any, is_geographic: bool)</code></td>
+<td>Return the tolerance actually applied to a layer.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>close_ring</code></td>
+<td><code>close_ring(points: Sequence[Any])</code></td>
+<td>Return the points as <code>(x, y)</code> tuples with the first point repeated.</td>
+</tr>
+<tr>
+<td><code>function</code></td>
+<td><code>to_xy</code></td>
+<td><code>to_xy(points: Sequence[Any])</code></td>
+<td>Return every point as an <code>(x, y)</code> tuple without closing the ring.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="walkthrough">📖 Walkthrough</h2>
+<h3 id="geometry_kind"><code>geometry_kind</code></h3>
+<pre><code class="language-python">geometry_kind(geometry_type: Any)
+</code></pre>
+<p>Return <code>"point"</code>, <code>"line"</code>, <code>"polygon"</code> or <code>"unknown"</code>.</p>
+<h3 id="is_supported_geometry"><code>is_supported_geometry</code></h3>
+<pre><code class="language-python">is_supported_geometry(geometry_type: Any)
+</code></pre>
+<p>Return whether freehand drawing supports <em>geometry_type</em>.</p>
+<h3 id="is_supported_kind"><code>is_supported_kind</code></h3>
+<pre><code class="language-python">is_supported_kind(kind: str)
+</code></pre>
+<p>Return whether a kind produced by :func:<code>geometry_kind</code> is drawable.</p>
+<h3 id="min_vertex_count"><code>min_vertex_count</code></h3>
+<pre><code class="language-python">min_vertex_count(kind: str)
+</code></pre>
+<p>Return the minimum number of stroke points required for <em>kind</em>.</p>
+<h3 id="has_enough_points"><code>has_enough_points</code></h3>
+<pre><code class="language-python">has_enough_points(points: Sequence[Any], kind: str)
+</code></pre>
+<p>Return whether <em>points</em> can produce a valid geometry of <em>kind</em>.</p>
+<h3 id="clamp_tolerance"><code>clamp_tolerance</code></h3>
+<pre><code class="language-python">clamp_tolerance(value: Any)
+</code></pre>
+<p>Clamp a tolerance to the supported range.</p>
+<h3 id="effective_tolerance"><code>effective_tolerance</code></h3>
+<pre><code class="language-python">effective_tolerance(tolerance: Any, is_geographic: bool)
+</code></pre>
+<p>Return the tolerance actually applied to a layer.</p>
+<h3 id="close_ring"><code>close_ring</code></h3>
+<pre><code class="language-python">close_ring(points: Sequence[Any])
+</code></pre>
+<p>Return the points as <code>(x, y)</code> tuples with the first point repeated.</p>
+<h3 id="to_xy"><code>to_xy</code></h3>
+<pre><code class="language-python">to_xy(points: Sequence[Any])
+</code></pre>
+<p>Return every point as an <code>(x, y)</code> tuple without closing the ring.</p>
+<hr />
+<h2 id="data-flow">🔄 Data flow</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>layer type</td>
+<td>geometry_kind/is_supported</td>
+</tr>
+<tr>
+<td>points</td>
+<td>has_enough_points/minimum</td>
+</tr>
+<tr>
+<td>CRS</td>
+<td>effective_tolerance</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="contracts-and-edge-cases">🧠 Contracts and edge cases</h2>
+<ul>
+<li>Geographic CRS forces effective tolerance 0.</li>
+<li>Polygon rings are closed in <code>to_xy</code>/<code>close_ring</code>.</li>
+</ul>
+<hr />
+<h2 id="associated-tests">🧪 Associated tests</h2>
+<ul>
+<li><code>tests/core/test_geometry_rules.py</code></li>
+</ul>
+<hr />
+<h2 id="observations">👀 Observations</h2>
+<blockquote class="callout success"><p class="callout-title">Strengths</p>- Clear responsibility inside the Core/GUI split.
+- Public behavior is covered by the referenced tests.
+- Docstrings describe parameters and return values.</p>
+<p>[!warning] Points of attention
+- Keep the module free of unrelated responsibilities; the plugin coordinator should stay thin.
+- QGIS/Qt changes belong in <code>gui/qt_compat.py</code>, not in this module.</blockquote>
+<hr />
+<h2 id="related-notes">🔗 Related notes</h2>
+<ul>
+<li><a href="index.html">Index</a> — source-code index</li>
+<li><a href="core_constants.html">core_constants</a></li>
+<li><a href="core_measure.html">core_measure</a></li>
+<li><a href="gui_geometry_factory.html">gui_geometry_factory</a></li>
+</ul></article><aside class="toc"><p class="toc-label">On this page</p><nav aria-label="Table of contents"><a class="toc-h2" href="#why-does-this-file-exist">🎯 Why does this file exist?</a><a class="toc-h2" href="#relationship-diagram">🧬 Relationship diagram</a><a class="toc-h2" href="#imports-architectural-reading">📦 Imports — architectural reading</a><a class="toc-h2" href="#structure-inventory">🏗️ Structure inventory</a><a class="toc-h2" href="#walkthrough">📖 Walkthrough</a><a class="toc-h3" href="#geometry_kind">geometry_kind</a><a class="toc-h3" href="#is_supported_geometry">is_supported_geometry</a><a class="toc-h3" href="#is_supported_kind">is_supported_kind</a><a class="toc-h3" href="#min_vertex_count">min_vertex_count</a><a class="toc-h3" href="#has_enough_points">has_enough_points</a><a class="toc-h3" href="#clamp_tolerance">clamp_tolerance</a><a class="toc-h3" href="#effective_tolerance">effective_tolerance</a><a class="toc-h3" href="#close_ring">close_ring</a><a class="toc-h3" href="#to_xy">to_xy</a><a class="toc-h2" href="#data-flow">🔄 Data flow</a><a class="toc-h2" href="#contracts-and-edge-cases">🧠 Contracts and edge cases</a><a class="toc-h2" href="#associated-tests">🧪 Associated tests</a><a class="toc-h2" href="#observations">👀 Observations</a><a class="toc-h2" href="#related-notes">🔗 Related notes</a></nav></aside></div><nav class="prevnext" aria-label="Module navigation"><a href="core_constants.html"><small>Previous</small><span>← core/constants.py</span></a><a class="next" href="core_measure.html"><small>Next</small><span>core/measure.py →</span></a></nav>
+<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 (unreleased) · Generated from the Markdown notes on 2026-12-01.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
+</main>
+</div>
+</body>
+</html>

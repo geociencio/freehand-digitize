@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gui/freehand_tool.py — Freehand Digitize source notes</title>
+<meta name="description" content="Source walkthrough for gui/freehand_tool.py in Freehand Digitize.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="site">
+<aside class="sidebar">
+<a class="brand" href="../index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>
+<a class="back" href="index.html">Source index</a>
+<nav aria-label="Module notes">
+<p class="nav-label">Plugin</p>
+<a href="root.html">__init__.py</a>
+<a href="freehand_plugin.html">freehand_plugin.py</a>
+<p class="nav-label">Core</p>
+<a href="core_package.html">core/__init__.py</a>
+<a href="core_constants.html">core/constants.py</a>
+<a href="core_geometry_rules.html">core/geometry_rules.py</a>
+<a href="core_measure.html">core/measure.py</a>
+<a href="core_settings.html">core/settings.py</a>
+<a href="core_stroke.html">core/stroke.py</a>
+<p class="nav-label">GUI</p>
+<a href="gui_package.html">gui/__init__.py</a>
+<a class="current" href="gui_freehand_tool.html">gui/freehand_tool.py</a>
+<a href="gui_feature_creator.html">gui/feature_creator.py</a>
+<a href="gui_geometry_factory.html">gui/geometry_factory.py</a>
+<a href="gui_reshape_creator.html">gui/reshape_creator.py</a>
+<a href="gui_difference_creator.html">gui/difference_creator.py</a>
+<a href="gui_clip_creator.html">gui/clip_creator.py</a>
+<a href="gui_split_creator.html">gui/split_creator.py</a>
+<a href="gui_difference_pick_tool.html">gui/difference_pick_tool.py</a>
+<a href="gui_difference_dialog.html">gui/difference_dialog.py</a>
+<a href="gui_sampling_dialog.html">gui/sampling_dialog.py</a>
+<a href="gui_texts.html">gui/texts.py</a>
+<a href="gui_i18n.html">gui/i18n.py</a>
+<a href="gui_icons.html">gui/icons.py</a>
+<a href="gui_help.html">gui/help.py</a>
+<a href="gui_measure_overlay.html">gui/measure_overlay.py</a>
+<a href="gui_layer_utils.html">gui/layer_utils.py</a>
+<a href="gui_qt_compat.html">gui/qt_compat.py</a>
+<a href="gui_cursor.html">gui/cursor.py</a>
+</nav>
+<div class="sidebar-foot"><a href="../index.html">Developer guide</a><a href="index.html">All modules</a></div>
+</aside>
+<main class="main" id="content">
+<header class="page-head">
+<div class="crumbs"><a href="index.html">Source notes</a><span>/</span><span>gui/freehand_tool.py</span></div>
+<p class="eyebrow">GUI (QGIS/Qt boundary)</p>
+<h1>gui/freehand_tool.py</h1>
+<p class="lede">The QgsMapTool that records strokes, draws the rubber band, snaps vertices, measures and emits layer-CRS geometry.</p>
+<div class="badges"><span class="badge">GUI (QGIS/Qt boundary)</span><span class="badge">v2.2.0</span><span class="badge">source 14270c2fe9</span></div>
+</header><div class="page-grid"><article class="content"><blockquote class="callout abstract"><p class="callout-title">One-line summary</p>The QgsMapTool that records strokes, draws the rubber band, snaps vertices, measures and emits layer-CRS geometry.</blockquote>
+<p><strong>Path</strong>: <code>gui/freehand_tool.py</code> (428 lines)
+<strong>Layer</strong>: GUI (QGIS/Qt boundary)
+<strong>Public surface</strong>: 1 class / 0 public functions</p>
+<hr />
+<h2 id="why-does-this-file-exist">🎯 Why does this file exist?</h2>
+<p>It is the only place that translates canvas events into recorded stroke data; creators stay UI-independent.</p>
+<hr />
+<h2 id="relationship-diagram">🧬 Relationship diagram</h2>
+<div class="relation-map"><div class="rel-node"><small>THIS MODULE</small><strong>gui/freehand_tool.py</strong></div><div class="rel-arrow" aria-hidden="true">→</div><div class="rel-targets"><a class="rel-card" href="core_stroke.html"><small>core_stroke</small><span>core_stroke</span></a><a class="rel-card" href="core_measure.html"><small>core_measure</small><span>core_measure</span></a><a class="rel-card" href="gui_geometry_factory.html"><small>gui_geometry_factory</small><span>gui_geometry_factory</span></a><a class="rel-card" href="gui_measure_overlay.html"><small>gui_measure_overlay</small><span>gui_measure_overlay</span></a><a class="rel-card" href="gui_layer_utils.html"><small>gui_layer_utils</small><span>gui_layer_utils</span></a></div></div><details class="raw-mermaid"><summary>Mermaid source</summary><pre><code>graph TD
+    THIS[&quot;gui/freehand_tool.py&quot;]
+    THIS --&gt; N0[&quot;core_stroke&quot;]
+    THIS --&gt; N1[&quot;core_measure&quot;]
+    THIS --&gt; N2[&quot;gui_geometry_factory&quot;]
+    THIS --&gt; N3[&quot;gui_measure_overlay&quot;]
+    THIS --&gt; N4[&quot;gui_layer_utils&quot;]
+</code></pre></details>
+<blockquote class="callout tip"><p class="callout-title">How to read</p>Solid arrows show the main collaborators. See the related notes for the full neighbourhood.</blockquote>
+<hr />
+<h2 id="imports-architectural-reading">📦 Imports — architectural reading</h2>
+<pre><code class="language-python">from __future__ import annotations
+from typing import Any
+from qgis.core import QgsDistanceArea, QgsMessageLog, QgsPointXY, QgsProject, QgsUnitTypes
+from qgis.gui import QgsMapTool, QgsRubberBand
+from qgis.PyQt.QtCore import QCoreApplication, pyqtSignal
+from qgis.PyQt.QtGui import QColor
+from ..core.constants import LOG_TAG, PLUGIN_NAME
+from ..core.geometry_rules import KIND_LINE, KIND_POLYGON, KIND_UNKNOWN, geometry_kind, has_enough_points, is_supported_geometry
+from ..core.measure import format_area, format_length
+from ..core.stroke import SamplingOptions, StrokeRecorder
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>Imports are kept at the layer boundary; <code>core/</code> must not import QGIS or Qt.</td>
+</tr>
+<tr>
+<td>②</td>
+<td>GUI modules may import <code>qgis.core</code>, <code>qgis.gui</code> and <code>qgis.PyQt</code> only.</td>
+</tr>
+<tr>
+<td>③</td>
+<td>Module functions receive collaborators; they do not construct hidden global state.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="structure-inventory">🏗️ Structure inventory</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Symbol</th>
+<th>Signature / bases</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class</code></td>
+<td><code>FreehandTool</code></td>
+<td><code>FreehandTool(QgsMapTool)</code></td>
+<td>Drag-to-draw tool for line and polygon layers.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.setIgnoreClick</code></td>
+<td><code>setIgnoreClick(self, ignore: bool)</code></td>
+<td>Ignore canvas clicks while a modal dialog is open.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.is_drawing</code></td>
+<td><code>is_drawing(self)</code></td>
+<td>Return whether a stroke is currently in progress.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.cancel_stroke</code></td>
+<td><code>cancel_stroke(self)</code></td>
+<td>Discard the current stroke and hide the rubber band.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.activate</code></td>
+<td><code>activate(self)</code></td>
+<td>Apply the pencil cursor when QGIS activates the tool.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.deactivate</code></td>
+<td><code>deactivate(self)</code></td>
+<td>Cancel an unfinished stroke when QGIS switches tools.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.canvasPressEvent</code></td>
+<td><code>canvasPressEvent(self, event: Any)</code></td>
+<td>Start a stroke, or ignore repeat/secondary presses.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.canvasMoveEvent</code></td>
+<td><code>canvasMoveEvent(self, event: Any)</code></td>
+<td>Record a vertex when the pointer moved far enough.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.canvasReleaseEvent</code></td>
+<td><code>canvasReleaseEvent(self, event: Any)</code></td>
+<td>Finish the stroke on any button release (upstream behaviour).</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.keyPressEvent</code></td>
+<td><code>keyPressEvent(self, event: Any)</code></td>
+<td>Track CTRL for snapping and handle Escape.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>FreehandTool.keyReleaseEvent</code></td>
+<td><code>keyReleaseEvent(self, event: Any)</code></td>
+<td>Stop snapping when CTRL is released.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="walkthrough">📖 Walkthrough</h2>
+<h3 id="freehandtoolsetignoreclick"><code>FreehandTool.setIgnoreClick</code></h3>
+<pre><code class="language-python">setIgnoreClick(self, ignore: bool)
+</code></pre>
+<p>Ignore canvas clicks while a modal dialog is open.</p>
+<h3 id="freehandtoolis_drawing"><code>FreehandTool.is_drawing</code></h3>
+<pre><code class="language-python">is_drawing(self)
+</code></pre>
+<p>Return whether a stroke is currently in progress.</p>
+<h3 id="freehandtoolcancel_stroke"><code>FreehandTool.cancel_stroke</code></h3>
+<pre><code class="language-python">cancel_stroke(self)
+</code></pre>
+<p>Discard the current stroke and hide the rubber band.</p>
+<h3 id="freehandtoolactivate"><code>FreehandTool.activate</code></h3>
+<pre><code class="language-python">activate(self)
+</code></pre>
+<p>Apply the pencil cursor when QGIS activates the tool.</p>
+<h3 id="freehandtooldeactivate"><code>FreehandTool.deactivate</code></h3>
+<pre><code class="language-python">deactivate(self)
+</code></pre>
+<p>Cancel an unfinished stroke when QGIS switches tools.</p>
+<h3 id="freehandtoolcanvaspressevent"><code>FreehandTool.canvasPressEvent</code></h3>
+<pre><code class="language-python">canvasPressEvent(self, event: Any)
+</code></pre>
+<p>Start a stroke, or ignore repeat/secondary presses.</p>
+<h3 id="freehandtoolcanvasmoveevent"><code>FreehandTool.canvasMoveEvent</code></h3>
+<pre><code class="language-python">canvasMoveEvent(self, event: Any)
+</code></pre>
+<p>Record a vertex when the pointer moved far enough.</p>
+<h3 id="freehandtoolcanvasreleaseevent"><code>FreehandTool.canvasReleaseEvent</code></h3>
+<pre><code class="language-python">canvasReleaseEvent(self, event: Any)
+</code></pre>
+<p>Finish the stroke on any button release (upstream behaviour).</p>
+<h3 id="freehandtoolkeypressevent"><code>FreehandTool.keyPressEvent</code></h3>
+<pre><code class="language-python">keyPressEvent(self, event: Any)
+</code></pre>
+<p>Track CTRL for snapping and handle Escape.</p>
+<h3 id="freehandtoolkeyreleaseevent"><code>FreehandTool.keyReleaseEvent</code></h3>
+<pre><code class="language-python">keyReleaseEvent(self, event: Any)
+</code></pre>
+<p>Stop snapping when CTRL is released.</p>
+<hr />
+<h2 id="data-flow">🔄 Data flow</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>press</td>
+<td>validate layer/edit mode; start recorder</td>
+</tr>
+<tr>
+<td>move</td>
+<td>sample + measure</td>
+</tr>
+<tr>
+<td>release</td>
+<td>add_final + geometryFinished</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="contracts-and-edge-cases">🧠 Contracts and edge cases</h2>
+<ul>
+<li>Use <code>toLayerCoordinates</code>, never <code>event.mapPoint()</code>.</li>
+<li>Ctrl snaps first and last vertex.</li>
+<li>Modes: create, reshape, split.</li>
+</ul>
+<hr />
+<h2 id="associated-tests">🧪 Associated tests</h2>
+<ul>
+<li><code>tests/integration/test_freehand_tool.py</code></li>
+</ul>
+<hr />
+<h2 id="observations">👀 Observations</h2>
+<blockquote class="callout success"><p class="callout-title">Strengths</p>- Clear responsibility inside the Core/GUI split.
+- Public behavior is covered by the referenced tests.
+- Docstrings describe parameters and return values.</p>
+<p>[!warning] Points of attention
+- Keep the module free of unrelated responsibilities; the plugin coordinator should stay thin.
+- QGIS/Qt changes belong in <code>gui/qt_compat.py</code>, not in this module.</blockquote>
+<hr />
+<h2 id="related-notes">🔗 Related notes</h2>
+<ul>
+<li><a href="index.html">Index</a> — source-code index</li>
+<li><a href="core_stroke.html">core_stroke</a></li>
+<li><a href="gui_geometry_factory.html">gui_geometry_factory</a></li>
+<li><a href="gui_measure_overlay.html">gui_measure_overlay</a></li>
+</ul></article><aside class="toc"><p class="toc-label">On this page</p><nav aria-label="Table of contents"><a class="toc-h2" href="#why-does-this-file-exist">🎯 Why does this file exist?</a><a class="toc-h2" href="#relationship-diagram">🧬 Relationship diagram</a><a class="toc-h2" href="#imports-architectural-reading">📦 Imports — architectural reading</a><a class="toc-h2" href="#structure-inventory">🏗️ Structure inventory</a><a class="toc-h2" href="#walkthrough">📖 Walkthrough</a><a class="toc-h3" href="#freehandtoolsetignoreclick">FreehandTool.setIgnoreClick</a><a class="toc-h3" href="#freehandtoolis_drawing">FreehandTool.is_drawing</a><a class="toc-h3" href="#freehandtoolcancel_stroke">FreehandTool.cancel_stroke</a><a class="toc-h3" href="#freehandtoolactivate">FreehandTool.activate</a><a class="toc-h3" href="#freehandtooldeactivate">FreehandTool.deactivate</a><a class="toc-h3" href="#freehandtoolcanvaspressevent">FreehandTool.canvasPressEvent</a><a class="toc-h3" href="#freehandtoolcanvasmoveevent">FreehandTool.canvasMoveEvent</a><a class="toc-h3" href="#freehandtoolcanvasreleaseevent">FreehandTool.canvasReleaseEvent</a><a class="toc-h3" href="#freehandtoolkeypressevent">FreehandTool.keyPressEvent</a><a class="toc-h3" href="#freehandtoolkeyreleaseevent">FreehandTool.keyReleaseEvent</a><a class="toc-h2" href="#data-flow">🔄 Data flow</a><a class="toc-h2" href="#contracts-and-edge-cases">🧠 Contracts and edge cases</a><a class="toc-h2" href="#associated-tests">🧪 Associated tests</a><a class="toc-h2" href="#observations">👀 Observations</a><a class="toc-h2" href="#related-notes">🔗 Related notes</a></nav></aside></div><nav class="prevnext" aria-label="Module navigation"><a href="gui_package.html"><small>Previous</small><span>← gui/__init__.py</span></a><a class="next" href="gui_feature_creator.html"><small>Next</small><span>gui/feature_creator.py →</span></a></nav>
+<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 (unreleased) · Generated from the Markdown notes on 2026-12-01.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
+</main>
+</div>
+</body>
+</html>

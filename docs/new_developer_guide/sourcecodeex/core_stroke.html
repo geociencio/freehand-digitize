@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>core/stroke.py — Freehand Digitize source notes</title>
+<meta name="description" content="Source walkthrough for core/stroke.py in Freehand Digitize.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="site">
+<aside class="sidebar">
+<a class="brand" href="../index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>
+<a class="back" href="index.html">Source index</a>
+<nav aria-label="Module notes">
+<p class="nav-label">Plugin</p>
+<a href="root.html">__init__.py</a>
+<a href="freehand_plugin.html">freehand_plugin.py</a>
+<p class="nav-label">Core</p>
+<a href="core_package.html">core/__init__.py</a>
+<a href="core_constants.html">core/constants.py</a>
+<a href="core_geometry_rules.html">core/geometry_rules.py</a>
+<a href="core_measure.html">core/measure.py</a>
+<a href="core_settings.html">core/settings.py</a>
+<a class="current" href="core_stroke.html">core/stroke.py</a>
+<p class="nav-label">GUI</p>
+<a href="gui_package.html">gui/__init__.py</a>
+<a href="gui_freehand_tool.html">gui/freehand_tool.py</a>
+<a href="gui_feature_creator.html">gui/feature_creator.py</a>
+<a href="gui_geometry_factory.html">gui/geometry_factory.py</a>
+<a href="gui_reshape_creator.html">gui/reshape_creator.py</a>
+<a href="gui_difference_creator.html">gui/difference_creator.py</a>
+<a href="gui_clip_creator.html">gui/clip_creator.py</a>
+<a href="gui_split_creator.html">gui/split_creator.py</a>
+<a href="gui_difference_pick_tool.html">gui/difference_pick_tool.py</a>
+<a href="gui_difference_dialog.html">gui/difference_dialog.py</a>
+<a href="gui_sampling_dialog.html">gui/sampling_dialog.py</a>
+<a href="gui_texts.html">gui/texts.py</a>
+<a href="gui_i18n.html">gui/i18n.py</a>
+<a href="gui_icons.html">gui/icons.py</a>
+<a href="gui_help.html">gui/help.py</a>
+<a href="gui_measure_overlay.html">gui/measure_overlay.py</a>
+<a href="gui_layer_utils.html">gui/layer_utils.py</a>
+<a href="gui_qt_compat.html">gui/qt_compat.py</a>
+<a href="gui_cursor.html">gui/cursor.py</a>
+</nav>
+<div class="sidebar-foot"><a href="../index.html">Developer guide</a><a href="index.html">All modules</a></div>
+</aside>
+<main class="main" id="content">
+<header class="page-head">
+<div class="crumbs"><a href="index.html">Source notes</a><span>/</span><span>core/stroke.py</span></div>
+<p class="eyebrow">Core (QGIS-agnostic)</p>
+<h1>core/stroke.py</h1>
+<p class="lede"><code>SamplingOptions</code> and <code>StrokeRecorder</code> decide which pointer positions become vertices.</p>
+<div class="badges"><span class="badge">Core (QGIS-agnostic)</span><span class="badge">v2.2.0</span><span class="badge">source a4bb891570</span></div>
+</header><div class="page-grid"><article class="content"><blockquote class="callout abstract"><p class="callout-title">One-line summary</p><code>SamplingOptions</code> and <code>StrokeRecorder</code> decide which pointer positions become vertices.</blockquote>
+<p><strong>Path</strong>: <code>core/stroke.py</code> (160 lines)
+<strong>Layer</strong>: Core (QGIS-agnostic)
+<strong>Public surface</strong>: 2 classes / 0 public functions</p>
+<hr />
+<h2 id="why-does-this-file-exist">🎯 Why does this file exist?</h2>
+<p>Sampling and the final-point exception are pure rules shared by create/reshape/split.</p>
+<hr />
+<h2 id="relationship-diagram">🧬 Relationship diagram</h2>
+<div class="relation-map"><div class="rel-node"><small>THIS MODULE</small><strong>core/stroke.py</strong></div><div class="rel-arrow" aria-hidden="true">→</div><div class="rel-targets"><a class="rel-card" href="gui_freehand_tool.html"><small>gui_freehand_tool</small><span>gui_freehand_tool</span></a><a class="rel-card" href="gui_geometry_factory.html"><small>gui_geometry_factory</small><span>gui_geometry_factory</span></a></div></div><details class="raw-mermaid"><summary>Mermaid source</summary><pre><code>graph TD
+    THIS[&quot;core/stroke.py&quot;]
+    THIS --&gt; N0[&quot;gui_freehand_tool&quot;]
+    THIS --&gt; N1[&quot;gui_geometry_factory&quot;]
+</code></pre></details>
+<blockquote class="callout tip"><p class="callout-title">How to read</p>Solid arrows show the main collaborators. See the related notes for the full neighbourhood.</blockquote>
+<hr />
+<h2 id="imports-architectural-reading">📦 Imports — architectural reading</h2>
+<pre><code class="language-python">from __future__ import annotations
+from dataclasses import dataclass, field
+from .constants import DEFAULT_SAMPLE_LAYER, MAX_STROKE_POINTS, MIN_SAMPLE_PIXELS, SAMPLE_UNIT_LAYER, SAMPLE_UNIT_PX
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td>Imports are kept at the layer boundary; <code>core/</code> must not import QGIS or Qt.</td>
+</tr>
+<tr>
+<td>②</td>
+<td>GUI modules may import <code>qgis.core</code>, <code>qgis.gui</code> and <code>qgis.PyQt</code> only.</td>
+</tr>
+<tr>
+<td>③</td>
+<td>Module functions receive collaborators; they do not construct hidden global state.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="structure-inventory">🏗️ Structure inventory</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Symbol</th>
+<th>Signature / bases</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>class</code></td>
+<td><code>SamplingOptions</code></td>
+<td><code>SamplingOptions</code></td>
+<td>Vertex thinning options.</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td><code>StrokeRecorder</code></td>
+<td><code>StrokeRecorder</code></td>
+<td>Accumulate the vertices of one freehand stroke.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>StrokeRecorder.reset</code></td>
+<td><code>reset(self)</code></td>
+<td>Forget the current stroke.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>StrokeRecorder.start</code></td>
+<td><code>start(self, layer_point: tuple[float, float], device_point: tuple[float, float])</code></td>
+<td>Begin a new stroke with its first vertex.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>StrokeRecorder.add</code></td>
+<td><code>add(self, layer_point: tuple[float, float], device_point: tuple[float, float])</code></td>
+<td>Append a vertex when it is far enough from the previous one.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>StrokeRecorder.add_final</code></td>
+<td><code>add_final(self, layer_point: tuple[float, float], device_point: tuple[float, float])</code></td>
+<td>Append the final vertex even inside the sampling threshold.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>StrokeRecorder.points</code></td>
+<td><code>points(self)</code></td>
+<td>Return a copy of the recorded layer-space vertices.</td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>StrokeRecorder.is_empty</code></td>
+<td><code>is_empty(self)</code></td>
+<td>Return whether no vertex has been recorded.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="walkthrough">📖 Walkthrough</h2>
+<h3 id="strokerecorderreset"><code>StrokeRecorder.reset</code></h3>
+<pre><code class="language-python">reset(self)
+</code></pre>
+<p>Forget the current stroke.</p>
+<h3 id="strokerecorderstart"><code>StrokeRecorder.start</code></h3>
+<pre><code class="language-python">start(self, layer_point: tuple[float, float], device_point: tuple[float, float])
+</code></pre>
+<p>Begin a new stroke with its first vertex.</p>
+<h3 id="strokerecorderadd"><code>StrokeRecorder.add</code></h3>
+<pre><code class="language-python">add(self, layer_point: tuple[float, float], device_point: tuple[float, float])
+</code></pre>
+<p>Append a vertex when it is far enough from the previous one.</p>
+<h3 id="strokerecorderadd_final"><code>StrokeRecorder.add_final</code></h3>
+<pre><code class="language-python">add_final(self, layer_point: tuple[float, float], device_point: tuple[float, float])
+</code></pre>
+<p>Append the final vertex even inside the sampling threshold.</p>
+<h3 id="strokerecorderpoints"><code>StrokeRecorder.points</code></h3>
+<pre><code class="language-python">points(self)
+</code></pre>
+<p>Return a copy of the recorded layer-space vertices.</p>
+<h3 id="strokerecorderis_empty"><code>StrokeRecorder.is_empty</code></h3>
+<pre><code class="language-python">is_empty(self)
+</code></pre>
+<p>Return whether no vertex has been recorded.</p>
+<hr />
+<h2 id="data-flow">🔄 Data flow</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>add</td>
+<td>threshold + duplicate check</td>
+</tr>
+<tr>
+<td>add_final</td>
+<td>bypass threshold for Ctrl snap</td>
+</tr>
+<tr>
+<td>points</td>
+<td>geometry factory</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="contracts-and-edge-cases">🧠 Contracts and edge cases</h2>
+<ul>
+<li><code>add_final</code> still rejects exact duplicates and respects the cap.</li>
+<li>No QGIS/Qt import.</li>
+</ul>
+<hr />
+<h2 id="associated-tests">🧪 Associated tests</h2>
+<ul>
+<li><code>tests/core/test_stroke.py</code></li>
+</ul>
+<hr />
+<h2 id="observations">👀 Observations</h2>
+<blockquote class="callout success"><p class="callout-title">Strengths</p>- Clear responsibility inside the Core/GUI split.
+- Public behavior is covered by the referenced tests.
+- Docstrings describe parameters and return values.</p>
+<p>[!warning] Points of attention
+- Keep the module free of unrelated responsibilities; the plugin coordinator should stay thin.
+- QGIS/Qt changes belong in <code>gui/qt_compat.py</code>, not in this module.</blockquote>
+<hr />
+<h2 id="related-notes">🔗 Related notes</h2>
+<ul>
+<li><a href="index.html">Index</a> — source-code index</li>
+<li><a href="gui_freehand_tool.html">gui_freehand_tool</a></li>
+<li><a href="gui_geometry_factory.html">gui_geometry_factory</a></li>
+</ul></article><aside class="toc"><p class="toc-label">On this page</p><nav aria-label="Table of contents"><a class="toc-h2" href="#why-does-this-file-exist">🎯 Why does this file exist?</a><a class="toc-h2" href="#relationship-diagram">🧬 Relationship diagram</a><a class="toc-h2" href="#imports-architectural-reading">📦 Imports — architectural reading</a><a class="toc-h2" href="#structure-inventory">🏗️ Structure inventory</a><a class="toc-h2" href="#walkthrough">📖 Walkthrough</a><a class="toc-h3" href="#strokerecorderreset">StrokeRecorder.reset</a><a class="toc-h3" href="#strokerecorderstart">StrokeRecorder.start</a><a class="toc-h3" href="#strokerecorderadd">StrokeRecorder.add</a><a class="toc-h3" href="#strokerecorderadd_final">StrokeRecorder.add_final</a><a class="toc-h3" href="#strokerecorderpoints">StrokeRecorder.points</a><a class="toc-h3" href="#strokerecorderis_empty">StrokeRecorder.is_empty</a><a class="toc-h2" href="#data-flow">🔄 Data flow</a><a class="toc-h2" href="#contracts-and-edge-cases">🧠 Contracts and edge cases</a><a class="toc-h2" href="#associated-tests">🧪 Associated tests</a><a class="toc-h2" href="#observations">👀 Observations</a><a class="toc-h2" href="#related-notes">🔗 Related notes</a></nav></aside></div><nav class="prevnext" aria-label="Module navigation"><a href="core_settings.html"><small>Previous</small><span>← core/settings.py</span></a><a class="next" href="gui_package.html"><small>Next</small><span>gui/__init__.py →</span></a></nav>
+<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 (unreleased) · Generated from the Markdown notes on 2026-12-01.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
+</main>
+</div>
+</body>
+</html>

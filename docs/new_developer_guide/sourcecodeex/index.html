@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source notes — Freehand Digitize source notes</title>
+<meta name="description" content="Source walkthrough for Source notes in Freehand Digitize.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="site">
+<aside class="sidebar">
+<a class="brand" href="../index.html"><img src="../../../icons/light/add.svg" alt=""><span><strong>Freehand Digitize</strong><small>Source notes</small></span></a>
+<a class="back" href="index.html">Source index</a>
+<nav aria-label="Module notes">
+<p class="nav-label">Plugin</p>
+<a href="root.html">__init__.py</a>
+<a href="freehand_plugin.html">freehand_plugin.py</a>
+<p class="nav-label">Core</p>
+<a href="core_package.html">core/__init__.py</a>
+<a href="core_constants.html">core/constants.py</a>
+<a href="core_geometry_rules.html">core/geometry_rules.py</a>
+<a href="core_measure.html">core/measure.py</a>
+<a href="core_settings.html">core/settings.py</a>
+<a href="core_stroke.html">core/stroke.py</a>
+<p class="nav-label">GUI</p>
+<a href="gui_package.html">gui/__init__.py</a>
+<a href="gui_freehand_tool.html">gui/freehand_tool.py</a>
+<a href="gui_feature_creator.html">gui/feature_creator.py</a>
+<a href="gui_geometry_factory.html">gui/geometry_factory.py</a>
+<a href="gui_reshape_creator.html">gui/reshape_creator.py</a>
+<a href="gui_difference_creator.html">gui/difference_creator.py</a>
+<a href="gui_clip_creator.html">gui/clip_creator.py</a>
+<a href="gui_split_creator.html">gui/split_creator.py</a>
+<a href="gui_difference_pick_tool.html">gui/difference_pick_tool.py</a>
+<a href="gui_difference_dialog.html">gui/difference_dialog.py</a>
+<a href="gui_sampling_dialog.html">gui/sampling_dialog.py</a>
+<a href="gui_texts.html">gui/texts.py</a>
+<a href="gui_i18n.html">gui/i18n.py</a>
+<a href="gui_icons.html">gui/icons.py</a>
+<a href="gui_help.html">gui/help.py</a>
+<a href="gui_measure_overlay.html">gui/measure_overlay.py</a>
+<a href="gui_layer_utils.html">gui/layer_utils.py</a>
+<a href="gui_qt_compat.html">gui/qt_compat.py</a>
+<a href="gui_cursor.html">gui/cursor.py</a>
+</nav>
+<div class="sidebar-foot"><a href="../index.html">Developer guide</a><a href="index.html">All modules</a></div>
+</aside>
+<main class="main" id="content">
+<header class="page-head index-head">
+<div class="crumbs"><a href="../index.html">Developer guide</a><span>/</span><span>Source notes</span></div>
+<p class="eyebrow">Code walkthrough</p>
+<h1>Freehand Digitize<br>source notes</h1>
+<p class="lede">One page per Python module: why it exists, how it collaborates, its real
+signatures, contracts, edge cases and tests. The Markdown notes remain the source;
+this HTML is the offline reading view.</p>
+<div class="badges"><span class="badge">27 modules</span><span class="badge">6 Core</span><span class="badge">19 GUI</span><span class="badge">2 Plugin</span></div>
+</header>
+<div class="start-grid">
+<div class="start-card"><small>START HERE</small><h3>Create a feature</h3><p><a href="root.html">root</a> → <a href="freehand_plugin.html">freehand_plugin</a> → <a href="gui_freehand_tool.html">freehand_tool</a> → <a href="gui_feature_creator.html">feature_creator</a></p></div>
+<div class="start-card"><small>SMALLEST EDITOR</small><h3>Clip</h3><p><a href="gui_difference_pick_tool.html">pick_tool</a> → <a href="gui_difference_dialog.html">dialog</a> → <a href="gui_clip_creator.html">clip_creator</a></p></div>
+<div class="start-card"><small>BOUNDARY</small><h3>Core vs GUI</h3><p><a href="core_package.html">core</a> → <a href="core_stroke.html">stroke</a> → <a href="gui_freehand_tool.html">freehand_tool</a></p></div>
+</div>
+<section><div class="section-head"><h2>Plugin</h2><span>2 notes</span></div><div class="cards"><a class="module-card" href="root.html">
+<span class="card-path">__init__.py</span>
+<strong>__init__.py</strong>
+<span class="card-summary">Exposes <code>classFactory(iface)</code>, the only symbol QGIS needs to instantiate the plugin.</span>
+<span class="card-meta">Plugin (QGIS entry/wiring) · b12c2fe44d</span>
+</a><a class="module-card" href="freehand_plugin.html">
+<span class="card-path">freehand_plugin.py</span>
+<strong>freehand_plugin.py</strong>
+<span class="card-summary"><code>FreehandDigitizePlugin</code> owns actions, toolbar order, enablement, pick/dialog flow and unload.</span>
+<span class="card-meta">Plugin (QGIS entry/wiring) · faf4ac0423</span>
+</a></div></section><section><div class="section-head"><h2>Core</h2><span>6 notes</span></div><div class="cards"><a class="module-card" href="core_package.html">
+<span class="card-path">core/__init__.py</span>
+<strong>core/__init__.py</strong>
+<span class="card-summary">Marks the QGIS/Qt-free business layer; intentionally has no re-exports.</span>
+<span class="card-meta">Core (QGIS-agnostic) · 3e410a1ffa</span>
+</a><a class="module-card" href="core_constants.html">
+<span class="card-path">core/constants.py</span>
+<strong>core/constants.py</strong>
+<span class="card-summary">Plugin identity, logging tag and tolerance bounds shared by the GUI and tests.</span>
+<span class="card-meta">Core (QGIS-agnostic) · 72f3b9edf2</span>
+</a><a class="module-card" href="core_geometry_rules.html">
+<span class="card-path">core/geometry_rules.py</span>
+<strong>core/geometry_rules.py</strong>
+<span class="card-summary">Pure predicates for supported layers, geometry kind, vertex minimums, tolerance and point conversion.</span>
+<span class="card-meta">Core (QGIS-agnostic) · 3027858c65</span>
+</a><a class="module-card" href="core_measure.html">
+<span class="card-path">core/measure.py</span>
+<strong>core/measure.py</strong>
+<span class="card-summary">Formats length and area values for the live overlay.</span>
+<span class="card-meta">Core (QGIS-agnostic) · cf383b1951</span>
+</a><a class="module-card" href="core_settings.html">
+<span class="card-path">core/settings.py</span>
+<strong>core/settings.py</strong>
+<span class="card-summary"><code>ToleranceStore</code>, <code>SamplingStore</code> and <code>SettingsBackend</code> isolate QgsSettings keys, defaults and legacy migration.</span>
+<span class="card-meta">Core (QGIS-agnostic) · d1b7b89b27</span>
+</a><a class="module-card" href="core_stroke.html">
+<span class="card-path">core/stroke.py</span>
+<strong>core/stroke.py</strong>
+<span class="card-summary"><code>SamplingOptions</code> and <code>StrokeRecorder</code> decide which pointer positions become vertices.</span>
+<span class="card-meta">Core (QGIS-agnostic) · a4bb891570</span>
+</a></div></section><section><div class="section-head"><h2>GUI</h2><span>19 notes</span></div><div class="cards"><a class="module-card" href="gui_package.html">
+<span class="card-path">gui/__init__.py</span>
+<strong>gui/__init__.py</strong>
+<span class="card-summary">Marks the PyQGIS/Qt layer; it deliberately has no re-exports.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 17a2f680d7</span>
+</a><a class="module-card" href="gui_freehand_tool.html">
+<span class="card-path">gui/freehand_tool.py</span>
+<strong>gui/freehand_tool.py</strong>
+<span class="card-summary">The QgsMapTool that records strokes, draws the rubber band, snaps vertices, measures and emits layer-CRS geometry.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 14270c2fe9</span>
+</a><a class="module-card" href="gui_feature_creator.html">
+<span class="card-path">gui/feature_creator.py</span>
+<strong>gui/feature_creator.py</strong>
+<span class="card-summary">Simplifies, validates, applies provider defaults and inserts a created feature inside one undo command.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 30d5a96c0a</span>
+</a><a class="module-card" href="gui_geometry_factory.html">
+<span class="card-path">gui/geometry_factory.py</span>
+<strong>gui/geometry_factory.py</strong>
+<span class="card-summary">Converts recorded points into a QgsGeometry line or closed polygon.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · c013719339</span>
+</a><a class="module-card" href="gui_reshape_creator.html">
+<span class="card-path">gui/reshape_creator.py</span>
+<strong>gui/reshape_creator.py</strong>
+<span class="card-summary">Reshapes line/polygon geometries crossed by a stroke, optionally filtered by selection, in one undo.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 3d4bdd5c4b</span>
+</a><a class="module-card" href="gui_difference_creator.html">
+<span class="card-path">gui/difference_creator.py</span>
+<strong>gui/difference_creator.py</strong>
+<span class="card-summary">Replaces the target with <code>target.difference(cutter)</code>; attributes stay, cutter untouched.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · fb6ed7e0b8</span>
+</a><a class="module-card" href="gui_clip_creator.html">
+<span class="card-path">gui/clip_creator.py</span>
+<strong>gui/clip_creator.py</strong>
+<span class="card-summary">Replaces the target with <code>target.intersection(cutter)</code> and validates the result type.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 9518e74c67</span>
+</a><a class="module-card" href="gui_split_creator.html">
+<span class="card-path">gui/split_creator.py</span>
+<strong>gui/split_creator.py</strong>
+<span class="card-summary">Splits exactly one selected feature with a stroke, copies attributes and writes one undo command.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 50cf2c31cb</span>
+</a><a class="module-card" href="gui_difference_pick_tool.html">
+<span class="card-path">gui/difference_pick_tool.py</span>
+<strong>gui/difference_pick_tool.py</strong>
+<span class="card-summary">A two-click QgsMapTool that emits target, cutter, duplicate and cancel signals.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · ffbe79171d</span>
+</a><a class="module-card" href="gui_difference_dialog.html">
+<span class="card-path">gui/difference_dialog.py</span>
+<strong>gui/difference_dialog.py</strong>
+<span class="card-summary">Lets the user confirm target and cutter IDs; <code>operation=&quot;clip&quot;</code> changes the title only.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · d6f3ac8f4a</span>
+</a><a class="module-card" href="gui_sampling_dialog.html">
+<span class="card-path">gui/sampling_dialog.py</span>
+<strong>gui/sampling_dialog.py</strong>
+<span class="card-summary">Edits the pixel/layer-unit sampling settings and writes them through SamplingStore.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 13d6051a37</span>
+</a><a class="module-card" href="gui_texts.html">
+<span class="card-path">gui/texts.py</span>
+<strong>gui/texts.py</strong>
+<span class="card-summary">All user-facing strings: actions, tooltips, dialogs, errors and warnings, with the <code>FreehandDigitize</code> translation context.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · de5fc4ff5c</span>
+</a><a class="module-card" href="gui_i18n.html">
+<span class="card-path">gui/i18n.py</span>
+<strong>gui/i18n.py</strong>
+<span class="card-summary">Finds and installs the best <code>.qm</code> for the current locale, with full-locale then language fallback.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 99f07dc9db</span>
+</a><a class="module-card" href="gui_icons.html">
+<span class="card-path">gui/icons.py</span>
+<strong>gui/icons.py</strong>
+<span class="card-summary">Loads light/dark action SVGs based on palette lightness, with native QGIS fallback.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · ce7932904d</span>
+</a><a class="module-card" href="gui_help.html">
+<span class="card-path">gui/help.py</span>
+<strong>gui/help.py</strong>
+<span class="card-summary">Opens the bundled <code>help/index-en.html</code>, falling back to the GitHub user guide.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · a4205f691c</span>
+</a><a class="module-card" href="gui_measure_overlay.html">
+<span class="card-path">gui/measure_overlay.py</span>
+<strong>gui/measure_overlay.py</strong>
+<span class="card-summary">A QgsMapCanvasItem that draws the live length/area text near the cursor.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 2e1be5d291</span>
+</a><a class="module-card" href="gui_layer_utils.html">
+<span class="card-path">gui/layer_utils.py</span>
+<strong>gui/layer_utils.py</strong>
+<span class="card-summary"><code>is_layer_alive</code> checks <code>sip.isdeleted</code> before QGIS calls.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · d87b7dafd5</span>
+</a><a class="module-card" href="gui_qt_compat.html">
+<span class="card-path">gui/qt_compat.py</span>
+<strong>gui/qt_compat.py</strong>
+<span class="card-summary">Scoped Qt constants and dialog execution shared by Qt5/Qt6.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 225ca5b908</span>
+</a><a class="module-card" href="gui_cursor.html">
+<span class="card-path">gui/cursor.py</span>
+<strong>gui/cursor.py</strong>
+<span class="card-summary">Builds the XPM pencil cursor with a cross-cursor fallback.</span>
+<span class="card-meta">GUI (QGIS/Qt boundary) · 70677cc24d</span>
+</a></div></section>
+<div class="index-note"><strong>Open in Obsidian</strong> Open this folder as a vault and enable Mermaid to read the Markdown source notes. The HTML pages are self-contained and work offline.</div>
+<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 (unreleased) · Generated from the Markdown notes on 2026-12-01.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
+</main>
+</div>
+</body>
+</html>
