@@ -74,7 +74,7 @@
         </div>
         <div class="callout"><strong>Read this first</strong>
           The plugin is deliberately split: <code>core/</code> has no QGIS or Qt imports;
-          <code>gui/</code> owns PyQGIS and Qt; <code>freehand_plugin.py</code> is the coordinator.
+          <code>gui/</code> owns PyQGIS and Qt; <a class="module-link" href="sourcecodeex/freehand_plugin.html"><code>freehand_plugin.py</code></a> is the coordinator.
         </div>
       </section>
 
@@ -107,9 +107,9 @@ make pre-release</code></pre>
           <span class="step"><code>initGui()</code></span><span class="arrow">→</span>
           <span class="step">actions + tools + signals</span>
         </div>
-        <p><code>__init__.py</code> is intentionally tiny: it only exposes
+        <p><a class="module-link" href="sourcecodeex/root.html"><code>__init__.py</code></a> is intentionally tiny: it only exposes
           <code>classFactory</code> and returns the plugin instance. Everything that touches
-          QGIS lives in <code>freehand_plugin.py</code> or <code>gui/</code>.</p>
+          QGIS lives in <a class="module-link" href="sourcecodeex/freehand_plugin.html"><code>freehand_plugin.py</code></a> or <code>gui/</code>.</p>
 
         <h3>What <code>initGui()</code> builds</h3>
         <ol>
@@ -228,13 +228,13 @@ make pre-release</code></pre>
         <h2>Core modules <span class="pill core">no QGIS / no Qt</span></h2>
         <div class="grid two">
           <article class="card module core">
-            <h4><code>core/constants.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/core_constants.html"><code>core/constants.py</code></a></h4>
             <p class="path">Plugin identity, log tag, tolerance bounds</p>
             <p>Defines <code>PLUGIN_NAME</code>, <code>LOG_TAG</code>, tolerance min/max/step/decimals.
               Keep it dependency-free.</p>
           </article>
           <article class="card module core">
-            <h4><code>core/geometry_rules.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/core_geometry_rules.html"><code>core/geometry_rules.py</code></a></h4>
             <p class="path">Pure geometry policy</p>
             <p><code>is_supported_geometry</code>, <code>geometry_kind</code>,
               <code>min_vertex_count</code>, <code>has_enough_points</code>,
@@ -242,20 +242,20 @@ make pre-release</code></pre>
               Geographic CRS forces tolerance 0.</p>
           </article>
           <article class="card module core">
-            <h4><code>core/measure.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/core_measure.html"><code>core/measure.py</code></a></h4>
             <p class="path">Length/area formatting</p>
             <p><code>format_length</code> switches to km at 1000 m; <code>format_area</code>
               switches to ha at 10,000 m². The tool computes; this module formats.</p>
           </article>
           <article class="card module core">
-            <h4><code>core/settings.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/core_settings.html"><code>core/settings.py</code></a></h4>
             <p class="path">QgsSettings persistence</p>
             <p><code>ToleranceStore</code> and <code>SamplingStore</code> wrap stable keys,
               defaults, clamping and legacy <code>freehandEdit/tolerance</code> migration.
               <code>SettingsBackend</code> allows test fakes.</p>
           </article>
           <article class="card module core">
-            <h4><code>core/stroke.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/core_stroke.html"><code>core/stroke.py</code></a></h4>
             <p class="path">Vertex sampling</p>
             <p><code>SamplingOptions</code> and <code>StrokeRecorder</code>. <code>add</code>
               applies the threshold; <code>add_final</code> keeps the snapped last vertex.
@@ -268,111 +268,111 @@ make pre-release</code></pre>
         <h2>GUI modules <span class="pill gui">PyQGIS / Qt</span></h2>
         <div class="grid two">
           <article class="card module gui">
-            <h4><code>gui/freehand_tool.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_freehand_tool.html"><code>gui/freehand_tool.py</code></a></h4>
             <p class="path">Map tool · modes create, reshape, split</p>
             <p>Press/move/release, Ctrl snapping, rubber band, live measurement, Esc cancel and
               click suppression during modal dialogs. Emits geometry in layer CRS.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/feature_creator.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_feature_creator.html"><code>gui/feature_creator.py</code></a></h4>
             <p class="path">New feature pipeline</p>
             <p>Simplify → validate → provider defaults → attribute form → one edit command.
               Handles deleted layers and clean form cancellation.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/geometry_factory.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_geometry_factory.html"><code>gui/geometry_factory.py</code></a></h4>
             <p class="path">Points → QgsGeometry</p>
             <p><code>build_geometry</code> creates a line or closed polygon from recorded points.
               No layer mutation.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/reshape_creator.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_reshape_creator.html"><code>gui/reshape_creator.py</code></a></h4>
             <p class="path">Reshape existing geometries</p>
             <p>Finds candidates under the stroke (selection filters), calls
               <code>reshapeGeometry</code>, skips no-op WKT changes, writes all candidates in one
               undo.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/difference_creator.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_difference_creator.html"><code>gui/difference_creator.py</code></a></h4>
             <p class="path">target − cutter</p>
             <p>Validates target/cutter, rejects empty/invalid/no-overlap results, updates only
               the target with <code>changeGeometry</code>.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/clip_creator.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_clip_creator.html"><code>gui/clip_creator.py</code></a></h4>
             <p class="path">target ∩ cutter</p>
             <p>Intersection plus geometry-type compatibility check. A polygon clipped by a line
               is rejected for a polygon layer.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/split_creator.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_split_creator.html"><code>gui/split_creator.py</code></a></h4>
             <p class="path">One feature + stroke</p>
             <p>Exactly one selection; <code>splitGeometry</code>; original updated and new parts
               added with copied attributes inside one undo.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/difference_pick_tool.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_difference_pick_tool.html"><code>gui/difference_pick_tool.py</code></a></h4>
             <p class="path">Two-click target/cutter selection</p>
             <p>Emits signals for target, cutter, duplicate and cancel. Accepts negative/zero
               edit-buffer FIDs; does not own creators.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/difference_dialog.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_difference_dialog.html"><code>gui/difference_dialog.py</code></a></h4>
             <p class="path">Target/cutter dialog</p>
             <p>Combo boxes plus labels resolved from display expression, display field or first
               text field. <code>operation="clip"</code> changes the title; the flow is shared.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/sampling_dialog.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_sampling_dialog.html"><code>gui/sampling_dialog.py</code></a></h4>
             <p class="path">Pixel/layer-unit settings</p>
             <p>Reads/writes <code>SamplingStore</code>, validates distance, warns for geographic
               CRS, and preserves separate distances per unit.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/texts.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_texts.html"><code>gui/texts.py</code></a></h4>
             <p class="path">All translatable UI strings</p>
             <p>English source, <code>FreehandDigitize</code> context, action-prefixed tooltips,
               dialog labels and warnings. Extracted to six catalogs.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/i18n.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_i18n.html"><code>gui/i18n.py</code></a></h4>
             <p class="path">Catalog discovery</p>
             <p><code>locale_candidates</code> tries full locale then language;
               <code>install_translations</code>/<code>remove_translations</code> keep the
               translator alive for the plugin lifecycle.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/icons.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_icons.html"><code>gui/icons.py</code></a></h4>
             <p class="path">Theme-aware icons</p>
             <p>Selects light/dark by palette lightness, refreshes on
               <code>QgsApplication.themeChanged</code>, falls back to native icons.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/help.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_help.html"><code>gui/help.py</code></a></h4>
             <p class="path">Offline user guide</p>
             <p>Resolves <code>help/index-en.html</code> and opens it locally; falls back to the
               GitHub guide if the file is missing.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/measure_overlay.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_measure_overlay.html"><code>gui/measure_overlay.py</code></a></h4>
             <p class="path">Canvas label</p>
             <p><code>MeasureOverlay</code> draws the live length/area near the cursor. It is
               display-only; it never changes stored geometry.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/layer_utils.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_layer_utils.html"><code>gui/layer_utils.py</code></a></h4>
             <p class="path">Deleted-layer guard</p>
             <p><code>is_layer_alive</code> checks <code>sip.isdeleted</code>. Call it before any
               QGIS operation in tools, creators and callbacks.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/qt_compat.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_qt_compat.html"><code>gui/qt_compat.py</code></a></h4>
             <p class="path">Qt5/Qt6 shims</p>
             <p><code>QAction</code> location, mouse buttons, keys, cursor shape, rubber-band
               enums, <code>QPalette.ColorRole.Window</code> and <code>exec_dialog</code>.</p>
           </article>
           <article class="card module gui">
-            <h4><code>gui/cursor.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/gui_cursor.html"><code>gui/cursor.py</code></a></h4>
             <p class="path">Pencil cursor</p>
             <p><code>build_pencil_cursor</code> builds the XPM cursor with a cross-cursor
               fallback.</p>
@@ -384,13 +384,13 @@ make pre-release</code></pre>
         <h2>Plugin modules <span class="pill plugin">wiring</span></h2>
         <div class="grid two">
           <article class="card module plugin">
-            <h4><code>__init__.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/root.html"><code>__init__.py</code></a></h4>
             <p class="path">QGIS package entry</p>
             <p><code>classFactory(iface)</code> returns <code>FreehandDigitizePlugin</code>.
               Keep it free of logic so QGIS can import the plugin safely.</p>
           </article>
           <article class="card module plugin">
-            <h4><code>freehand_plugin.py</code></h4>
+            <h4><a class="module-link" href="sourcecodeex/freehand_plugin.html"><code>freehand_plugin.py</code></a></h4>
             <p class="path">Coordinator and lifecycle</p>
             <p>Owns actions, toolbar order, enablement, pick-tool flow, dialog opening and
               unload. It delegates geometry to creators; it should not implement geometry
@@ -452,7 +452,7 @@ make pre-release   # all blocking gates</code></pre>
           </article>
           <article class="card">
             <h3>Qt enums</h3>
-            <p>Use <code>gui/qt_compat.py</code> and scoped enums. The repository runs a Qt6
+            <p>Use <a class="module-link" href="sourcecodeex/gui_qt_compat.html"><code>gui/qt_compat.py</code></a> and scoped enums. The repository runs a Qt6
               checker and a QGIS 3.28 suite to catch regressions.</p>
           </article>
         </div>
@@ -466,18 +466,18 @@ make pre-release   # all blocking gates</code></pre>
           <li>Add one creator or one tool mode; do not put geometry rules in the plugin class.</li>
           <li>Use one edit command per user action and validate before writing.</li>
           <li>Add unit tests for pure rules and integration tests for QGIS behavior.</li>
-          <li>Add translatable strings to <code>gui/texts.py</code>, then run <code>make transup</code> and <code>make transcompile</code>.</li>
+          <li>Add translatable strings to <a class="module-link" href="sourcecodeex/gui_texts.html"><code>gui/texts.py</code></a>, then run <code>make transup</code> and <code>make transcompile</code>.</li>
           <li>Add an action only if needed; keep the toolbar order and action check-state sync.</li>
           <li>Run <code>make pre-release</code>; update the user guide and release note.</li>
         </ol>
         <div class="callout"><strong>Source notes</strong>
           Open <a href="sourcecodeex/index.html">sourcecodeex/index.html</a> in Obsidian for one
-          note per module, with real signatures, contracts and tests.
+          note per module, with real signatures, contracts and tests. Every module path on this page links to its source note.
         </div>
         <div class="callout"><strong>Good first reads</strong>
-          <code>core/stroke.py</code> → <code>gui/freehand_tool.py</code> →
-          <code>gui/feature_creator.py</code> → <code>freehand_plugin.py</code>.
-          Then read one editor: <code>gui/clip_creator.py</code> is the smallest binary operation.
+          <a class="module-link" href="sourcecodeex/core_stroke.html"><code>core/stroke.py</code></a> → <a class="module-link" href="sourcecodeex/gui_freehand_tool.html"><code>gui/freehand_tool.py</code></a> →
+          <a class="module-link" href="sourcecodeex/gui_feature_creator.html"><code>gui/feature_creator.py</code></a> → <a class="module-link" href="sourcecodeex/freehand_plugin.html"><code>freehand_plugin.py</code></a>.
+          Then read one editor: <a class="module-link" href="sourcecodeex/gui_clip_creator.html"><code>gui/clip_creator.py</code></a> is the smallest binary operation.
         </div>
       </section>
 

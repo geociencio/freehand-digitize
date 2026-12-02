@@ -144,3 +144,8 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line
   .card, .callout, pre { box-shadow: none; break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* Module paths link to the source-code notes */
+a.module-link { text-decoration: none; border-bottom: 1px dashed #7fbcb7; }
+a.module-link:hover { border-bottom-style: solid; }
+a.module-link code { background: #e1f2ef; color: var(--accent-2); }
