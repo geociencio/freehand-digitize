@@ -69,11 +69,11 @@ documented_version: 2.2.0
 - `GUI` notes own PyQt/PyQGIS.
 - `Plugin` notes wire actions and lifecycle.
 - Every note records `source_sha256`; regenerate/update it when the module changes.
-- Notes are written for Obsidian: callouts, Mermaid and `[[wikilinks]]`.
+- Notes are written for Obsidian: callouts, Mermaid and `[[wikilink]]` syntax.
 - The HTML narrative is [index.html](../index.html); this folder is the source-level companion.
 
 ## Open in Obsidian
 
 Open `docs/new_developer_guide/sourcecodeex` as a vault (or copy it into an
 existing vault). Enable the **Mermaid** core plugin for the relationship
-diagrams. The `[[wikilinks]]` intentionally stay inside this folder.
+diagrams. The `[[wikilinks]]` syntax intentionally stays inside this folder.
