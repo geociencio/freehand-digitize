@@ -1,12 +1,13 @@
 # Next Steps — 2.2.0 release
 
-**Updated:** 2026-12-02
-**Session:** release_2_2_0
+**Updated:** 2026-12-05
+**Session:** start_2_2_0_approved
 
 ## ✅ Current state
 
 - **2.1.0**: approved and public in the QGIS plugin repository.
-- **2.2.0**: GitHub Release/tag published; **portal submission uploaded 2026-12-02, awaiting approval**.
+- **2.2.0**: approved and public in the QGIS portal; latest stable, 10 downloads.
+  GitHub Release/tag published.
 - **Tests**: 183 total (70 unit + 113 integration), green on QGIS 4.2/Qt6,
   QGIS 3.28/Qt5 and Docker/Qt5.
 - **Docs**: MkDocs Material, 32 pages per locale + generated API; build strict green.
@@ -20,17 +21,16 @@
 
 ## 🚧 Remaining
 
-**Portal approval of 2.2.0.** The ZIP is uploaded and waiting for the QGIS maintainers.
+**No release blocker.** 2.2.0 is approved; the next work is 2.3.0, translations and docs deployment.
 
 ## 📌 Next actions
 
-1. Wait for QGIS portal approval of 2.2.0; do not re-upload while pending.
-2. If the portal returns `Blocked`, fix and use 2.2.1; never reuse 2.2.0.
-3. Native translation review; keep the initial-catalogs disclaimer.
-4. Publish MkDocs to GitHub Pages.
-5. Optional: adopt `docs validate --check-types` with a baseline after a
+1. Plan 2.3.0 with the approved roadmap; write the plan before code.
+2. Native translation review; keep the initial-catalogs disclaimer.
+3. Publish MkDocs to GitHub Pages.
+4. Optional: adopt `docs validate --check-types` with a baseline after a
    dedicated docstring-type pass.
-6. Start 2.3.0: Backspace, vertex counter, smoothing, pause/resume, shortcuts,
+5. Start 2.3.0: Backspace, vertex counter, smoothing, pause/resume, shortcuts,
    ring, part and overlap guard.
 
 ## 🧪 Resume commands

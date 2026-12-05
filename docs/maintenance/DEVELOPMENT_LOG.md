@@ -702,3 +702,10 @@ la guía de modernización con `uv`.
 
 - ZIP 2.2.0 subido a plugins.qgis.org; pendiente de aprobación.
 - No re-subir mientras esté en cola; si Blocked, usar 2.2.1.
+
+## [2026-12-05] - 2.2.0 aprobado y arranque de sesión (05:20)
+
+- Portal QGIS: 2.2.0 aprobado y latest stable (10 descargas).
+- `uv.lock` actualizado de 2.1.0 a 2.2.0; `uv lock --check` verde.
+- Tests 183; integración 113; analyzer y docs-check verdes.
+- Siguiente: plan 2.3.0, traducciones nativas y GitHub Pages.

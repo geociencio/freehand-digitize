@@ -131,4 +131,4 @@
 - [x] 183 tests; pre-release, security, Qt6 and ZIP gates green.
 - [x] GitHub tag/release published.
 - [x] Portal submission uploaded.
-- [ ] Portal approval and final validation.
+- [x] Portal approved; 2.2.0 is latest stable.
