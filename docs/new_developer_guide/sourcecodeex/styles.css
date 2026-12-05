@@ -234,3 +234,74 @@ section { margin: 1.7rem 0; }
   .page-head, .content h2, .content h3 { break-after: avoid; }
   .content pre, .table-wrap, blockquote, .module-card { break-inside: avoid; box-shadow: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Visual alignment with ../index.html (the primary developer guide).
+   The source-note pages keep their TOC and module navigation, but inherit
+   the parent's paper/wash palette, typography scale, spacing and cards.
+   -------------------------------------------------------------------------- */
+:root {
+  --paper: #ffffff;
+  --wash: #f4f8fa;
+  --panel: #ffffff;
+  --panel-2: #f7fbfb;
+  --bg: #f4f8fa;
+  --ink: #17222b;
+  --muted: #5b6b78;
+  --line: #dce6eb;
+  --accent: #0b6e75;
+  --accent-2: #0e4f6b;
+  --accent-soft: #e4f3f3;
+  --code: #11212b;
+  --code-ink: #d9eef0;
+  --radius: 14px;
+  --shadow: 0 10px 30px rgba(19, 48, 61, .08);
+}
+body { background: var(--wash); color: var(--ink); }
+.site { max-width: 1440px; grid-template-columns: 280px minmax(0, 1fr); }
+.main {
+  background: var(--paper);
+  padding: 3rem clamp(1.2rem, 4vw, 4rem) 5rem;
+}
+.sidebar { padding: 2rem 1.4rem; }
+.brand { padding: 0 0 .4rem; margin-bottom: .4rem; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; }
+.brand strong { font-size: 1.05rem; letter-spacing: .01em; }
+.brand small { font-size: .7rem; }
+.back { font-size: .8rem; margin: .8rem 0 .2rem; }
+.nav-label { font-size: .68rem; margin: 1.2rem 0 .35rem; padding-left: .55rem; }
+.sidebar nav a {
+  font: .82rem/1.5 var(--sans);
+  padding: .36rem .55rem;
+}
+.sidebar-foot { margin: 1.4rem 0 0; }
+.page-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
+  margin-bottom: 2.2rem;
+}
+.crumbs { font-size: .78rem; margin-bottom: .8rem; }
+.eyebrow { font-size: .72rem; letter-spacing: .12em; }
+h1 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; letter-spacing: -.03em; margin: .4rem 0 .8rem; }
+.lede { font-size: 1.12rem; color: var(--muted); }
+.badge { padding: .25rem .65rem; font-size: .76rem; font-weight: 600; }
+.content h2 { font-size: 1.58rem; margin: 2.4rem 0 .7rem; letter-spacing: -.015em; }
+.content h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+.content p { max-width: 78ch; }
+.content pre { border-radius: 11px; }
+.content blockquote { border-radius: 0 10px 10px 0; }
+.module-card, .start-card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border-color: var(--line);
+}
+.module-card:hover { border-color: #9ccfc9; }
+.index-head h1 { font-size: clamp(2.2rem, 4.5vw, 3.6rem); }
+.section-head h2 { font-size: 1.25rem; }
+.footer { font-size: .84rem; }
+@media (max-width: 820px) {
+  .main { padding-top: 2rem; }
+}
+@media print {
+  .main { padding: 0; background: #fff; }
+}
