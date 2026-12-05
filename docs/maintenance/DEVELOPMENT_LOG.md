@@ -709,3 +709,10 @@ la guía de modernización con `uv`.
 - `uv.lock` actualizado de 2.1.0 a 2.2.0; `uv lock --check` verde.
 - Tests 183; integración 113; analyzer y docs-check verdes.
 - Siguiente: plan 2.3.0, traducciones nativas y GitHub Pages.
+
+## [2026-12-05] - Cierre 2.2.0 aprobado y diseño (06:10)
+
+- 2.2.0 aprobado y latest stable (10 descargas).
+- `uv.lock` corregido; `uv lock --check` verde.
+- Source notes HTML/CSS alineadas con el guide principal.
+- Sin bloqueadores; siguiente plan 2.3.0.

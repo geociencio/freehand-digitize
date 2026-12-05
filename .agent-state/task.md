@@ -132,3 +132,10 @@
 - [x] GitHub tag/release published.
 - [x] Portal submission uploaded.
 - [x] Portal approved; 2.2.0 is latest stable.
+
+## Session 2026-12-05
+
+- [x] 2.2.0 approved and latest stable.
+- [x] `uv.lock` synced to 2.2.0.
+- [x] Source-note HTML/CSS aligned with the primary guide.
+- [ ] Write and approve the 2.3.0 plan.
