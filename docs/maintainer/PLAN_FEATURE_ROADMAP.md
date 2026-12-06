@@ -29,10 +29,10 @@ The original table below is historical. The authoritative scope is:
 | Release | Feature | Status |
 | :--- | :--- | :--- |
 | **2.1.0** | English i18n base + six catalogs, P0 snapping/FID fixes, P1 docs/CI/QGIS 3.28 | Released on GitHub; portal submitted, awaiting approval |
-| **2.2.0** | Offline Help action | Implemented unreleased |
-| **2.2.0** | Clip feature (target ∩ cutter) | Implemented unreleased |
-| **2.2.0** | Split a feature with a stroke | Implemented unreleased |
-| **2.2.0** | Live length/area while drawing | Implemented unreleased |
+| **2.2.0** | Offline Help action | Released 2026-12-02 |
+| **2.2.0** | Clip feature (target ∩ cutter) | Released 2026-12-02 |
+| **2.2.0** | Split a feature with a stroke | Released 2026-12-02 |
+| **2.2.0** | Live length/area while drawing | Released 2026-12-02 |
 | **2.3.0** | Backspace, vertex counter, smoothing, pause/resume, shortcuts/always-snap | Moved from 2.1.0/2.2.0 |
 | **2.3.0** | Add ring / add part | Moved from 2.2.0 |
 | **2.3.0** | Overlap guard | Moved from 2.3.0 |

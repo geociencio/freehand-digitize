@@ -192,7 +192,7 @@ def shell(title: str, current: str, content: str, toc: list[tuple[str, str, str]
 {sidebar(current)}
 <main class="main" id="content">
 {content}
-<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 (unreleased) · Generated from the Markdown notes on 2026-12-01.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
+<footer class="footer"><p>Freehand Digitize source notes · v2.2.0 · Generated from the Markdown notes on 2026-12-06.</p><p><a href="index.html">All modules</a> · <a href="../index.html">Developer guide</a> · <a href="Index.md">Markdown source</a></p></footer>
 </main>
 </div>
 </body>

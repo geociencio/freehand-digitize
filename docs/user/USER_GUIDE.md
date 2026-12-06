@@ -1,6 +1,6 @@
 # Freehand Digitize — User Guide
 
-> Version 2.2.0 (unreleased) | Last Updated: 2026-11-29
+> Version 2.2.0 | Last Updated: 2026-12-02
 >
 > Feature and workflow guide for the Freehand Digitize QGIS plugin. For a quick
 > start see [README.md](../../README.md); for the design see

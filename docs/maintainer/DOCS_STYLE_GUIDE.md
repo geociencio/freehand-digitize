@@ -1,6 +1,6 @@
 # Documentation Style Guide
 
-> Version 2.1.0 | Last Updated: 2026-11-29
+> Version 2.2.0 | Last Updated: 2026-12-02
 >
 > Adapted from the SecInterp guide to the Freehand Digitize structure. Keep the
 > principles; do not copy SecInterp's Sphinx, mirrors or documentation catalogs.
