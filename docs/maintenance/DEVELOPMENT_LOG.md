@@ -716,3 +716,10 @@ la guía de modernización con `uv`.
 - `uv.lock` corregido; `uv lock --check` verde.
 - Source notes HTML/CSS alineadas con el guide principal.
 - Sin bloqueadores; siguiente plan 2.3.0.
+
+## [2026-12-06] - Help corregido y 2.2.1 en pausa (15:15)
+
+- User guide/help: 2.2.0, 2026-12-02; developer docs sin "unreleased".
+- `help/index-en.html` regenerado; docs-check y help-html-check verdes.
+- Plan 2.2.1 creado y en ON HOLD hasta pruebas manuales.
+- Snapping/tracing revisados: snapping Ctrl solo inicio/fin; tracing no implementado.

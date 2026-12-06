@@ -1,7 +1,7 @@
 # Next Steps — 2.3.0
 
-**Updated:** 2026-12-05
-**Session:** close_2_2_0_design
+**Updated:** 2026-12-06
+**Session:** help_and_2_2_1_hold
 
 ## ✅ Current state
 
@@ -18,19 +18,22 @@
 - **Current version**: `metadata.txt`/`pyproject.toml` 2.2.0.
 - **Release artifact**: `dist/freehand_digitize.2.2.0.zip`; SHA256
   `730e1240eb2701aa309f9168393bd0a3ea685246f85d8d020fe868d267880173`.
+- **Help/docs**: corrected in the repository; public 2.2.0 ZIP is immutable.
+- **2.2.1**: plan prepared but **on hold** pending manual testing.
 
 ## 🚧 Remaining
 
-**No release blocker.** Start the 2.3.0 phase with a written, approved plan.
+**No release blocker.** 2.2.1 is optional and on hold; 2.3.0 requires a plan.
 
 ## 📌 Next actions
 
-1. Write `docs/maintainer/PLAN_V2_3_0.md` and wait for approval.
-2. Implement 2.3.0: Backspace, vertex counter, smoothing, pause/resume,
+1. Run manual tests for Help/editing; decide on 2.2.1.
+2. Write `docs/maintainer/PLAN_V2_3_0.md` and wait for approval.
+3. Implement 2.3.0: Backspace, vertex counter, smoothing, pause/resume,
    shortcuts, ring, part and overlap guard.
-3. Native translation review; keep the initial-catalogs disclaimer.
-4. Publish MkDocs to GitHub Pages.
-5. Optional: adopt `docs validate --check-types` with a baseline after a
+4. Native translation review; keep the initial-catalogs disclaimer.
+5. Publish MkDocs to GitHub Pages.
+6. Optional: adopt `docs validate --check-types` with a baseline after a
    dedicated docstring-type pass.
 
 ## 🧪 Resume commands

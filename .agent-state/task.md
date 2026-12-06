@@ -139,3 +139,11 @@
 - [x] `uv.lock` synced to 2.2.0.
 - [x] Source-note HTML/CSS aligned with the primary guide.
 - [ ] Write and approve the 2.3.0 plan.
+
+## Session 2026-12-06
+
+- [x] 2.2.0 remains approved/latest stable.
+- [x] User guide and offline Help version corrected.
+- [x] Developer guide/source notes no longer say "unreleased".
+- [x] 2.2.1 plan created and put on hold.
+- [ ] Manual testing and release decision.

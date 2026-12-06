@@ -132,8 +132,8 @@
         "human_escalations": 1
     },
     "last_session": {
-        "date": "2026-12-05",
-        "topic": "v2_2_0_approved_design",
+        "date": "2026-12-06",
+        "topic": "help_and_2_2_1_hold",
         "tests_ok": 183,
         "quality_score": 56.2,
         "task_completion_rate": null,
@@ -143,6 +143,17 @@
         "status": "SUCCESS"
     },
     "history": [
+        {
+            "date": "2026-12-05",
+            "tests_ok": 183,
+            "quality_score": 56.2,
+            "task_completion_rate": null,
+            "retries": 0,
+            "stop_conditions_triggered": 0,
+            "tasks": [],
+            "status": "SUCCESS",
+            "session": "v2_2_0_approved_design"
+        },
         {
             "date": "2026-12-02",
             "tests_ok": 183,

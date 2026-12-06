@@ -44,7 +44,8 @@
 
 ## Pending
 
-1. Start 2.3.0 planning (Backspace, smoothing, pause/resume, shortcuts, ring, part, overlap guard).
+1. Run manual tests for the corrected Help; decide whether to approve 2.2.1.
+2. Start 2.3.0 planning (Backspace, smoothing, pause/resume, shortcuts, ring, part, overlap guard).
 2. Native review of `pt_BR`, `fr`, `de`, `it`, `id`.
 3. Publish MkDocs to GitHub Pages.
 4. Start 2.3.0 (remaining roadmap).
